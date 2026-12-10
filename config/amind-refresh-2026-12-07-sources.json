@@ -1,0 +1,585 @@
+[
+  {
+    "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "publication_date": "2026-11-09",
+    "date_source": "https://www.anthropic.com/news"
+  },
+  {
+    "url": "https://www.anthropic.com/legal/consumer-credit-terms",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/legal/guest-pass-terms",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/legal/ireland-gender-pay-gap-report",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/legal/linked-billing-terms",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/legal/self-hosted-managed-agents-license",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/national-security-and-public-sector-advisory-council",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/news/ipo-close",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/news/roadshow-launch",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/research/2026-midterms",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "authors": [
+      "Ruth Appel",
+      "Andrew Hall",
+      "Helen Wang",
+      "Keir Bradwell",
+      "Kamya Jagadish",
+      "Mark Sommer",
+      "Richard Ngamita",
+      "Brian Clarke",
+      "Clement Wolf",
+      "Alexandra Sanderford"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "authors": [
+      "Ruth Appel",
+      "Evan Frondorf",
+      "Jeremy Hadfield",
+      "Rebecca Hiscott",
+      "Kamya Jagadish",
+      "Shayne Longpre",
+      "Madeleine Tucker",
+      "Brett Wittmershaus"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/claude-black-hole-physics",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/research/claude-electronics-design",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/research/components-of-agent-memory",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "authors": [
+      "Lance Martin"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/research/finding-logic-bugs",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/research/honeytokens",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/research/how-researchers-use-claude",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "authors": [
+      "Johannes Hermle",
+      "Benjamin Jones",
+      "Lukas Althoff",
+      "Ryan Heller",
+      "Thomas Lyttelton",
+      "Carolyn Stein",
+      "Nathan Wilmers",
+      "Maxim Massenkoff",
+      "Peter McCrory"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/investigating-vault-particles-with-claude",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "authors": [
+      "Jared Kaplan"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "authors": [
+      "Lance Martin",
+      "Jake Eaton",
+      "Arvin Aminpour",
+      "Emma Webb",
+      "Bharat Mediratta",
+      "Ravi Trivedi"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/project-eve-claude-plays-mmorpgs",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/research/provable-inference",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/research/server-firmware-vulnerability",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/research/teaching-ai-to-build-scientific-models",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "authors": [
+      "Saffron Huang",
+      "Jerry Hong",
+      "Jane Leibrock",
+      "Mo Julapalli",
+      "Thomas Millar",
+      "Jake Eaton",
+      "Chelsea Larsson",
+      "Kunal Handa",
+      "Chloe Lubinski",
+      "Ryn Linthicum",
+      "Adam Farina",
+      "Miranda Zhang",
+      "Monika Tuchowska",
+      "Deep Ganguli",
+      "Michael Stern"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/working-with-ai",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "authors": [
+      "Nathan Wilmers",
+      "Maxim Massenkoff",
+      "Peter McCrory"
+    ]
+  },
+  {
+    "url": "https://claude.com/resources/articles/building-always-on-agents",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/claude-enterprise-security-updates",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/claude-for-manufacturing",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/claude-meetings",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/claude-tag-guide-for-startups",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "authors": [
+      "Michael Segner",
+      "Jacqueline Wibowo"
+    ]
+  },
+  {
+    "url": "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/how-anthropics-marketing-operations-team-uses-claude-to-automate-reporting-and-campaign-builds",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "authors": [
+      "Camy Pearson",
+      "Michael Segner"
+    ]
+  },
+  {
+    "url": "https://claude.com/resources/articles/install-as-app",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/interactive-connectors-full-tool",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/introducing-claude-ship",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/introducing-personal-finance-in-claude",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/j-crew-style-advisor-with-claude",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/jpmorganchase-expands-claude-code",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/kpmg-todd-lohr-on-ai-when-your-data-is-also-your-clients-data",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/linked-billing-on-claude-platform",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/message-threads",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/more-ways-to-work-with-claude-sheets-whiteboards-and-interactive-connectors",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/new-agents-and-products-claude-marketplace",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/self-hosted-claude-managed-agents",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/sheets-whiteboards-data",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/understanding-the-business-value-of-claude-code",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://alignment.anthropic.com/2026/anthropic-residency/",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://alignment.anthropic.com/2026/automated-em-search/",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "authors": [
+      "Oscar Balcells Obeso",
+      "Richard Qi",
+      "Monte MacDiarmid",
+      "Evan Hubinger"
+    ]
+  },
+  {
+    "url": "https://alignment.anthropic.com/2026/hhh-robots/",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "authors": [
+      "Logan Bhamidipaty",
+      "Lauren Robson",
+      "Shengrui Lyu",
+      "Kamal Ndousse"
+    ]
+  },
+  {
+    "url": "https://alignment.anthropic.com/2026/homeopathic-learning/",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "authors": [
+      "Matt Clarke",
+      "Jan Dubiński",
+      "James Chua",
+      "Simon Schrodi",
+      "Owain Evans",
+      "Alex Cloud"
+    ],
+    "publication_date": "2026-11-10",
+    "date_source": "https://alignment.anthropic.com/2026/homeopathic-learning/"
+  },
+  {
+    "url": "https://alignment.anthropic.com/2026/neuron-basis-applications/",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "authors": [
+      "Jasmine Shone",
+      "Lisa Dunlap"
+    ],
+    "publication_date": "2026-11-23",
+    "date_source": "https://alignment.anthropic.com/2026/neuron-basis-applications/"
+  },
+  {
+    "url": "https://alignment.anthropic.com/2026/neuron-basis-theory/",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "authors": [
+      "Jasmine Shone",
+      "Lisa Dunlap"
+    ],
+    "publication_date": "2026-11-23",
+    "date_source": "https://alignment.anthropic.com/2026/neuron-basis-theory/"
+  },
+  {
+    "url": "https://alignment.anthropic.com/2026/welfare-regard/",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "authors": [
+      "Darion Cassel",
+      "Ariana Azarbal",
+      "Anna Soligo"
+    ],
+    "publication_date": "2026-11-05",
+    "date_source": "https://alignment.anthropic.com/2026/welfare-regard/"
+  },
+  {
+    "url": "https://alignment.anthropic.com/2026/worse-together/",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "authors": [
+      "Sahan Paliskara",
+      "Nattaput Namchittai",
+      "Jacqueline Tay",
+      "Avery Griffin",
+      "Andrew Lampinen"
+    ],
+    "publication_date": "2026-11-11",
+    "date_source": "https://alignment.anthropic.com/2026/worse-together/"
+  },
+  {
+    "url": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "publication_date": "2026-11-09"
+  },
+  {
+    "url": "https://www.anthropic.com/document/aug-2026-risk-report-review",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "publication_date": "2026-12-02",
+    "authors": [
+      "Daniel Ziegler",
+      "Evan Hubinger"
+    ],
+    "title": "Excerpts from an internal adversarial review of the August 2026 Risk Report"
+  },
+  {
+    "url": "https://claude.dev/blog/chaos-loop-claude-docs-launch/",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.dev/blog/the-work-after-you-open-a-pr/",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://claude.dev/blog/which-claude-model-should-you-build-with/",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+    "selection_reason": "New public source or dated edition check against October 30 inventory",
+    "authors": [
+      "Dario Amodei"
+    ]
+  },
+  {
+    "url": "https://jack-clark.net/2026/11/02/import-ai-479-spacewar-low-latency-tasks-versus-llms-genie-4/",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://jack-clark.net/2026/11/09/import-ai-480-self-sustaining-space-economies-ai-for-science-progress-and-meta-builds-perfect-hands-for-a-superintelligence/",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://jack-clark.net/2026/11/16/import-ai-481-ai-sub-contractors-a-wet-lab-for-ai-and-subterfuge-during-development/",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://jack-clark.net/2026/11/23/import-ai-482-huawei-kernel-benchmarks-airborne-drone-detection-and-a-national-labs-ai-science-benchmark/",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://jack-clark.net/2026/11/30/import-ai-483-googles-self-healing-datacenter-autonomous-electrical-engineering-ai-and-the-scientific-method/",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://transformer-circuits.pub/2026/priorities-update/index.html",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/responsible-scaling-policy",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/responsible-scaling-policy/roadmap",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/responsible-scaling-policy/updates",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/legal/aup",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/legal/supported-regions",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/constitution",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/news/s1-sec",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/news/deprecation-commitments",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://www.anthropic.com/transparency/model-report",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "selection_reason": "New public source or dated edition check against October 30 inventory"
+  },
+  {
+    "url": "https://assets.claude.com/6e7c6446c0d8405dba73b91dabd36aac069dea2e.pdf",
+    "parent_url": "https://www.anthropic.com/research/how-researchers-use-claude",
+    "selection_reason": "Primary report or appendix linked by the current study",
+    "authors": [
+      "Johannes Hermle",
+      "Benjamin Jones",
+      "Lukas Althoff",
+      "Ryan Heller",
+      "Thomas Lyttelton",
+      "Carolyn Stein",
+      "Nathan Wilmers",
+      "Maxim Massenkoff",
+      "Peter McCrory"
+    ],
+    "publication_date": "2026-11-05",
+    "title": "AI for Scientific Discovery: How Researchers Use Claude"
+  },
+  {
+    "url": "https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf",
+    "parent_url": "https://www.anthropic.com/research/how-researchers-use-claude",
+    "selection_reason": "Primary report or appendix linked by the current study",
+    "authors": [
+      "Johannes Hermle",
+      "Benjamin Jones",
+      "Lukas Althoff",
+      "Ryan Heller",
+      "Thomas Lyttelton",
+      "Carolyn Stein",
+      "Nathan Wilmers",
+      "Maxim Massenkoff",
+      "Peter McCrory"
+    ],
+    "publication_date": "2026-11-05",
+    "title": "Appendix to “AI for Scientific Discovery: How Researchers Use Claude”"
+  },
+  {
+    "url": "https://assets.claude.com/0cb09418f04d09baf72922e53a3f17383ef838c9.pdf",
+    "parent_url": "https://www.anthropic.com/research/working-with-ai",
+    "selection_reason": "Primary report or appendix linked by the current study",
+    "authors": [
+      "Nathan Wilmers",
+      "Maxim Massenkoff",
+      "Peter McCrory"
+    ],
+    "publication_date": "2026-11-23",
+    "title": "Working with AI"
+  },
+  {
+    "url": "https://assets.claude.com/98080aa210e7f161968ae0e25dc88591353d2c10.pdf",
+    "parent_url": "https://www.anthropic.com/research/wellbeing-ai-use",
+    "selection_reason": "Primary report or appendix linked by the current study",
+    "authors": [
+      "Saffron Huang",
+      "Jerry Hong",
+      "Jane Leibrock",
+      "Mo Julapalli",
+      "Thomas Millar",
+      "Jake Eaton",
+      "Chelsea Larsson",
+      "Kunal Handa",
+      "Chloe Lubinski",
+      "Ryn Linthicum",
+      "Adam Farina",
+      "Miranda Zhang",
+      "Monika Tuchowska",
+      "Deep Ganguli",
+      "Michael Stern"
+    ],
+    "publication_date": "2026-12-02",
+    "title": "Wellbeing and AI use: a study of 2,000 Claude users"
+  }
+]

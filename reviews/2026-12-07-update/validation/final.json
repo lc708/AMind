@@ -1,0 +1,64 @@
+{
+  "verdict": "PASS",
+  "checked_at": "2026-12-07T13:38:18.301882+00:00",
+  "versions": {
+    "amind": "1.5.0",
+    "amind-engineering": "0.5.0",
+    "eval-improve": "0.6.0"
+  },
+  "source_observation_cutoff": "2026-12-07",
+  "counts": {
+    "analysis_units": 1698,
+    "atomic_claims": 157496,
+    "equivalence_components": 189,
+    "new_claims": 16831,
+    "new_passages": 1370,
+    "new_units": 91,
+    "passages": 22886,
+    "reviewed_kernel_claims": 54
+  },
+  "historical_files_unchanged": 2723,
+  "offline_tests": {
+    "knowledge": 133,
+    "applications": 211,
+    "total": 344
+  },
+  "installed_packages": {
+    "amind": {
+      "files": 25,
+      "inventory_sha256": "f2f31aeb699685b4d52471da824d8af5821b34da3a3c1b15571510c6df1c9dde"
+    },
+    "amind-engineering": {
+      "files": 46,
+      "inventory_sha256": "1cc08fa83bf1fce21fe8f5386d78c6062d13f998001d1e962b366c21edeb783c"
+    },
+    "eval-improve": {
+      "files": 34,
+      "inventory_sha256": "25b512797dd12b731bd5721565d866960068cab289dbfed37027dc89c483214b"
+    }
+  },
+  "installed_query_checks": [
+    {
+      "claim_id": "nuwa1-claim-eed63519a8e9fe9e41bbb2eb",
+      "as_of": "2026-11-19",
+      "eligible": false
+    },
+    {
+      "claim_id": "nuwa1-claim-eed63519a8e9fe9e41bbb2eb",
+      "as_of": "2026-11-20",
+      "eligible": true
+    },
+    {
+      "voice": "Jared Kaplan",
+      "query": "pretraining loss",
+      "claim_id": "nuwa1-claim-45cf6d8b6cc0e4ff8505f41f"
+    },
+    {
+      "voice": "Dario Amodei",
+      "query": "pace frontier",
+      "claim_id": "nuwa1-claim-29fa7ee92dbc006d1ae490ac"
+    }
+  ],
+  "live_model_calls": false,
+  "public_release_published": false
+}

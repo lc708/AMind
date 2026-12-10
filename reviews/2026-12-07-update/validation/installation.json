@@ -1,0 +1,22 @@
+{
+  "mode": "apply",
+  "skills": [
+    {
+      "name": "amind",
+      "action": "replace",
+      "destination": "$CODEX_HOME/skills/amind"
+    },
+    {
+      "name": "amind-engineering",
+      "action": "replace",
+      "destination": "$CODEX_HOME/skills/amind-engineering"
+    },
+    {
+      "name": "eval-improve",
+      "action": "replace",
+      "destination": "$CODEX_HOME/skills/eval-improve"
+    }
+  ],
+  "backup": "$CODEX_HOME/skill-backups/amind-series-g6bxr4vs",
+  "verified": true
+}

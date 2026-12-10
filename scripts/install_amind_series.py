@@ -13,7 +13,7 @@ from pathlib import Path
 
 
 SOURCE = Path(__file__).resolve().parents[1] / "skills"
-PACKAGES = ("amind-engineering", "eval-improve")
+PACKAGES = ("amind-fde", "amind-engineering", "eval-improve")
 IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store")
 
 
@@ -102,7 +102,7 @@ def main():
     parser.add_argument("--dest", type=Path, default=codex_home / "skills")
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--replace", action="store_true")
-    parser.add_argument("--with-knowledge", action="store_true", help="validate and install all three AMind skills with one rollback backup")
+    parser.add_argument("--with-knowledge", action="store_true", help="validate and install all four AMind skills with one rollback backup")
     args = parser.parse_args()
     try:
         print(json.dumps(install(args.dest, args.apply, args.replace, args.with_knowledge), ensure_ascii=False, indent=2))

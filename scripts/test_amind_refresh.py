@@ -174,8 +174,8 @@ class PackagedEvidenceTests(unittest.TestCase):
     def setUpClass(cls):
         cls.data=ROOT/'skills/amind/data'
         cls.manifest=json.loads((cls.data/'manifest.json').read_text())
-        if cls.manifest['release_id'] not in {'amind-v1-increment-2026-10-18','amind-v1-increment-2026-10-30'}:
-            raise RuntimeError('Package a supported October release before running integration regressions')
+        if cls.manifest['release_id'] not in {'amind-v1-increment-2026-10-18','amind-v1-increment-2026-10-30','amind-v1-increment-2026-12-07'}:
+            raise RuntimeError('Package a supported release before running integration regressions')
         cls.status=lifecycle.load_records(cls.data,cls.manifest)
         cls.db=sqlite3.connect((cls.data/'amind-full-index.sqlite3').as_uri()+'?mode=ro&immutable=1',uri=True)
         cls.db.row_factory=sqlite3.Row

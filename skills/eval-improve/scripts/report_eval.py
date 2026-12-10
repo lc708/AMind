@@ -129,12 +129,16 @@ def summarize(flow):
         known=sum(r.get('known_cost_usd',r.get('cost_usd') or 0.) for r in cost_items)
         unknown=sum(not finite(r.get('cost_usd')) for r in cost_items)+len(interrupted)
         latency=[r['latency_s'] for r in rows if finite(r.get('latency_s'))]
+        request_times = [r['final_request_s'] for r in rows if finite(r.get('final_request_s')) and r['final_request_s'] >= 0]
         summaries.append({'variant':name,'split':manifest.get('split','unknown'),'status':manifest.get('status','unknown'),
                           'scored_observations':len(rows),'planned_observations':planned,'metrics':scores,
                           'failed_attempts':len(errors),'attempts':len(attempts)+len(interrupted) if events else None,
                           'interrupted_attempts':len(interrupted),
                           'known_cost_usd':known,'unknown_cost_attempts':unknown,
                           'total_cost_usd':None if unknown else known,
+                          'final_request_samples':len(request_times),
+                          'final_request_p50_s':quantile(request_times,.5),
+                          'final_request_p95_s':quantile(request_times,.95),
                           'latency_p50_s':quantile(latency,.5),'latency_p95_s':quantile(latency,.95),
                           'integrity':integrity,'synthetic':any(r.get('meta',{}).get('synthetic') for r in rows)})
         summaries[-1]['stage_coverage'] = {'measured_complete': sum(r.get('coverage', {}).get('status') == 'measured_complete' for r in rows),
@@ -160,7 +164,7 @@ def summarize(flow):
 
 def build(flow):
     report=summarize(flow)
-    columns=['variant','split','status','scored_observations','planned_observations','failed_attempts','known_cost_usd','unknown_cost_attempts','latency_p50_s','latency_p95_s','synthetic']
+    columns=['variant','split','status','scored_observations','planned_observations','failed_attempts','known_cost_usd','unknown_cost_attempts','latency_p50_s','latency_p95_s','final_request_samples','final_request_p50_s','final_request_p95_s','synthetic']
     table='<table><thead><tr>'+''.join('<th>'+esc(k)+'</th>' for k in columns)+'</tr></thead><tbody>'
     for row in report['variants']:
         table+='<tr>'+''.join('<td>'+esc(row[k])+'</td>' for k in columns)+'</tr>'

@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from check_amind_capability_map import check
+from install_amind_series import PACKAGES
 
 class EvidenceResult(unittest.TextTestResult):
     def __init__(self,*args,**kwargs): super().__init__(*args,**kwargs); self.passed=[]
@@ -19,11 +20,11 @@ class EvidenceResult(unittest.TextTestResult):
 def verify(output):
     loader=unittest.TestLoader();suite=unittest.TestSuite()
     for module in ('test_amind_app_skills','test_amind_capability_kernel','test_amind_behavior_regressions','test_amind_eval_reporting',
-                   'test_amind_billing_refresh','test_amind_october_methods','test_amind_series_installation'):
+                   'test_amind_billing_refresh','test_amind_october_methods','test_amind_series_installation','test_amind_fde'):
         suite.addTests(loader.loadTestsFromName(module))
     result=unittest.TextTestRunner(verbosity=1,resultclass=EvidenceResult).run(suite)
     inventory={}
-    for name in ('amind-engineering','eval-improve'):
+    for name in PACKAGES:
         base=ROOT/'skills'/name
         inventory[name]={p.relative_to(base).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
                          for p in sorted(base.rglob('*')) if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc'}

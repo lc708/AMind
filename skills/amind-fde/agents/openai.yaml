@@ -1,0 +1,4 @@
+interface:
+  display_name: "AMind FDE"
+  short_description: "检索 Anthropic 的 FDE 观点，规划企业 AI 试点、验收与交接"
+  default_prompt: "用 $amind-fde 从客户的真实流程出发，设计一个可验证、可交接的企业 AI 试点。"

@@ -44,3 +44,5 @@ Final test verifies the selected change. If it fails or is inconclusive, report 
 ## Handoff
 
 Deliver working change and rollback; compact experiment history; trusted comparison/report paths; objective and each guardrail; cost/latency/error coverage; final test status; residual risks and unmeasured dimensions. State “improved on this evaluation” with population and conditions. Do not claim another skill/model is universally worse from a single application result.
+
+For a latency goal, use [timing and retries](timing.md) before designing rounds. For cost, use [cost search](cost-search.md). Confirm the combined change against the same quality floor.
