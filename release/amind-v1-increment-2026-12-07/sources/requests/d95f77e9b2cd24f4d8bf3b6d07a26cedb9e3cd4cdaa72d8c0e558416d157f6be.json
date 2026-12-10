@@ -1,0 +1,1 @@
+{"requested_url":"https://export.arxiv.org/api/query?search_query=au:%22Yuntao_Bai%22&start=0&max_results=100","started_at":"2026-12-07T13:24:37.976Z","ok":false,"transport":"node-fetch-tls-verified","source_representation":"original_http_body","error":"fetch failed","completed_at":"2026-12-07T13:24:42.981Z"}

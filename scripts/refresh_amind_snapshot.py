@@ -13,6 +13,7 @@ import concurrent.futures
 import copy
 import difflib
 import gzip
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -257,7 +258,12 @@ class Snapshot(old.Refresh):
         if unit['canonical'].endswith('/a9ceec76a54d28d27affffcdab6faf7c142cd587.pdf'):
             end=text.find('## Page 2\n')
             if end>0:return [(0,end,'Public Benefit Report table of contents; objective summaries are navigation, not achieved facts')]
-        return []
+        ranges = [(m.start(), m.end(), 'related article navigation')
+                  for m in re.finditer(r'(?ms)^Related articles\n.{1,2000}?^View more$', text)]
+        if '/hhh-robots' in unit['canonical'] and '### C Scenarios' in text:
+            ranges.append((text.index('### C Scenarios'), len(text),
+                           'robot task fixtures and example transcripts, not author statements'))
+        return ranges
 
     def migration_alias(self,candidates,canonical,text):
         for candidate in candidates:
@@ -294,6 +300,23 @@ class Snapshot(old.Refresh):
                 if not prior or reviewed['prior_analysis_unit_id']!=prior['analysis_unit_id']:
                     raise ValueError('editorial review no longer binds the prior source')
                 decisions.append({**d,**reviewed});continue
+            if r.get('parent_url') and '.pdf' in r['url'].lower() and not e.get('pages'):
+                decisions.append({**d,'disposition':'unavailable','reason':'PDF link resolved to a non-PDF page'})
+                continue
+            same_raw = getattr(self, 'oldraw', {}).get(r.get('raw_sha256'))
+            if same_raw and e.get('pages'):
+                decisions.append({**d,'disposition':'unchanged_body','equivalent_analysis_unit_id':same_raw['analysis_unit_id'],
+                                  'reason':'identical PDF bytes in frozen release'})
+                continue
+            if e.get('pages') and re.fullmatch(r'/[a-f0-9]{40}\.pdf', urllib.parse.urlsplit(canonical).path):
+                # The asset host changed. Verify the content identifier against
+                # the actual PDF before collapsing a historical CDN alias.
+                path = urllib.parse.urlsplit(canonical).path
+                original = self.oldby.get('https://www-cdn.anthropic.com'+path)
+                if original and hashlib.sha1(gzip.decompress((self.release/r['raw_path']).read_bytes())).hexdigest() == path[1:-4]:
+                    decisions.append({**d,'disposition':'baseline_redirect_alias','equivalent_analysis_unit_id':original['analysis_unit_id'],
+                                      'reason':'PDF bytes match the content-addressed filename on the original CDN'})
+                    continue
             if pub and pub[:10]>self.date:
                 decisions.append({**d,'disposition':'future_publication','reason':'native publication follows collection cutoff'});continue
             if len(text)<150:
@@ -306,6 +329,10 @@ class Snapshot(old.Refresh):
                 alias_candidates=[u for u in self.oldtitle.get(re.sub(r'\W+','',e['title'].casefold()),[])
                     if urllib.parse.urlsplit(normalize(u['canonical'])).hostname==urllib.parse.urlsplit(normalize(canonical)).hostname
                     and urllib.parse.urlsplit(normalize(u['canonical'])).path.rsplit('/',1)[-1]==urllib.parse.urlsplit(normalize(canonical)).path.rsplit('/',1)[-1]]
+                if not prior and not alias_candidates and canonical.startswith('https://anthropic.com/research/'):
+                    moved = self.oldby.get(canonical.replace('/research/', '/engineering/'))
+                    if moved and self.migration_alias([moved],canonical,text):
+                        alias_candidates = [moved]
                 if not prior and alias_candidates:
                     proof=self.migration_alias(alias_candidates,canonical,text)
                     decisions.append({**d,'disposition':'baseline_redirect_alias' if proof else 'possible_alias_comparison_unavailable',
@@ -340,7 +367,12 @@ class Snapshot(old.Refresh):
         put(self.release/'audits/preparation-audit.json',{'analysis_units':len(units),'passages':len(passages),'publication_partitions':dict(collections.Counter(d.get('publication_partition') for d in decisions if d.get('analysis_unit_id'))),'source_dispositions':dict(collections.Counter(d['disposition'] for d in decisions))})
 
     def review(self):
-        import curate_amind_october_30 as curation
+        if self.date == '2026-12-07':
+            import curate_amind_december as curation
+        elif self.date == '2026-10-30':
+            import curate_amind_october_30 as curation
+        else:
+            raise ValueError('A reviewed curation plan is required for this snapshot date')
         unreviewed=self.release/'delta/atomic-claims.jsonl.gz'
         put(self.release/'audits/curation-inputs'/(sha(unreviewed.read_bytes())+'.jsonl.gz'),unreviewed.read_bytes())
         result=curation.curate_release(self.release,self.base,apply=True)
@@ -410,10 +442,10 @@ class Snapshot(old.Refresh):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('stage',choices=['discover','collect','build','review','commit_checkpoints','all'])
-    p.add_argument('--date',default='2026-10-30');p.add_argument('--since',default='2026-10-18')
-    p.add_argument('--baseline',default='release/amind-v1-increment-2026-10-18')
-    p.add_argument('--release',default='release/amind-v1-increment-2026-10-30')
-    p.add_argument('--seeds',default='config/amind-refresh-2026-10-30-sources.json')
+    p.add_argument('--date',default='2026-12-07');p.add_argument('--since',default='2026-10-30')
+    p.add_argument('--baseline',default='release/amind-v1-increment-2026-10-30')
+    p.add_argument('--release',default='release/amind-v1-increment-2026-12-07')
+    p.add_argument('--seeds',default='config/amind-refresh-2026-12-07-sources.json')
     p.add_argument('--workers',type=int,default=10);p.add_argument('--max-candidates',type=int,default=220)
     p.add_argument('--max-bytes',type=int,default=96*1024*1024);p.add_argument('--retry-failed',action='store_true')
     p.add_argument('--deps',action='append',default=[])

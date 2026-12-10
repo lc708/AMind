@@ -549,6 +549,10 @@ def run(prepared, flow, resume=False, retry_errors=False):
                         raise RunError('serving_substitution', 'served billing scope is absent or differs from endpoint/model/tier/region pin')
                     if observed.get('status', 'ok') != 'ok':
                         raise RunError(observed.get('status', 'incomplete'), 'application returned an unscorable status')
+                    # The adapter alone observes the final successful provider call.
+                    request_time = observed.get('final_request_s')
+                    if request_time is not None and (not finite(request_time) or request_time < 0):
+                        raise RunError('protocol', 'final_request_s must be finite and nonnegative')
                     coverage_result = stage_coverage(observed, manifest['comparison_identity']['coverage'])
                     cached_application = (observed, workspace, application_attempt)
                     grader = prepared['grader']; reference = prepared['references'].get(case_id, {}).get('expected')
@@ -578,6 +582,7 @@ def run(prepared, flow, resume=False, retry_errors=False):
                                                'treatment_hash': manifest['treatment_hash'], 'case_id': case_id, 'rep': rep},
                            'judge_model': judged.get('model'), 'judge_usage': judged.get('usage'),
                            'judge_billing_identity': judged.get('billing_identity'),
+                           'final_request_s': request_time,
                            'latency_s': time.monotonic() - task_started, 'trace_file': f'traces/{stem}.json',
                            'attempt_id': attempt_id, 'explanation': judged.get('explanation'),
                            'meta': {'synthetic': observed.get('synthetic', False), 'application_attempt_id': application_attempt,

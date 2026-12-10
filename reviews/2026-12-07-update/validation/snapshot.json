@@ -1,0 +1,19 @@
+{
+  "verdict": "PASS",
+  "release_id": "amind-v1-increment-2026-12-07",
+  "counts": {
+    "analysis_units": 1698,
+    "atomic_claims": 157496,
+    "equivalence_components": 189,
+    "new_claims": 16831,
+    "new_passages": 1370,
+    "new_units": 91,
+    "passages": 22886,
+    "reviewed_kernel_claims": 54
+  },
+  "historical_files_unchanged": 2723,
+  "new_claims_quote_verified": 16831,
+  "lifecycle_decisions": 163,
+  "new_human_gold_rows": 0,
+  "current_skill_checked": true
+}

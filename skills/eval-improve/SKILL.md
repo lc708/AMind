@@ -3,7 +3,7 @@ name: eval-improve
 description: Build or audit evaluations for LLM applications, agents, and skills, then improve quality, cost, or latency through measured iterations. Use for evaluation datasets, grader calibration, prompt or skill optimization, and hillclimbing against a runnable evaluation. Ordinary unit tests and general code review do not require this skill.
 license: Apache-2.0; see LICENSE.txt and references/upstream.md
 metadata:
-  version: "0.5.1"
+  version: "0.6.0"
   series: "AMind"
 ---
 
@@ -21,6 +21,7 @@ This is the AMind series' evaluation and improvement skill, adapted from evaluat
 | Check an existing evaluation / `audit` | [Eval audit](references/eval-audit.md) | Evidence-backed findings and proposed corrections |
 | Improve against an evaluation / `improve` or `hillclimb` | [Improve](references/hillclimb.md), then [Eval audit](references/eval-audit.md) | Versioned changes, measured comparisons and final recommendation |
 | Reduce cost while preserving quality / `cost-search` | [Cost search](references/cost-search.md) | Registered quality/cost/mechanism gates, measured frontier and joint confirmation |
+| Reduce latency / `latency-search` | [Timing and retries](references/timing.md), then [Improve](references/hillclimb.md) | Matched quality, request timing and elapsed-time evidence |
 | Compare or report existing results / `report` | [Artifact contract](references/artifacts.md) | All-metric report and identity-checked paired comparison; no model calls needed |
 
 Load only the relevant references. If improvement is requested without a working measurement, build or repair that measurement first. A request for an audit alone does not authorize changes to the application.

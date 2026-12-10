@@ -1,0 +1,168 @@
+{
+  "observed": "2026-12-09",
+  "captures": {
+    "index": {
+      "url": "https://claude.com/resources/collections/notes-from-the-field",
+      "bytes": 446547,
+      "html_sha256": "f7af1ca1a0f6bf144c6e5923a583b76aa32891f822e8c9a9777043c0f99ef815"
+    },
+    "agents": {
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "bytes": 679751,
+      "html_sha256": "6d66d357bdd71bf67e5d70bfe2193a5fe703b2cc15f3e4175329ced28e27dba7"
+    },
+    "modern": {
+      "url": "https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects",
+      "bytes": 594204,
+      "html_sha256": "b5d9836f08ccf0b510c054f031bac6bee9a48d40ebdb20ba824cb0f43546b9be"
+    },
+    "fold": {
+      "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "bytes": 591018,
+      "html_sha256": "8eda080e337c3617b44d5115c4b38b0cb7575bbaf970fbd8560dfaeeb976a60e"
+    },
+    "always": {
+      "url": "https://claude.com/resources/articles/building-always-on-agents",
+      "bytes": 577515,
+      "html_sha256": "f6d58ed18673535bba3c3be21f3bdef2bb2641b2861fee13d75a3dd7898dc2eb"
+    },
+    "academy": {
+      "url": "https://www.anthropic.com/news/claude-frontier-academy",
+      "bytes": 159395,
+      "html_sha256": "bd5de91be35f5fb03dded3feb469405a16f611f58005c3f7b57a197b8288d176"
+    },
+    "job": {
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5497409008",
+      "bytes": 81678,
+      "html_sha256": "12158a934ec943e88d0bec73257d2d63419aaae5fd1d50a645273908be6eb2d0"
+    },
+    "staff": {
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5449229008",
+      "bytes": 102383,
+      "html_sha256": "7c5e96a4ed20ed31bfc788c74a4e672b35b7739d9b08cf3d28304155ad7c8092"
+    },
+    "episode": {
+      "url": "https://www.buzzsprout.com/90361/episodes/19741274-anthropic-member-of-technical-staff-on-leading-forward-deployed-engineers-turning-down-2x-pay-and-why-leaders-are-becoming-ics-again-amandeep-khurana-e310",
+      "bytes": 195361,
+      "html_sha256": "5af43eeb8c6c8be6ed6310cc2c51ee2e92ed0a47845f7d141e5917fc26a56d94"
+    },
+    "primer": {
+      "url": "https://fdepod.substack.com/p/test",
+      "bytes": 153018,
+      "html_sha256": "fdc94cc768bcead01761f260ab4a4b3fd733fa0c07bfce4da90a7bdc018b98c4"
+    },
+    "talk": {
+      "url": "https://www.ai.engineer/talks/KwhgfwOSToQ-forward-deployed-engineering-101",
+      "bytes": 93937,
+      "html_sha256": "0b85b078f258a46246e51d6cf4bdb4c43d41344d4d2aa1fa5e443c65fd719bc5"
+    },
+    "kevin": {
+      "url": "https://zkevinbai.com/",
+      "bytes": 115331,
+      "html_sha256": "e343900b74ac803a99f7517490a71d5f3e5c45c96ab0aa82d3fbdee3e37c1e40"
+    },
+    "dxc": {
+      "url": "https://www.anthropic.com/news/dxc-anthropic-alliance",
+      "bytes": 145337,
+      "html_sha256": "5d4bdb9c142b60ec377c9485644a7aaacc502f3f27d2e3a88daf17e49ae48883"
+    },
+    "acc": {
+      "url": "https://www.anthropic.com/news/anthropic-accenture-partnership",
+      "bytes": 155168,
+      "html_sha256": "add2dbdf0ff60984e250a74e37d23b5bb7d07ec422814a1ac3453d4a7bc580d5"
+    },
+    "ust": {
+      "url": "https://www.anthropic.com/news/ust-claude",
+      "bytes": 149918,
+      "html_sha256": "14d1faac53cd5fdbf7e81da0ff2335777ade560b0e743ac69e7023341862ddab"
+    },
+    "cert": {
+      "url": "https://claude.com/resources/articles/four-role-based-claude-certifications",
+      "bytes": 543290,
+      "html_sha256": "ae72f7a09919995b34ab7ba034c4da4dd68e42030d7e1c4bff3bfd8de61ff767"
+    },
+    "hcl": {
+      "url": "https://claude.com/resources/articles/hcltech-joins-claude-partner-network",
+      "bytes": 536555,
+      "html_sha256": "51d80f5635dd4eb384732b2199bd0a54bbf215babf16dc00fc81d70dc8de7b4b"
+    },
+    "services": {
+      "url": "https://www.anthropic.com/news/enterprise-ai-services-company",
+      "bytes": 141874,
+      "html_sha256": "ddeff99ae9135d8091f15389a5e39a1f1d0ef4817e68da150a8125e58b670527"
+    },
+    "curative": {
+      "url": "https://claude.com/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude",
+      "bytes": 552032,
+      "html_sha256": "5ec2fc4483e2e86d8604fa01fe3685c09c03e57ede5965f69cbd289d1003c7ff"
+    },
+    "work": {
+      "url": "https://www.anthropic.com/research/working-with-ai",
+      "bytes": 290562,
+      "html_sha256": "27095321f43c90ff23f8e8c320413a8802bb0e6fc85157d0f086a26840a89e79"
+    },
+    "build": {
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "bytes": 226114,
+      "html_sha256": "e7be53eabd0a89f3f09493d31d1b4c6ff544cff3b17c0cec06e89dda12214f78"
+    },
+    "evals": {
+      "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "bytes": 315969,
+      "html_sha256": "5dcc5fbfc4e436e7423d5f55b9679bd961e7dfc5227998adc15da3c23782328c"
+    }
+  },
+  "field_article_paths": [
+    "/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+    "/resources/articles/building-always-on-agents",
+    "/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+    "/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects"
+  ],
+  "verified_locators": {
+    "index-01": "Notes from the Field",
+    "agents-01": "01 Prioritize",
+    "agents-02": "02 Discover",
+    "agents-03": "03 Design",
+    "agents-04": "04 Design",
+    "agents-05": "05 Design",
+    "agents-06": "06 Build",
+    "agents-07": "07 Create",
+    "agents-08": "08 Hillclimb",
+    "agents-09": "09 Set",
+    "agents-10": "10 Run",
+    "agents-11": "11 Finalize",
+    "agents-12": "12 Plan",
+    "agents-13": "13 Maintain",
+    "modern-01": "Define the certificate",
+    "modern-02": "Set the promotion policy",
+    "fold-01": "progressive disclosure",
+    "fold-02": "context bloat",
+    "always-01": "The core primitives",
+    "always-02": "Deferred tool calls",
+    "academy-01": "Frontier Deployed Engineer Residency",
+    "academy-02": "Steve Corfield",
+    "academy-03": "12-week residency",
+    "academy-04": "Ram Ramalingam",
+    "academy-05": "by the end of 2027",
+    "job-01": "Key responsibilities",
+    "staff-01": "Responsibilities",
+    "episode-01": "00:09:33",
+    "episode-02": "00:13:32",
+    "primer-01": "One Role",
+    "talk-01": "Match the product",
+    "talk-02": "Let field work",
+    "kevin-01": "Member of Technical Staff",
+    "dxc-01": "For its FDE program",
+    "dxc-02": "Paul Smith",
+    "acc-01": "reinvention deployed",
+    "ust-01": "forward-deployed engineers",
+    "cert-01": "EPAM",
+    "hcl-01": "forward-deployed engineers",
+    "services-01": "a small team",
+    "curative-01": "Gwen:",
+    "work-01": "66 interviews",
+    "work-02": "Reorganizing around AI",
+    "build-01": "When (and when not)",
+    "evals-01": "calibrated with human experts"
+  }
+}

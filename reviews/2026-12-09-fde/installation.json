@@ -1,0 +1,34 @@
+{
+  "packages": {
+    "amind": {
+      "action": "unchanged",
+      "recheck": "unchanged",
+      "files": 25,
+      "inventory_sha256": "f2f31aeb699685b4d52471da824d8af5821b34da3a3c1b15571510c6df1c9dde"
+    },
+    "amind-fde": {
+      "action": "install",
+      "recheck": "unchanged",
+      "files": 13,
+      "inventory_sha256": "c6fe8e1d021b53a830c45358a2b6a7d6cbfd5ec940f9085d76f9124ad47896a5"
+    },
+    "amind-engineering": {
+      "action": "unchanged",
+      "recheck": "unchanged",
+      "files": 46,
+      "inventory_sha256": "1cc08fa83bf1fce21fe8f5386d78c6062d13f998001d1e962b366c21edeb783c"
+    },
+    "eval-improve": {
+      "action": "unchanged",
+      "recheck": "unchanged",
+      "files": 34,
+      "inventory_sha256": "25b512797dd12b731bd5721565d866960068cab289dbfed37027dc89c483214b"
+    }
+  },
+  "installed_fde_checks": [
+    "field list",
+    "episode-02",
+    "pilot"
+  ],
+  "verified": true
+}

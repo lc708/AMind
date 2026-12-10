@@ -33,6 +33,21 @@ class EvalReportingTests(unittest.TestCase):
         self.assertEqual(result['status'],'complete')
         self.variant=self.flow/'baseline'
 
+    def test_provider_timing_is_optional_and_distinct_from_runner_time(self):
+        summary, _ = self.report()
+        self.assertEqual(summary['final_request_samples'], 0)
+        self.assertIsNone(summary['final_request_p95_s'])
+        app = self.root/'app.py'
+        app.write_text(app.read_text().replace("'synthetic':True", "'synthetic':True,'final_request_s':0.001 if p['input']=='a' else None"))
+        self.flow = self.root/'timed'
+        self.cli('run_eval.py','--card',self.root/'card.json','--flow',self.flow,
+                 '--variant','baseline','--split','val','--execute')
+        summary, _ = self.report()
+        self.assertEqual(summary['final_request_samples'], 1)
+        self.assertEqual(summary['final_request_p50_s'], .001)
+        self.assertEqual(summary['final_request_p95_s'], .001)
+        self.assertGreater(summary['latency_p50_s'], .001)
+
     def tearDown(self):
         self.temp.cleanup()
 

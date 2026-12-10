@@ -1,9 +1,9 @@
 ---
 name: amind-engineering
-description: Build and improve LLM applications, agents, prompts, and skills through concrete engineering contracts, executable diagnostics and measured experiments. Use for prompt audits, measured cost optimization, model or API migration, SDK upgrades, conversation-state migration, agent implementation, and routing evaluation or hillclimbing work to AMind Eval Improve. Use this AMind application skill for engineering work, not for retrieving Anthropic's public positions or ordinary non-AI code changes.
+description: Build and improve LLM applications, agents, prompts, and skills through concrete engineering contracts, executable diagnostics and measured experiments. Use for prompt and harness audits, latency and cost optimization, model or API migration, SDK upgrades, conversation-state migration, agent implementation, and routing evaluation or hillclimbing work to AMind Eval Improve. Use this AMind application skill for engineering work, not for retrieving Anthropic's public positions or ordinary non-AI code changes.
 license: Apache-2.0; see LICENSE.txt and NOTICE.txt
 metadata:
-  version: "0.4.1"
+  version: "0.5.0"
   series: "AMind"
 ---
 
@@ -22,6 +22,9 @@ These are workflow names inside a skill, not new CLI commands or API endpoints. 
 | `build-eval` | Use installed `$eval-improve` in `build` mode | Dataset, rubric, runnable adapter, measured baseline when authorized |
 | `hillclimb` | Use installed `$eval-improve` in `improve` mode | Versioned candidates, paired comparisons, final recommendation |
 | `prompt-audit` | [Prompt audit](references/prompt-audit.md) | Findings with file/line evidence and a proposed patch |
+| `harness-audit` | [Harness review](references/december-methods.md#harness-review) | Trace-backed loop, context and tool findings with regression cases |
+| `latency-optimize` | [Latency](references/december-methods.md#latency) | Paired timing and quality checks for the critical path |
+| `api-version`, Message Threads, vision or instrumentation | [Integration checks](references/december-methods.md#integration-checks) | Version inventory and recovery tests for the chosen interface |
 | `cost-optimize` | [Cost and latency](references/cost-optimization.md) | Usage profile, ranked changes, measured quality/cost tradeoffs |
 | `migrate` | [Model/API migration](references/migration.md#model-or-api-migration) | Scoped adapter/configuration/prompt changes and compatibility checks |
 | `upgrade` | [SDK/runtime upgrade](references/migration.md#sdk-or-runtime-upgrade) | Verified dependency changes, lockfile and affected call sites |

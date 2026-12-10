@@ -1,0 +1,687 @@
+{
+  "version": "0.1.0",
+  "observed": "2026-12-09",
+  "sources": [
+    {
+      "id": "index",
+      "title": "Notes from the Field",
+      "url": "https://claude.com/resources/collections/notes-from-the-field",
+      "date": null,
+      "kind": "collection",
+      "author": "Anthropic",
+      "topics": [
+        "FDE",
+        "现场笔记",
+        "官方合集"
+      ],
+      "limit": "合集会变动。收录关系只能说明编辑归类，不能据此确定每名作者的职称。",
+      "claims": [
+        {
+          "id": "index-01",
+          "locator": "Notes from the Field",
+          "summary": "截至观察日，合集列出从想法到投产、常驻智能体、合并子智能体和代码现代化四篇文章。"
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "title": "How Anthropic's engineers turn ideas into AI agents",
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "date": "2026-12-07",
+      "kind": "field",
+      "author": "Abby Sticha",
+      "topics": [
+        "FDE",
+        "Notes-from-the-Field",
+        "选场景",
+        "机会",
+        "优先级",
+        "访谈",
+        "调研",
+        "需求",
+        "ARD",
+        "架构",
+        "试点",
+        "验收",
+        "评测",
+        "影子",
+        "上线",
+        "签字",
+        "推广",
+        "交接",
+        "运维",
+        "ROI",
+        "agent",
+        "pilot",
+        "rollout"
+      ],
+      "limit": "这是团队公开分享的企业实践。具体阈值、工期、预算、否决项和签字人由项目各方约定。",
+      "claims": [
+        {
+          "id": "agents-01",
+          "locator": "01 Prioritize",
+          "summary": "先比较现成工具、规则、优化算法或单次调用。对确实需要多步判断的场景，再分别评估商业价值、环境、数据、专家时间和审查准备度。"
+        },
+        {
+          "id": "agents-02",
+          "locator": "02 Discover",
+          "summary": "让实际操作人解释例外，由有裁决权的业务负责人解决冲突。从第一天起写需求文档，让空白项指导下一轮访谈。"
+        },
+        {
+          "id": "agents-03",
+          "locator": "03 Design",
+          "summary": "把现状与目标流程放到同一粒度，逐步标出人机分工、工具、触发、决策和升级路径，并请领域专家核对。"
+        },
+        {
+          "id": "agents-04",
+          "locator": "04 Design",
+          "summary": "首个项目同步设计连接器、运行环境、状态与可观测性，识别后续团队可以共享的部分。"
+        },
+        {
+          "id": "agents-05",
+          "locator": "05 Design",
+          "summary": "及早约定准确性和抽样口径、人审节点、读写权限、交互与业务基线，让相关方知道投产前要看什么证据。"
+        },
+        {
+          "id": "agents-06",
+          "locator": "06 Build",
+          "summary": "尽早让业务专家操作样机，收集对具体输出的反馈，再做可工作的版本。"
+        },
+        {
+          "id": "agents-07",
+          "locator": "07 Create",
+          "summary": "尽量按实际分布冻结原始输入，保留判定理由与版本，另留未参与调优的样本。合成数据仅适合早期验证。"
+        },
+        {
+          "id": "agents-08",
+          "locator": "08 Hillclimb",
+          "summary": "全量复跑并检查失败原因。复核历史答案是否符合当前规则，纠正标签时保留版本。"
+        },
+        {
+          "id": "agents-09",
+          "locator": "09 Set",
+          "summary": "在生产环境落实已约定的身份、访问控制、连接和复核界面。"
+        },
+        {
+          "id": "agents-10",
+          "locator": "10 Run",
+          "summary": "影子阶段并行处理真实案例，业务仍沿用原流程，专家用同一标准对比两边结果，同时测成本、时延和集成异常。"
+        },
+        {
+          "id": "agents-11",
+          "locator": "11 Finalize",
+          "summary": "对照预先同意的验收条件记录决定与证据，明确决策负责人、业务发起人及治理方的签署。"
+        },
+        {
+          "id": "agents-12",
+          "locator": "12 Plan",
+          "summary": "可先放开表现稳健的案例类型，培训接管和升级，安排在途事项与回退触发条件，降低复核强度需要新证据。"
+        },
+        {
+          "id": "agents-13",
+          "locator": "13 Maintain",
+          "summary": "明确长期负责人，抽检真实结果、监测漂移与单件成本。流程规则和智能体同步维护，每次变更都做回归。"
+        }
+      ]
+    },
+    {
+      "id": "modern",
+      "title": "How to prepare for AI-driven code modernization projects",
+      "url": "https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects",
+      "date": "2026-09-23",
+      "kind": "field",
+      "author": "Jonah Ezekiel / Lexie Tonelli",
+      "topics": [
+        "FDE",
+        "Notes-from-the-Field",
+        "代码现代化",
+        "迁移",
+        "等价性",
+        "证据",
+        "验收",
+        "分批",
+        "modernization"
+      ],
+      "limit": "适用于代码现代化。文中的 certificate 指一组正确性检查，和人员认证是两个概念。",
+      "claims": [
+        {
+          "id": "modern-01",
+          "locator": "Define the certificate",
+          "summary": "先说明迁移后的目标行为，把每项变更须满足的条件写成可重复运行的检查，无法验证的交人复核。"
+        },
+        {
+          "id": "modern-02",
+          "locator": "Set the promotion policy",
+          "summary": "正确性证据与谁能批准合入分开约定。先跑通一小块完整流程，失败时修正共用流程再扩大批量。"
+        }
+      ]
+    },
+    {
+      "id": "fold",
+      "title": "Building agents: When to fold subagents into your main agent loop",
+      "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "date": "2026-10-22",
+      "kind": "field",
+      "author": "Diane Sarkis",
+      "topics": [
+        "FDE",
+        "Notes-from-the-Field",
+        "子智能体",
+        "多代理",
+        "架构",
+        "路由",
+        "渐进披露",
+        "subagents"
+      ],
+      "limit": "文中讨论部分企业部署的经验，具体选择需同一任务集对照。",
+      "claims": [
+        {
+          "id": "fold-01",
+          "locator": "progressive disclosure",
+          "summary": "路由、规划和领域分工过多时，可试验主循环按需加载工具与知识，比较质量、延迟和成本。"
+        },
+        {
+          "id": "fold-02",
+          "locator": "context bloat",
+          "summary": "上下文膨胀导致可测退化、可独立并发的任务或工具和指令冲突，仍可支持拆分子智能体。"
+        }
+      ]
+    },
+    {
+      "id": "always",
+      "title": "Building always-on agents",
+      "url": "https://claude.com/resources/articles/building-always-on-agents",
+      "date": "2026-11-13",
+      "kind": "field",
+      "author": "William Hu",
+      "topics": [
+        "FDE",
+        "Notes-from-the-Field",
+        "常驻",
+        "持续运行",
+        "权限",
+        "定时",
+        "事件",
+        "记忆",
+        "架构",
+        "always-on"
+      ],
+      "limit": "架构说明不代表客户已授权无人值守写操作。",
+      "claims": [
+        {
+          "id": "always-01",
+          "locator": "The core primitives",
+          "summary": "将持续体验拆成事件收件箱、定时器、跨次记忆、权限和发件箱，按事件唤醒执行。"
+        },
+        {
+          "id": "always-02",
+          "locator": "Deferred tool calls",
+          "summary": "无人值守时仍要逐项判断权限，需要人工决定的工具调用可暂缓，等人确认再继续。"
+        }
+      ]
+    },
+    {
+      "id": "academy",
+      "title": "Anthropic invests $100 million to train 10,000 engineers and tackle the enterprise AI talent gap",
+      "url": "https://www.anthropic.com/news/claude-frontier-academy",
+      "date": "2026-10-02",
+      "kind": "program",
+      "author": "Anthropic",
+      "topics": [
+        "FDE",
+        "Frontier",
+        "Deployed",
+        "Engineer",
+        "培训",
+        "驻训",
+        "组织",
+        "认证",
+        "人才"
+      ],
+      "limit": "计划目标与已完成人数分开。此处 Frontier 是项目用词，招聘中另见 Forward。",
+      "claims": [
+        {
+          "id": "academy-01",
+          "locator": "Frontier Deployed Engineer Residency",
+          "summary": "学员带着明确的返岗项目参加训练，演练从场景选择到评审、交接的企业部署，并在新情境下接受实操考核。"
+        },
+        {
+          "id": "academy-02",
+          "locator": "Steve Corfield",
+          "summary": "Anthropic 业务发展与合作负责人 Steve Corfield 在公告中强调小团队须同时具备 AI 技能、业务理解和推进生产交付的能力。",
+          "speaker": "Steve Corfield (Anthropic)"
+        },
+        {
+          "id": "academy-03",
+          "locator": "12-week residency",
+          "summary": "通过初次实操后，学员回到所在机构带真实项目，12 周结束时再次考核。初次考核与最终 FDE 徽章不同。"
+        },
+        {
+          "id": "academy-04",
+          "locator": "Ram Ramalingam",
+          "summary": "Accenture 的 Ram Ramalingam 强调在多职能团队内工作，并在企业模拟交付中检验判断力。这是合作方发言。",
+          "speaker": "Ram Ramalingam (Accenture)"
+        },
+        {
+          "id": "academy-05",
+          "locator": "by the end of 2027",
+          "summary": "Anthropic 宣布投入承诺为 1 亿美元，目标是在 2027 年底前培养 1 万名工程师。数字为计划目标。"
+        }
+      ]
+    },
+    {
+      "id": "job",
+      "title": "Forward Deployed Engineer",
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5497409008",
+      "date": null,
+      "kind": "role",
+      "author": "Anthropic · Japan",
+      "topics": [
+        "FDE",
+        "Forward",
+        "Deployed",
+        "Engineer",
+        "招聘",
+        "岗位",
+        "日本",
+        "Applied-AI",
+        "复用"
+      ],
+      "limit": "观察日的日本职位说明，不能推出全球汇报线或现时职位空缺。",
+      "claims": [
+        {
+          "id": "job-01",
+          "locator": "Key responsibilities",
+          "summary": "面向客户的业务、IT、工程和集成商开展发现与交付，在客户系统中构建应用，并向产品和工程团队反馈可复用模式。"
+        }
+      ]
+    },
+    {
+      "id": "staff",
+      "title": "Staff Forward Deployed Engineer",
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5449229008",
+      "date": null,
+      "kind": "role",
+      "author": "Anthropic · Staff FDE",
+      "topics": [
+        "FDE",
+        "招聘",
+        "组织",
+        "高级",
+        "岗位",
+        "GTM",
+        "伙伴",
+        "战略",
+        "交接"
+      ],
+      "limit": "这是一个高级岗位的责任范围，不能推出统一职级标准。",
+      "claims": [
+        {
+          "id": "staff-01",
+          "locator": "Responsibilities",
+          "summary": "与客户团队和产品团队制定技术策略，牵头调研、伙伴交付和架构评审，明确质量要求和可由客户接管的生产系统。"
+        }
+      ]
+    },
+    {
+      "id": "episode",
+      "title": "Anthropic Member of Technical Staff on Leading Forward-Deployed Engineers, Turning Down 2x Pay, and Why Leaders Are Becoming ICs Again | Amandeep Khurana | E310",
+      "url": "https://www.buzzsprout.com/90361/episodes/19741274-anthropic-member-of-technical-staff-on-leading-forward-deployed-engineers-turning-down-2x-pay-and-why-leaders-are-becoming-ics-again-amandeep-khurana-e310",
+      "date": "2026-09-02",
+      "kind": "interview",
+      "author": "Amandeep Khurana / The Product Podcast E310",
+      "topics": [
+        "FDE",
+        "访谈",
+        "播客",
+        "客户筛选",
+        "共同责任",
+        "产品反馈",
+        "复用",
+        "合同"
+      ],
+      "limit": "节目页逐字稿中嘉宾对自身工作的描述。时间点为答话起点，不能当作 Anthropic 统一商务条款。",
+      "claims": [
+        {
+          "id": "episode-01",
+          "locator": "00:09:33",
+          "summary": "Khurana 认为双方应共同承担约定的结果。每次交付还应形成产品反馈，以及下次可沿用的实施方法。",
+          "speaker": "Amandeep Khurana"
+        },
+        {
+          "id": "episode-02",
+          "locator": "00:13:32",
+          "summary": "他描述的选客视角包括使命契合度、能否打开新场景或行业、能否产生产品信号，商业金额只是考量之一。",
+          "speaker": "Amandeep Khurana"
+        }
+      ]
+    },
+    {
+      "id": "primer",
+      "title": "What Is a Forward Deployed Engineer?",
+      "url": "https://fdepod.substack.com/p/test",
+      "date": "2026-05-22",
+      "kind": "personal",
+      "author": "Kevin Bai / FDE Pod",
+      "topics": [
+        "FDE",
+        "岗位",
+        "GTM",
+        "顾问",
+        "产品",
+        "工程",
+        "招聘"
+      ],
+      "limit": "作者个人的会议复盘。职务以个人主页的观察时点为准，不追溯认定写作时代表公司。",
+      "claims": [
+        {
+          "id": "primer-01",
+          "locator": "One Role",
+          "summary": "Bai 将工作概括为兼具咨询、产品与工程能力，建议把人力优先放在高价值且定义模糊的任务上。",
+          "speaker": "Kevin Bai"
+        }
+      ]
+    },
+    {
+      "id": "talk",
+      "title": "Forward Deployed Engineering 101",
+      "url": "https://www.ai.engineer/talks/KwhgfwOSToQ-forward-deployed-engineering-101",
+      "date": null,
+      "kind": "talk",
+      "author": "Kevin Bai / AI Engineer World’s Fair 2026",
+      "topics": [
+        "FDE",
+        "演讲",
+        "产品化",
+        "定制",
+        "复用",
+        "平台",
+        "组织"
+      ],
+      "limit": "主办方的演讲整理稿，非逐字引语。与同一作者文章不能算两份独立验证。",
+      "claims": [
+        {
+          "id": "talk-01",
+          "locator": "Match the product",
+          "summary": "Bai 讨论产品所需定制量与购买方自建能力的落差，复杂度本身不足以证明应配驻场工程师。",
+          "speaker": "Kevin Bai"
+        },
+        {
+          "id": "talk-02",
+          "locator": "Let field work",
+          "summary": "他建议区分客户独有逻辑和能上移到平台的共享能力，避免每个交付都从头维护。",
+          "speaker": "Kevin Bai"
+        }
+      ]
+    },
+    {
+      "id": "kevin",
+      "title": "Kevin Bai · personal profile",
+      "url": "https://zkevinbai.com/",
+      "date": null,
+      "kind": "profile",
+      "author": "Kevin Bai",
+      "topics": [
+        "FDE",
+        "身份",
+        "个人",
+        "Applied-AI"
+      ],
+      "limit": "自述仅用于人物归属，不能证明雇主认同其个人观点。",
+      "claims": [
+        {
+          "id": "kevin-01",
+          "locator": "Member of Technical Staff",
+          "summary": "Bai 在个人页自述现于 Anthropic 从事 Applied AI 工作，并介绍先前的 FDE 经历。"
+        }
+      ]
+    },
+    {
+      "id": "dxc",
+      "title": "DXC will integrate Claude into the systems banks, airlines, and other regulated industries rely on",
+      "url": "https://www.anthropic.com/news/dxc-anthropic-alliance",
+      "date": "2026-06-11",
+      "kind": "partner",
+      "author": "Anthropic / DXC",
+      "topics": [
+        "FDE",
+        "伙伴",
+        "行业",
+        "培训",
+        "驻场"
+      ],
+      "limit": "伙伴承诺，不能当作已达成交付结果。",
+      "claims": [
+        {
+          "id": "dxc-01",
+          "locator": "For its FDE program",
+          "summary": "DXC 计划从现有开发团队选拔，与 Anthropic 的认证结合，并增加自有行业课程。"
+        },
+        {
+          "id": "dxc-02",
+          "locator": "Paul Smith",
+          "summary": "Anthropic 商务负责人 Paul Smith 在公告中强调 DXC 先在自身运营中按客户面对的合规要求验证，再分行业推广。",
+          "speaker": "Paul Smith (Anthropic)"
+        }
+      ]
+    },
+    {
+      "id": "acc",
+      "title": "Accenture and Anthropic launch multi-year partnership to move enterprises from AI pilots to production",
+      "url": "https://www.anthropic.com/news/anthropic-accenture-partnership",
+      "date": "2025-12-09",
+      "kind": "partner",
+      "author": "Anthropic / Accenture",
+      "topics": [
+        "FDE",
+        "培训",
+        "Accenture",
+        "伙伴"
+      ],
+      "limit": "公告中的培训总数包含多类专业人员。",
+      "claims": [
+        {
+          "id": "acc-01",
+          "locator": "reinvention deployed",
+          "summary": "Accenture 在客户环境内嵌入 Claude 的人员包括使用本地岗位名称的派驻工程师。"
+        }
+      ]
+    },
+    {
+      "id": "ust",
+      "title": "UST is bringing Claude to physical AI",
+      "url": "https://www.anthropic.com/news/ust-claude",
+      "date": "2026-07-09",
+      "kind": "partner",
+      "author": "Anthropic / UST",
+      "topics": [
+        "FDE",
+        "培训",
+        "伙伴",
+        "行业"
+      ],
+      "limit": "覆盖多种岗位的培训承诺，无法据此计算 FDE 人数或投资回报。",
+      "claims": [
+        {
+          "id": "ust-01",
+          "locator": "forward-deployed engineers",
+          "summary": "UST 宣布的培训范围同时覆盖架构师、行业专家以及与客户团队协作的派驻工程师等角色。"
+        }
+      ]
+    },
+    {
+      "id": "cert",
+      "title": "Four role-based certifications for the people who put Claude to work for customers",
+      "url": "https://claude.com/resources/articles/four-role-based-claude-certifications",
+      "date": "2026-07-23",
+      "kind": "partner",
+      "author": "Claude / Anthropic",
+      "topics": [
+        "FDE",
+        "培训",
+        "认证",
+        "伙伴",
+        "EPAM"
+      ],
+      "limit": "合作伙伴队伍计划不能替代实操验收。",
+      "claims": [
+        {
+          "id": "cert-01",
+          "locator": "EPAM",
+          "summary": "文中将 EPAM 专门从事前线部署的工程师作为更大认证队伍中的一部分。"
+        }
+      ]
+    },
+    {
+      "id": "hcl",
+      "title": "HCLTech joins the Claude Partner Network as a Global Premier partner",
+      "url": "https://claude.com/resources/articles/hcltech-joins-claude-partner-network",
+      "date": "2026-10-21",
+      "kind": "partner",
+      "author": "Claude / HCLTech",
+      "topics": [
+        "FDE",
+        "伙伴",
+        "沙箱",
+        "上线",
+        "测试"
+      ],
+      "limit": "伙伴拟提供的试验机制，无法确认客户已经投产。",
+      "claims": [
+        {
+          "id": "hcl-01",
+          "locator": "forward-deployed engineers",
+          "summary": "HCLTech 计划在客户部署前提供隔离环境，用其系统和数据测试方案。"
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "title": "Building a new enterprise AI services company with Blackstone, Hellman & Friedman, and Goldman Sachs",
+      "url": "https://www.anthropic.com/news/enterprise-ai-services-company",
+      "date": "2026-05-04",
+      "kind": "adjacent",
+      "author": "Anthropic",
+      "topics": [
+        "企业服务",
+        "交付",
+        "调研",
+        "产品",
+        "顾问"
+      ],
+      "limit": "公告中的假想示例不算客户实绩，文中也未将所有参与者称为 FDE。",
+      "claims": [
+        {
+          "id": "services-01",
+          "locator": "a small team",
+          "summary": "公告描述小组先与客户定位价值，再由企业服务公司的工程师与 Applied AI 人员共同开发。"
+        }
+      ]
+    },
+    {
+      "id": "curative",
+      "title": "How Curative is building a national provider network with agents on Claude",
+      "url": "https://claude.com/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude",
+      "date": "2026-11-10",
+      "kind": "case",
+      "author": "Camy Pearson / Michael Segner",
+      "topics": [
+        "案例",
+        "客户",
+        "多代理",
+        "人审",
+        "例外",
+        "合同",
+        "分工"
+      ],
+      "limit": "客户案例，未证实由 Anthropic FDE 实施。不能把其权限、效果或架构直接套用到其他客户。",
+      "claims": [
+        {
+          "id": "curative-01",
+          "locator": "Gwen:",
+          "summary": "Curative 按单个合作方隔离上下文，另设费率复核并将非常规事项交人审批。适合与子智能体合并文章对读。"
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "title": "Working with AI",
+      "url": "https://www.anthropic.com/research/working-with-ai",
+      "date": "2026-11-23",
+      "kind": "research",
+      "author": "Anthropic",
+      "topics": [
+        "企业研究",
+        "采用",
+        "推广",
+        "组织",
+        "业务指标",
+        "ROI",
+        "访谈"
+      ],
+      "limit": "美国企业客户的定性访谈，存在样本选择限制，不能证明因果或普遍回报率。",
+      "claims": [
+        {
+          "id": "work-01",
+          "locator": "66 interviews",
+          "summary": "研究访谈了 58 家企业客户，共 66 次。既观察到管理层推动的自动化，也观察到员工自发试验。"
+        },
+        {
+          "id": "work-02",
+          "locator": "Reorganizing around AI",
+          "summary": "受访案例显示协作关系和责任划分会随采用变化，使用量难以单独说明价值归属。"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Building effective agents",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "date": "2024-12-19",
+      "kind": "engineering",
+      "author": "Erik S. / Barry Zhang",
+      "topics": [
+        "架构",
+        "规则",
+        "工作流",
+        "智能体",
+        "workflow",
+        "agent",
+        "选型"
+      ],
+      "limit": "通用工程经验，未规定企业签字流程。",
+      "claims": [
+        {
+          "id": "build-01",
+          "locator": "When (and when not)",
+          "summary": "比较预定义的工作流与模型动态决定下一步的智能体，在简单方案能满足目标时控制复杂度。"
+        }
+      ]
+    },
+    {
+      "id": "evals",
+      "title": "Demystifying evals for AI agents",
+      "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "date": "2026-01-09",
+      "kind": "engineering",
+      "author": "Mikaela Grace / Jeremy Hadfield / Rodrigo Olivares / Jiri De Jonghe",
+      "topics": [
+        "评测",
+        "验收",
+        "评分器",
+        "校准",
+        "失败",
+        "回归",
+        "evals"
+      ],
+      "limit": "通用评测方法，具体风险分级与放行线需要客户认可。",
+      "claims": [
+        {
+          "id": "evals-01",
+          "locator": "calibrated with human experts",
+          "summary": "由领域专家校准模型评分器，用自动评测、线上监测和定期人审互相补充。"
+        }
+      ]
+    }
+  ]
+}

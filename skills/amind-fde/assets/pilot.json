@@ -1,0 +1,11 @@
+{
+  "currency": "CNY",
+  "eligible_cases": 1200,
+  "adoption": 0.5,
+  "before_minutes": 12,
+  "after_minutes": 7,
+  "variable_per_use": 0.8,
+  "fixed_monthly": 600,
+  "setup_cost": 9000,
+  "cash_per_hour": null
+}

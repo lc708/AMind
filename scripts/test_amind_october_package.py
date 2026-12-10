@@ -17,7 +17,7 @@ class OctoberPackageTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data=ROOT/'skills/amind/data';cls.manifest=json.loads((cls.data/'manifest.json').read_text())
-        if cls.manifest['release_id']!='amind-v1-increment-2026-10-30':raise RuntimeError('package October 30 before integration checks')
+        if cls.manifest['source_observation_cutoff']<'2026-10-30':raise RuntimeError('package October 30 before integration checks')
         cls.rules=lifecycle.load_records(cls.data,cls.manifest)
         cls.db=sqlite3.connect((cls.data/'amind-full-index.sqlite3').resolve().as_uri()+'?mode=ro&immutable=1',uri=True)
         cls.db.row_factory=sqlite3.Row
@@ -82,7 +82,7 @@ class OctoberPackageTests(unittest.TestCase):
             'claude.dev/blog/automating-eval-design-and-hillclimbing','import-ai-477','import-ai-478','public-benefit-report']
         for needle in needles:
             with self.subTest(source=needle):self.assertGreater(self.db.execute('SELECT count(*) FROM sources WHERE canonical LIKE ?',('%'+needle+'%',)).fetchone()[0],0)
-        self.assertEqual(self.db.execute("SELECT count(*) FROM sources WHERE canonical LIKE '%claude.dev/blog/%'").fetchone()[0],10)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM sources WHERE canonical LIKE '%claude.dev/blog/%' AND published_at <= '2026-10-30'").fetchone()[0],10)
 
     def test_reviewed_gold_bytes_remain_identical(self):
         self.assertEqual(hashlib.sha256((self.data/'evidence-kernel.jsonl').read_bytes()).hexdigest(),

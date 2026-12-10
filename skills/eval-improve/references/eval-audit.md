@@ -54,3 +54,5 @@ Use `compare_runs.py --allow-legacy` only for exploration of old artifacts. Its 
 ## Deliver
 
 State whether the evaluation can support its intended decision. Show the highest-impact invalidity first, the raw evidence that establishes it, and the smallest correction. Distinguish what was executed from what was inspected. Record remaining uncertainty and which new observation would resolve it.
+
+Check the [timing boundaries](timing.md) independently. Require the measured denominator for each reported percentile and inspect retry classification, billed failures and missing usage.

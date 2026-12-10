@@ -38,7 +38,7 @@ AMind's evidence tools use only the Python standard library. Install Git LFS bef
 ```bash
 python3 -B scripts/test_amind_skill.py
 python3 -B scripts/verify_amind_increment.py
-python3 -B scripts/verify_amind_refresh.py
+python3 -B scripts/verify_amind_snapshot.py
 python3 -B scripts/test_amind_refresh.py
 python3 -B scripts/test_amind_refresh_sources.py
 python3 -B scripts/verify_amind_increment.py --historical
@@ -47,9 +47,9 @@ python3 -B scripts/verify_amind_v1_release.py
 
 Changes to packaged Skill data must remain deterministically generated from the selected release and preserve manifest hashes and row counts. Current totals and the collection cutoff are authoritative in `skills/amind/data/manifest.json`; inspect them with `query.py summary` and `stats --json` instead of copying an old total into prose. Keep original v1 and dated increments immutable; append reviewed updates and dated eligibility decisions in a new release.
 
-The current knowledge package is **1.4.0**, observed through **2026-10-30**. `verify_amind_increment.py` selects its matching verifier; `--historical` independently checks the September 1.2.1 snapshot. `build_amind_skill.py --check` targets original `amind-v1` and is not a check of an incremented package. Test current eligibility, earlier `--as-of` dates, explicitly included history, corrections and future-effective material without deleting the underlying evidence. `--current` never implies a web fetch or verification beyond the recorded cutoff.
+The current knowledge package is **1.5.0**, observed through **2026-12-07**. `verify_amind_increment.py` selects its matching verifier; `--historical` independently checks the September 1.2.1 snapshot. `build_amind_skill.py --check` targets original `amind-v1` and is not a check of an incremented package. Test current eligibility, earlier `--as-of` dates, explicitly included history, corrections and future-effective material without deleting the underlying evidence. `--current` never implies a web fetch or verification beyond the recorded cutoff.
 
-For **Engineering 0.4.1 / Eval Improve 0.5.1**, run:
+For **Engineering 0.5.0 / Eval Improve 0.6.0**, run:
 
 ```bash
 python3 -B scripts/test_amind_app_skills.py
@@ -60,7 +60,7 @@ python3 -B scripts/check_amind_capability_map.py
 python3 -B scripts/verify_amind_application_skills.py --output .codex-tmp/application-checks.json
 ```
 
-The combined application verifier includes the original four suites plus billing/Decisions, method diagnostics and all-package installation checks. Run the portable snapshot, curation and replay suites for knowledge changes. Current totals and package hashes are recorded in the [October 30 verification receipt](reviews/2026-10-30-update/validation/final.json). These checks need Python 3.9+ and Node.js 18+, use local fixtures and make no live model calls. A cropped successful subset is not full coverage.
+The combined application verifier includes the original four suites plus billing/Decisions, method diagnostics and all-package installation checks. Run the portable snapshot, curation and replay suites for knowledge changes. Current totals and package hashes are recorded in the [December 7 verification receipt](reviews/2026-12-07-update/validation/final.json). These checks need Python 3.9+ and Node.js 18+, use local fixtures and make no live model calls. A cropped successful subset is not full coverage.
 
 Keep licenses/source pins current. The current engineering inventory covers 96 files/1,346 sections at `dbd4588f9e1033efb41dad4bef2f7947c8993d44`; retain the old 81-file inventory and September acceptance reports as historical evidence. Use `check_amind_capability_map.py --upstream /path/to/pinned/claude-api` to verify actual source hashes, since the default check validates metadata/local resources only. Distinguish coverage, local tests, live service compatibility and independent model/skill behavior; none can silently substitute for another. Do not run paid target/judge calls without an established task budget.
 
@@ -89,4 +89,4 @@ AMind 欢迎证据修正、真实用例与评测、Agent Skills 客户端兼容�
 
 所有贡献都必须保留四条边界：研究问题不等于公开结论，机构材料不自动等于个人观点，原始作品与后续版本不能混写，直接证据与推断必须分开。安全问题请按 [`SECURITY.md`](SECURITY.md) 私下报告。
 
-当前知识 1.4.0、Engineering 0.4.1、Eval Improve 0.5.1 独立版本化。知识数量以 manifest／`summary`／`stats` 为准；更正和取代通过带来源、日期与目标身份的资格记录处理，保留原始证据和历史发布。当前离线检查数量和分项见上文。10 月 18 日对照中，所测知识／时效与 helper 合同改善，技能引导的模型工程与评估任务持平；24 次 CLI 执行覆盖 12 个配对任务，每个任务每版仅一次。真实 API、生产质量及实际费用需另行测量，9 月未达整体优于标准的结论不因新增测试而改写。工作场景三轮对照经评分语义修正后，工程仅网关出现一次拒绝合同差异，其余工程／评测任务持平；政策题的引用支持有所改善。42 次主执行、6 次确认、评分器修正与工具配置偏差见[工作场景评估报告](reviews/2026-10-19-workplace/report.zh-CN.md)。
+当前知识 1.5.0、Engineering 0.5.0、Eval Improve 0.6.0 独立版本化。知识数量以 manifest／`summary`／`stats` 为准；更正和取代通过带来源、日期与目标身份的资格记录处理，保留原始证据和历史发布。当前离线检查数量和分项见上文。10 月 18 日对照中，所测知识／时效与 helper 合同改善，技能引导的模型工程与评估任务持平；24 次 CLI 执行覆盖 12 个配对任务，每个任务每版仅一次。真实 API、生产质量及实际费用需另行测量，9 月未达整体优于标准的结论不因新增测试而改写。工作场景三轮对照经评分语义修正后，工程仅网关出现一次拒绝合同差异，其余工程／评测任务持平；政策题的引用支持有所改善。42 次主执行、6 次确认、评分器修正与工具配置偏差见[工作场景评估报告](reviews/2026-10-19-workplace/report.zh-CN.md)。

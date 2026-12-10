@@ -10,3 +10,6 @@ release/amind-v1-increment-2026-10-18/sources/texts/** -whitespace
 release/amind-v1-increment-2026-10-18/audits/body-diffs/*.diff -whitespace
 reviews/2026-10-18-comparison/**/*.diff -whitespace
 reviews/2026-10-19-workplace/**/*.diff -whitespace
+
+release/amind-v1-increment-2026-12-07/sources/texts/** -whitespace
+release/amind-v1-increment-2026-12-07/audits/body-diffs/*.diff -whitespace

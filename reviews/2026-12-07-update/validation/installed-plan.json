@@ -1,0 +1,20 @@
+{
+  "mode": "plan",
+  "skills": [
+    {
+      "name": "amind",
+      "action": "unchanged",
+      "destination": "$CODEX_HOME/skills/amind"
+    },
+    {
+      "name": "amind-engineering",
+      "action": "unchanged",
+      "destination": "$CODEX_HOME/skills/amind-engineering"
+    },
+    {
+      "name": "eval-improve",
+      "action": "unchanged",
+      "destination": "$CODEX_HOME/skills/eval-improve"
+    }
+  ]
+}

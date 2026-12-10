@@ -62,3 +62,7 @@ Individually favorable changes are not additive by assumption. Register the fina
 ## Evidence table
 
 For each candidate include quality interval and non-inferiority margin, important slices, total/unknown cost, absolute/relative saving, latency/error changes, predicted mechanism and measured counter, repeat/rebuild controls, and decision. Mark infeasible or untested settings. Keep the Pareto frontier without hiding candidates that improved cost but failed quality.
+
+## Cache checks after changing effort
+
+Treat each model and effort pair as a separate cold measurement until you have cache evidence. Changing top-level effort can change the rendered Messages prefix. Measure cache reads and writes before and after each switch against unchanged continuations on the same endpoint. Verify per-message support with the actual model and thinking settings. Repeat with production traffic proportions before claiming savings. See [timing and retries](timing.md).

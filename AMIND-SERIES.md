@@ -1,12 +1,13 @@
 # AMind skill series
 
-AMind now has a knowledge skill and two application skills. The application layer provides reusable AI engineering and evaluation methods, executable diagnostics and a provider-neutral experiment runner. It learns from the pinned `claude-api` workflows and requires no Claude runtime or account. Codex is the current host; the target application need not use a Codex harness. Attribution and Apache-2.0 notices remain with the adapted source.
+AMind has one knowledge skill and three application skills for enterprise delivery, engineering and evaluation. All run without a Claude account or runtime. The engineering and evaluation packages retain the attribution and Apache-2.0 notices for their adapted `claude-api` workflows.
 
 | Skill | Version | Purpose |
 |---|---|---|
-| [`amind`](skills/amind/SKILL.md) | 1.4.0 | Source-grounded judgment from public evidence observed through 2026-10-30, with dated eligibility and retained history |
-| [`amind-engineering`](skills/amind-engineering/SKILL.md) | 0.4.1 | Prompt/contract audits, migrations, native multi-agent contracts, durable phased work, 13 templates and cache/state diagnostics |
-| [`eval-improve`](skills/eval-improve/SKILL.md) | 0.5.1 | Application/grader runner, exact billing scope, judge calibration/drift, fixed stage coverage, persistent failure limits and strict comparison |
+| [`amind`](skills/amind/SKILL.md) | 1.5.0 | Source-grounded judgment from public evidence observed through 2026-12-07, with dated eligibility and retained history |
+| [`amind-fde`](skills/amind-fde/SKILL.md) | 0.1.0 | Anthropic field practice, customer discovery, pilot economics, launch evidence, handoff and FDE teams. Independent sources observed 2026-12-09 |
+| [`amind-engineering`](skills/amind-engineering/SKILL.md) | 0.5.0 | Prompt and harness audits, latency optimization, migrations, native multi-agent contracts, durable phased work, 13 templates and cache/state diagnostics |
+| [`eval-improve`](skills/eval-improve/SKILL.md) | 0.6.0 | Application/grader runner, separate request timing, exact billing scope, judge calibration/drift, fixed stage coverage, persistent failure limits and strict comparison |
 
 The evidence release and application skills have independent versions. Engineering instructions are not new evidence about Anthropic's public position. `eval-improve` keeps its existing invocation name and appears as **AMind Eval Improve** in skill UI metadata.
 
@@ -14,7 +15,7 @@ The knowledge [manifest](skills/amind/data/manifest.json), `query.py summary` an
 
 ## Install from this checkout
 
-Materialize the knowledge index with `git lfs pull` after cloning; see the bilingual README for prerequisites and the payload verification command. The installer handles the two application skills by default; add `--with-knowledge` to validate and install all three together with one rollback backup. Python 3.9+ is needed for the local helpers; Node.js 18+ is needed only for the retained upstream lite reporter and its tests. The new full reporter uses Python alone. Actual Codex collection additionally needs a compatible Codex CLI and an existing working login. No extra package or model call is needed for installation, comparison or report generation.
+Materialize the knowledge index with `git lfs pull` after cloning; see the bilingual README for prerequisites and the payload verification command. The installer handles the three application skills by default. Add `--with-knowledge` to validate and install all four together with one rollback backup. Python 3.9+ is needed for the local helpers; Node.js 18+ is needed only for the retained upstream lite reporter and its tests. The new full reporter uses Python alone. Actual Codex collection additionally needs a compatible Codex CLI and an existing working login. No extra package or model call is needed for installation, comparison or report generation.
 
 ```bash
 python3 scripts/install_amind_series.py
@@ -23,11 +24,13 @@ python3 scripts/install_amind_series.py --apply --replace
 
 The first command previews. The second installs to `$CODEX_HOME/skills` (default `~/.codex/skills`), backs up differing existing copies under the adjacent `skill-backups/` directory, verifies hashes and leaves identical copies untouched. Backups are outside skill discovery to avoid duplicate names. Use `--dest /your/skill-directory` for another destination. If a running client does not refresh skills automatically, start a new session or reload it.
 
-The source directories are independently installable, but installing both preserves the evaluation routing. Maintain changes here, run checks, then reinstall; personal copies are deployment artifacts.
+The source directories are independently installable. FDE includes its own offline evidence and needs no knowledge index. Maintain changes here, run checks, then reinstall.
 
 ## Use / 使用
 
 ```text
+用 $amind-fde 梳理 Anthropic 公开谈过的 FDE 选客标准，区分团队访谈、官方文章和你的推断。
+用 $amind-fde 复盘售后退换货流程，设计只读试点、验收标准和回退方案。
 用 $amind-engineering prompt-audit 检查这个项目的提示词和工具说明，给出问题与修改建议。
 用 $amind-engineering cost-optimize 分析当前应用的开销，并在质量达标的前提下优化。
 用 $amind-engineering migrate 把指定集成迁移到我选定的 OpenAI 模型和 API。
@@ -47,6 +50,7 @@ Engineering's template planner also plans by default. Its explicit local write p
 ## Check and maintain
 
 ```bash
+python3 -B scripts/test_amind_fde.py
 python3 -B scripts/test_amind_app_skills.py
 python3 -B scripts/test_amind_capability_kernel.py
 python3 -B scripts/test_amind_behavior_regressions.py
@@ -55,7 +59,7 @@ python3 -B scripts/check_amind_capability_map.py
 python3 -B scripts/verify_amind_application_skills.py --output .codex-tmp/application-checks.json
 ```
 
-Current offline verification is recorded in the [October 30 receipt](reviews/2026-10-30-update/validation/final.json). The previous shipping baseline had 220 tests; this refresh adds native cache/Decisions, method diagnostics, all-package installation, portable-source replay, curation and index-transition checks. They use local fixtures and make no live model calls.
+The FDE [December 9 review](reviews/2026-12-09-fde/report.zh-CN.md) covers its evidence, examples and application checks. Prior verification is recorded in the [December 7 receipt](reviews/2026-12-07-update/validation/final.json). The December checks include timing coverage and dated knowledge transitions. They use local fixtures and make no live model calls.
 
 The current engineering [source map](skills/amind-engineering/references/capability-map.md) pins `dbd4588f9e1033efb41dad4bef2f7947c8993d44` (2026-10-09): 96 files and 1,346 Markdown section locators. Its [original 81-file/1,005-section inventory](skills/amind-engineering/references/upstream-capabilities-2026-09-29.json) remains historical evidence. The map checker validates metadata/resources by default; `--upstream` adds byte/hash validation against a checkout of that exact pin. File coverage does not establish hosted-feature parity or behavioral superiority.
 
@@ -67,10 +71,18 @@ Three repetitions on work-like projects found one gateway-contract difference an
 
 The original raw execution files are preserved in [checksum-bound review archives](reviews/2026-10-19-shipping/README.md). Run `python3 -B scripts/restore_amind_review_artifacts.py --apply` before opening raw-run links in a fresh checkout; restoration copies regular files only and executes no captured code.
 
-当前版本为知识 1.4.0 / Engineering 0.4.1 / Eval Improve 0.5.1，离线检查数量和分项见上文。分阶段执行、多代理归属、费用身份、评分器、覆盖率和报告合同有本地回归；10 月 18 日对照记录了所测知识／时效与 helper 合同的改善，技能引导的模型工程与评估任务持平。24 次 CLI 任务执行覆盖 12 个配对任务，每个任务每版仅运行一次，不足以推出普遍优势。真实 API 兼容与生产质量、成本仍需另行验证；9 月未达到整体优于标准的结论保留。知识覆盖量与截止日期以独立 manifest 为准。工作场景三轮对照经评分语义修正后，工程仅网关出现一次拒绝合同差异，其余工程／评测任务持平；政策题的引用支持有所改善。42 次主执行、6 次确认、评分器修正与工具配置偏差见[工作场景评估报告](reviews/2026-10-19-workplace/report.zh-CN.md)。
+当前版本为知识 1.5.0 / FDE 0.1.0 / Engineering 0.5.0 / Eval Improve 0.6.0，离线检查数量和分项见上文。分阶段执行、多代理归属、费用身份、评分器、覆盖率和报告合同有本地回归；10 月 18 日对照记录了所测知识／时效与 helper 合同的改善，技能引导的模型工程与评估任务持平。24 次 CLI 任务执行覆盖 12 个配对任务，每个任务每版仅运行一次，不足以推出普遍优势。真实 API 兼容与生产质量、成本仍需另行验证；9 月未达到整体优于标准的结论保留。知识覆盖量与截止日期以独立 manifest 为准。工作场景三轮对照经评分语义修正后，工程仅网关出现一次拒绝合同差异，其余工程／评测任务持平；政策题的引用支持有所改善。42 次主执行、6 次确认、评分器修正与工具配置偏差见[工作场景评估报告](reviews/2026-10-19-workplace/report.zh-CN.md)。
+
+## December 9 update
+
+[`amind-fde`](skills/amind-fde/SKILL.md) adds the four articles in Notes from the Field, attributed public remarks, partner and customer examples, hiring and adjacent engineering evidence. Search the [standalone index](skills/amind-fde/references/evidence.json) with `python3 skills/amind-fde/scripts/evidence.py --kind field --list`. See the [worksheets](skills/amind-fde/assets/field-kit.md) and [scope and verification](reviews/2026-12-09-fde/report.zh-CN.md). The knowledge release retains its December 7 cutoff.
+
+## December 7 update
+
+[Knowledge 1.5.0](release/amind-v1-increment-2026-12-07/reports/update.zh-CN.md) adds 91 analysis units and keeps the October evidence searchable. [Engineering 0.5.0](skills/amind-engineering/references/december-methods.md) adds harness review, latency and integration workflows. [Eval Improve 0.6.0](skills/eval-improve/references/timing.md) adds adapter-reported final request timing alongside the existing runner clock. The [series report](reviews/2026-12-07-update/report.zh-CN.md) distinguishes reviewed upstream changes from local implementation.
 
 ## October 30 update
 
 Knowledge 1.4.0 appends the October 30 observation to the immutable October 18 release. Engineering 0.4.0 adds executable architecture/review/oversight/handoff diagnostics; Eval Improve 0.5.0 adds native cache/Decisions contracts. See the [update and verification report](reviews/2026-10-30-update/report.zh-CN.md).
 
-To validate and install all three packages together, including the materialized knowledge index, use `python3 -B scripts/install_amind_series.py --with-knowledge --apply --replace`. The installer stages the complete set, keeps previous copies outside skill discovery and rolls back publication failures. Omit `--apply` to preview.
+To validate and install all four packages together, including the materialized knowledge index, use `python3 -B scripts/install_amind_series.py --with-knowledge --apply --replace`. The installer stages the complete set, keeps previous copies outside skill discovery and rolls back publication failures. Omit `--apply` to preview.

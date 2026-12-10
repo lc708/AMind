@@ -94,4 +94,10 @@ scripts/*
 !scripts/test_amind_october_methods.py
 !scripts/test_amind_billing_refresh.py
 !scripts/test_amind_series_installation.py
+!scripts/test_amind_fde.py
 !scripts/test_amind_october_package.py
+
+# December knowledge refresh and regression checks
+!config/amind-refresh-2026-12-07-sources.json
+!scripts/curate_amind_december.py
+!scripts/test_amind_december.py
