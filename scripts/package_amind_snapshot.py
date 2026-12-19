@@ -15,6 +15,7 @@ import re
 import shutil
 import sys
 import tempfile
+from datetime import datetime
 
 import build_amind_skill_index as indexer
 from package_amind_refresh import rows, write, write_rows
@@ -23,8 +24,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'skills/amind/scripts'))
 import lifecycle
 
-DEFAULT_RELEASE = 'release/amind-v1-increment-2026-12-19'
-DEFAULT_BASE = 'release/amind-v1-increment-2026-12-07'
+DEFAULT_RELEASE = 'release/amind-v1-increment-2026-12-20'
+DEFAULT_BASE = 'release/amind-v1-increment-2026-12-19'
 TABLES = [('analysis-units', 'analysis_unit_id'), ('atomic-claims', 'claim_id'), ('passages', 'passage_id'),
           ('claim-attribution-audit', 'claim_id'), ('theme-membership', 'claim_id')]
 SUPPLEMENTS = {
@@ -97,7 +98,10 @@ def update_synthesis(data, base, release_id, date, units, claims, audits):
     new_ids = {c['claim_id'] for c in rows(data.parent / 'delta/atomic-claims.jsonl.gz')}
     direct_ids = {a['claim_id'] for a in audits if a['synthesis_disposition'] == 'eligible_for_source_level_synthesis'}
     supplements, voice_notes = SUPPLEMENTS, VOICE_NOTES
-    if date in ('2026-12-07', '2026-12-19'):
+    if date == '2026-12-20':
+        # A targeted update keeps the dates and evidence of untouched supplements.
+        from curate_amind_december_20 import SUPPLEMENT_UPDATES
+    elif date in ('2026-12-07', '2026-12-19'):
         if date == '2026-12-19':
             from curate_amind_december_19 import THEMES, VOICES
         else:
@@ -116,6 +120,20 @@ def update_synthesis(data, base, release_id, date, units, claims, audits):
             match = re.search(r'\b(?:19|20)\d{2}\b', unit_by_id[uid].get('published_at', ''))
             year = int(match.group()) if match else None
             bands['undated' if year is None else 'through_2018' if year <= 2018 else '2019_2022' if year <= 2022 else '2023_2024' if year <= 2024 else '2025_2026'] += 1
+        theme.update(count_scope=release_id, matched_claim_count=len(matched), matched_analysis_unit_count=len(ids),
+            direct_synthesis_claim_count=len(direct), analysis_units_by_time_band=dict(sorted(bands.items())),
+            direct_claims_by_voice_type=dict(sorted(Counter(claim_by_id[m['claim_id']]['voice']['voice_type'] for m in direct).items())),
+            coverage_count_interpretation='all retained historical and current claims; current eligibility is applied during retrieval')
+        if date == '2026-12-20':
+            update = SUPPLEMENT_UPDATES.get(theme['theme_id'])
+            if update:
+                note, suffixes = update
+                additions = [m['claim_id'] for m in direct if m['claim_id'] in new_ids and m['claim_id'][-10:] in suffixes]
+                if len(additions) != len(suffixes) or {cid[-10:] for cid in additions} != set(suffixes):
+                    raise ValueError('missing or ambiguous reviewed supplement evidence')
+                theme.update(current_supplement_zh=note, supplement_as_of=date, supplement_review='AI synthesis; not human Gold',
+                             supplement_claim_ids=theme['supplement_claim_ids'] + sorted(additions))
+            continue
         text, needles = supplements[theme['theme_id']]
         candidates = [m for m in direct if m['claim_id'] in new_ids and any(n in unit_by_id[m['analysis_unit_id']]['canonical'] for n in needles)]
         candidates.sort(key=lambda m: m['claim_id'] not in reviewed)
@@ -125,18 +143,18 @@ def update_synthesis(data, base, release_id, date, units, claims, audits):
             if work in works: continue
             works.add(work); chosen.append(member['claim_id'])
             if len(chosen) == 4: break
-        theme.update(count_scope=release_id, matched_claim_count=len(matched), matched_analysis_unit_count=len(ids),
-            direct_synthesis_claim_count=len(direct), analysis_units_by_time_band=dict(sorted(bands.items())),
-            direct_claims_by_voice_type=dict(sorted(Counter(claim_by_id[m['claim_id']]['voice']['voice_type'] for m in direct).items())),
-            current_supplement_zh=text, supplement_as_of=date, supplement_review='AI synthesis; not human Gold',
-            supplement_claim_ids=chosen, coverage_count_interpretation='all retained historical and current claims; current eligibility is applied during retrieval')
+        theme.update(current_supplement_zh=text, supplement_as_of=date, supplement_review='AI synthesis; not human Gold',
+                     supplement_claim_ids=chosen)
     write_rows(data / 'theme-catalog.jsonl', themes)
     voices = rows(base / 'data/voice-profiles.jsonl')
     for voice in voices:
         direct = [c for c in claims if c['claim_id'] in direct_ids and c['voice']['name'] == voice['name']]
         voice.update(direct_claim_count=len(direct), analysis_unit_count=len({c['evidence'][0]['analysis_unit_id'] for c in direct}),
-            count_scope=release_id, current_supplement_zh=voice_notes[voice['voice_id']], supplement_as_of=date,
-            supplement_review='AI synthesis; not human Gold', supplement_claim_ids=[c['claim_id'] for c in direct if c['claim_id'] in new_ids][:4])
+                     count_scope=release_id)
+        if date != '2026-12-20':
+            voice.update(current_supplement_zh=voice_notes[voice['voice_id']], supplement_as_of=date,
+                         supplement_review='AI synthesis; not human Gold',
+                         supplement_claim_ids=[c['claim_id'] for c in direct if c['claim_id'] in new_ids][:4])
     write_rows(data / 'voice-profiles.jsonl', voices)
 
 
@@ -171,7 +189,7 @@ def seal(release, base, counts=None):
     return manifest['counts']
 
 
-def package(release=DEFAULT_RELEASE, base=DEFAULT_BASE, date='2026-12-19', skill_version='1.6.0', seal_only=False):
+def package(release=DEFAULT_RELEASE, base=DEFAULT_BASE, date='2026-12-20', skill_version='1.7.0', seal_only=False):
     release, base = paths(release, base)
     require_owned_release(release,base,date)
     if seal_only: return seal(release, base)
@@ -220,7 +238,10 @@ def package(release=DEFAULT_RELEASE, base=DEFAULT_BASE, date='2026-12-19', skill
         current_status_scope='claim-bound dated corrections, edition availability and effective windows; historical evidence retained')
     collection = json.loads((release / 'audits/collection-summary.json').read_text())
     discovery = json.loads((release / 'audits/discovery-summary.json').read_text())
-    manifest['source_observation_completed_at'] = collection['completed_at']
+    # A large static source can finish after the last selected article.
+    manifest['source_observation_completed_at'] = max(
+        collection['completed_at'], discovery['completed_at'],
+        key=lambda stamp: datetime.fromisoformat(stamp.replace('Z', '+00:00')))
     manifest['source_coverage'] = {'configured_entry_points': discovery['configured_sources'], 'failed_entry_points': discovery['failed_sources'],
         'body_captures': collection['captured'], 'failed_selected_bodies': len(collection['failed']),
         'retained_capture_records': collection.get('retained_capture_records',collection['captured']),
@@ -248,7 +269,7 @@ def package(release=DEFAULT_RELEASE, base=DEFAULT_BASE, date='2026-12-19', skill
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--release', default=DEFAULT_RELEASE); parser.add_argument('--base', default=DEFAULT_BASE)
-    parser.add_argument('--date', default='2026-12-19'); parser.add_argument('--skill-version', default='1.6.0')
+    parser.add_argument('--date', default='2026-12-20'); parser.add_argument('--skill-version', default='1.7.0')
     parser.add_argument('--seal-only', action='store_true'); args = parser.parse_args()
     print(json.dumps(package(args.release, args.base, args.date, args.skill_version, args.seal_only), indent=2))
 

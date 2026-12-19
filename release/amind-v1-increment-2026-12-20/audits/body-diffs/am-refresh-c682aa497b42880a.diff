@@ -1,0 +1,14 @@
+--- nuwa1804-unit-82350725681b45ac9eff
+
++++ am-refresh-c682aa497b42880a
+
+@@ -52,7 +52,7 @@
+
+ 
+ Labs guard their compute multipliers closely. Discovering them has required extensive work by skilled researchers, but models are becoming better at finding them, which could let many more developers build powerful models with less compute. A multiplier that once took humans over a year to find might now be found by a state-of-the-art AI model in hours.
+ 
+-There would be three main risks if anyone with a Claude account could discover compute multipliers:
++There would be three main risks if compute multipliers were readily discoverable:
+ 
+ - Dangerous models could spread. We try to stop people from using Claude to build bioweapons or commit cyberattacks, but those controls are of limited use if people can simply use Claude to make a powerful new model that doesn’t refuse those requests.
+ 

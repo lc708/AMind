@@ -231,7 +231,10 @@ class Snapshot(old.Refresh):
             reason=''
             recent=old.parse_date(r.get('lastmod','')) >= self.a.since[:10] if r.get('lastmod') else False
             if not translation and s.hostname in allowed:
-                if s.hostname=='claude.dev' and path.startswith('/blog/') and u not in self.known:
+                if (s.hostname=='claude.com' and path.startswith('/changelog/') and u not in self.known
+                        and r.get('native_publication_date','') >= self.a.since[:10]):
+                    reason='native dated release note, including last-cutoff late arrivals'
+                elif s.hostname=='claude.dev' and path.startswith('/blog/') and u not in self.known:
                     reason='developer-blog historical omission; native publication date checked after capture'
                 elif (s.hostname=='claude.com' and path.startswith('/resources/articles/')
                       and not path.endswith('.xml') and u not in self.known
@@ -247,7 +250,10 @@ class Snapshot(old.Refresh):
             if reason:
                 if len(selected)-seed_count<self.a.max_candidates:
                     native=next((v for v in r.get('observed_urls',[]) if normalize(v)==u and v.startswith('https://')),u)
-                    selected.setdefault(u,{**r,'url':native,'selection_reason':reason})
+                    item={**r,'url':native,'selection_reason':reason}
+                    if r.get('native_publication_date'):
+                        item.update(publication_date=r['native_publication_date'],date_source='https://claude.com/changelog')
+                    selected.setdefault(u,item)
                 else: disposition='not_fetched_candidate_limit'
             if u in selected: disposition='selected_body_capture'
             decisions.append({**r,'disposition':disposition,'reason':reason or 'Explicit scope or no qualifying new/recent article signal'})
@@ -257,6 +263,10 @@ class Snapshot(old.Refresh):
 
     def collect(self):
         queue=self.select()
+        # A listing's original publication is supplied by the public job board.
+        board = 'https://boards-api.greenhouse.io/v1/boards/anthropic/jobs'
+        if any(item.get('date_source') == board for item in queue):
+            self.request(board)
         for item in queue:
             address=normalize(item['url'])
             if address.startswith('https://claude.dev/blog/'):
@@ -338,6 +348,14 @@ class Snapshot(old.Refresh):
             if end>0:return [(0,end,'Public Benefit Report table of contents; objective summaries are navigation, not achieved facts')]
         ranges = [(m.start(), m.end(), 'related article navigation')
                   for m in re.finditer(r'(?ms)^Related articles\n.{1,2000}?^View more$', text)]
+        if unit['canonical'].endswith('/news/claude-frontier-academy'):
+            # Keep names and job titles available as context, not propositions.
+            for match in re.finditer(r'(?m)^> “.+?”\n\n([^\n]+\n\n[^\n]+)$',text):
+                ranges.append((*match.span(1),'Partner credit for the preceding quotation'))
+            marker='01\n\n/\n\n07'
+            if marker in text:
+                pos=text.index(marker)
+                ranges.append((pos,pos+len(marker),'Quote carousel position'))
         if '/hhh-robots' in unit['canonical'] and '### C Scenarios' in text:
             ranges.append((text.index('### C Scenarios'), len(text),
                            'robot task fixtures and example transcripts, not author statements'))
@@ -356,6 +374,19 @@ class Snapshot(old.Refresh):
                 right=text.index(end,left) if end else len(text)
                 ranges.append((left,right,'Source examples, secondary material or transcripts outside the reviewed narrative'))
         return ranges
+
+    @staticmethod
+    def attributed_spans(unit, text):
+        """Allow only individually bound Academy quotes, never arbitrary blockquotes."""
+        if unit['canonical'] != 'https://anthropic.com/news/claude-frontier-academy':
+            return
+        for m in re.finditer(r'(?m)^> “(.+?)”\n\n([^\n]+)\n\n([^\n]+)$', text):
+            role, delimiter, org = m[3].rpartition(', ')
+            if not delimiter or not role or not org:
+                raise ValueError('missing Academy speaker credit')
+            yield (*m.span(1), dict(voice_type='third_party_quote', voice_name=m[2],
+                organization=org, role_at_time=role,
+                attribution_basis='Speaker and affiliation credited immediately after this partner quotation.'))
 
     @staticmethod
     def reported_source(unit):
@@ -486,7 +517,9 @@ class Snapshot(old.Refresh):
         put(self.release/'audits/preparation-audit.json',{'analysis_units':len(units),'passages':len(passages),'publication_partitions':dict(collections.Counter(d.get('publication_partition') for d in decisions if d.get('analysis_unit_id'))),'source_dispositions':dict(collections.Counter(d['disposition'] for d in decisions))})
 
     def review(self):
-        if self.date == '2026-12-19':
+        if self.date == '2026-12-20':
+            import curate_amind_december_20 as curation
+        elif self.date == '2026-12-19':
             import curate_amind_december_19 as curation
         elif self.date == '2026-12-07':
             import curate_amind_december as curation
@@ -587,10 +620,10 @@ class Snapshot(old.Refresh):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('stage',choices=['discover','collect','build','review','commit_checkpoints','all'])
-    p.add_argument('--date',default='2026-12-19');p.add_argument('--since',default='2026-12-07')
-    p.add_argument('--baseline',default='release/amind-v1-increment-2026-12-07')
-    p.add_argument('--release',default='release/amind-v1-increment-2026-12-19')
-    p.add_argument('--seeds',default='config/amind-refresh-2026-12-19-sources.json')
+    p.add_argument('--date',default='2026-12-20');p.add_argument('--since',default='2026-12-19')
+    p.add_argument('--baseline',default='release/amind-v1-increment-2026-12-19')
+    p.add_argument('--release',default='release/amind-v1-increment-2026-12-20')
+    p.add_argument('--seeds',default='config/amind-refresh-2026-12-20-sources.json')
     p.add_argument('--workers',type=int,default=10);p.add_argument('--max-candidates',type=int,default=220)
     p.add_argument('--max-bytes',type=int,default=96*1024*1024);p.add_argument('--retry-failed',action='store_true')
     p.add_argument('--deps',action='append',default=[])

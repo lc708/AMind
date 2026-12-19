@@ -1,0 +1,49 @@
+{
+  "baseline": "amind-v1-increment-2026-12-19",
+  "compared": "amind-v1-increment-2026-12-20",
+  "previous_urls": 8098,
+  "current_urls": 8099,
+  "retained": 8098,
+  "removed": [],
+  "added": [
+    {
+      "url": "https://claude.com/marketplace/plugins/singlestore",
+      "disposition": "out_of_scope",
+      "raw_sha256": "1df99821a60b2d9cf2423250557c4a8378a4ffc7d8bb436ccab0d222af13a3a8",
+      "reason": "Third-party marketplace entry credited to SingleStore, outside the public-reasoning corpus."
+    }
+  ],
+  "changed_lastmod": [
+    {
+      "url": "https://anthropic.com/news/expanding-safeguards-ai-research",
+      "previous": "2026-12-19T01:40:05.251Z",
+      "observed": "2026-12-19T16:01:24.149Z",
+      "body_decision": "revised_work",
+      "record_id": "am-refresh-c682aa497b42880a"
+    },
+    {
+      "url": "https://jack-clark.net/2026/12/07/import-ai-484-semi-autonomous-ai-research-googles-cell-llm-and-a-love-letter-for-an-ai",
+      "previous": "2026-12-07T14:02:45Z",
+      "observed": "2026-12-07T15:57:06Z",
+      "body_decision": "unchanged_body",
+      "record_id": "am-refresh-190a055a1c79ec24"
+    }
+  ],
+  "changelog": {
+    "records": 377,
+    "mapped_since_2026_12_07": 81,
+    "recovered_from_previous_capture": [
+      "https://claude.com/changelog/claude-data-generally-available",
+      "https://claude.com/changelog/claude-for-manufacturing",
+      "https://claude.com/changelog/claude-saves-files-to-sharepoint-and-onedrive-faster",
+      "https://claude.com/changelog/desktop-two-new-inference-providers",
+      "https://claude.com/changelog/enterprise-frontier-safeguards-is-now-available-in-beta",
+      "https://claude.com/changelog/ip-allowlist-self-serve",
+      "https://claude.com/changelog/share-plugins"
+    ],
+    "latest_publication": "2026-12-18",
+    "added": [],
+    "removed": []
+  },
+  "scope": "Canonical discovery URLs compared with the prior discovery inventory. Discovery summary new_urls is relative to indexed works. A lastmod change alone cannot establish a publication or revision."
+}

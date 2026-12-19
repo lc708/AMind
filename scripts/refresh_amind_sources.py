@@ -120,6 +120,23 @@ def normalize(u):
  tracking={'fbclid','gclid','mc_cid','mc_eid','_hsenc','hss_channel','ref'}
  query=urllib.parse.urlencode([(k,v) for k,v in urllib.parse.parse_qsl(s.query,keep_blank_values=True) if not k.lower().startswith('utm_') and k.lower() not in tracking],doseq=True)
  return urllib.parse.urlunsplit(('https',host,path,query, ''))
+def changelog_entries(raw):
+ """Reassemble React text chunks before reading the publisher's dated items."""
+ html_text=raw.decode('utf-8')
+ chunks=[]
+ decoder=json.JSONDecoder()
+ for marker in re.finditer(r'self\.__next_f\.push\(\[1,',html_text):
+  try:chunk,_=decoder.raw_decode(html_text,marker.end())
+  except ValueError:continue
+  if isinstance(chunk,str):chunks.append(chunk)
+ payload=''.join(chunks) if chunks else html_text.replace(r'\"','"')
+ dates={}
+ for slug,day in re.findall(r'"slug":"([a-z0-9-]+)","publishedDate":"(\d{4}-\d\d-\d\d)"',payload):
+  if not parse_date(day) or dates.setdefault(slug,day)!=day:
+   raise ValueError('invalid or conflicting changelog date: '+slug)
+ return dates
+
+
 def parse_date(s):
  if not s:return ''
  try:return datetime.fromisoformat(s.replace('Z','+00:00')).date().isoformat()
@@ -353,9 +370,8 @@ class Refresh:
      e=extract_html(b,r.get('final_url',u));found.extend({'url':x['url'],'lastmod':''} for x in e['body_links'])
      if s['id']=='claude-changelog':
       # The publisher embeds dated records separately from the rendered links.
-      payload=b.decode('utf-8').replace(r'\"','"')
-      for slug,day in re.findall(r'"slug":"([a-z0-9-]+)","publishedDate":"(\d{4}-\d\d-\d\d)"',payload):
-       found.append({'url':urllib.parse.urljoin(u,'/changelog/'+slug),'lastmod':day})
+      for slug,day in changelog_entries(b).items():
+       found.append({'url':urllib.parse.urljoin(u,'/changelog/'+slug),'lastmod':day,'native_publication_date':day})
    if s['method']=='seed':found.extend({'url':u,'lastmod':''} for u in s.get('urls',[]))
    elif s.get('url'):visit(s['url'],s['method'])
    return [{**r,'source_id':s['id'],'publisher':s.get('publisher',''),'lane':s['lane']} for r in found],observed
@@ -368,6 +384,8 @@ class Refresh:
    if not urllib.parse.urlsplit(u).hostname:continue
    if u not in unique:unique[u]={**r,'url':u,'discovery_change':'known_url' if u in self.known else 'new_url','sources':[],'observed_urls':[]}
    unique[u]['sources'].append(r['source_id'])
+   if r.get('native_publication_date'):
+    unique[u]['native_publication_date']=r['native_publication_date']
    if r['url'] not in unique[u]['observed_urls']:unique[u]['observed_urls'].append(r['url'])
   putrows(self.release/'audits/discovery-occurrences.jsonl',occ);putrows(self.release/'audits/source-fetches.jsonl',fetches)
   putrows(self.release/'audits/discovery.jsonl',sorted(unique.values(),key=lambda r:r['url']))
@@ -571,7 +589,10 @@ class Refresh:
    ranges=exby[u['analysis_unit_id']]
    def overlap(a,b):return any(a<x['source_char_end'] and b>x['source_char_start'] for x in ranges)
    if not skip:
-    for ss,se in atoms.eligible_spans(text,policy):
+    spans=[(a,b,None) for a,b in atoms.eligible_spans(text,policy)]
+    if hasattr(self,'attributed_spans'):
+     spans.extend(self.attributed_spans(u,text))
+    for ss,se,speaker in sorted(spans,key=lambda span:span[0]):
      for start,end in atoms.sentence_spans(text,ss,se):
       for a,b in atoms.split_long_span(text,start,end,320,280):
        if overlap(p['source_char_start']+a,p['source_char_start']+b):continue
@@ -583,15 +604,17 @@ class Refresh:
        if overlap(p['source_char_start']+loc,p['source_char_start']+loc+len(q)):continue
        used[u['analysis_unit_id']].add(q);fragment=a>start or b<end
        prop=atoms.normalize_proposition(text[a:b],v['voice_name'],v['voice_type'],clause_fragment=fragment)
+       if speaker:prop=speaker['voice_name']+' ('+speaker['organization']+'): '+text[a:b].strip()
        if prop in props:prop=prop.rstrip('.')+f" (source unit {u['analysis_unit_id'][-6:]}, passage {p['passage_sequence']}, occurrence {count+1})."
        props.add(prop);kind,force=atoms.classify(text[a:b]);conditions=[]
        if fragment:conditions.append('Clause from a longer source sentence; inspect adjacent passage context.')
        cond=atoms.simulation_condition(text)
        if cond:conditions.append(cond)
        if 'fictional' in text[a:b].lower():conditions.append('The source explicitly describes a fictional evaluation/example, not an actual transaction, company, user conversation or empirical financial outcome.')
-       if reported:conditions.append('Document includes third-party reports or model/prompt artifacts. Mechanical extraction remains reported pending individual passage-context review; not a blanket author endorsement.')
+       if speaker:conditions.append('Named partner quotation. Preserve the speaker and organization when reporting the claim.')
+       elif reported:conditions.append('Document includes third-party reports or model/prompt artifacts. Mechanical extraction remains reported pending individual passage-context review; not a blanket author endorsement.')
        if guest:conditions.append('Named guest author; source host does not imply Anthropic institutional endorsement.')
-       seed={'seed_id':sid('oct-seed-',p['passage_id']+q),'unit_id':u['analysis_unit_id'],'proposition':prop,'quote':q,'claim_type':kind,'epistemic_force':'quoted_position' if reported else force,'domains':atoms.domains_for(text[a:b],u['title']),'conditions':conditions,'invalidation_conditions':[],**v};seeds.append(seed);count+=1
+       seed={'seed_id':sid('oct-seed-',p['passage_id']+q),'unit_id':u['analysis_unit_id'],'proposition':prop,'quote':q,'claim_type':kind,'epistemic_force':'quoted_position' if speaker or reported else force,'domains':atoms.domains_for(text[a:b],u['title']),'conditions':conditions,'invalidation_conditions':[],**(speaker or v)};seeds.append(seed);count+=1
    coverage.append({'passage_id':p['passage_id'],'analysis_unit_id':u['analysis_unit_id'],'claims':count,'processing':'deterministic source-exact extraction; not human review','claimless_reason':None if count else skip or 'No unique eligible author-prose span after source-artifact filters'})
   claims,bindings=atoms.extract_claim_records(seeds,units,passages,json.loads((ROOT/'config/amind-v1-atomic-claim.schema.json').read_text()),self.date,'source-exact deterministic routine extraction with source-artifact exclusions',getattr(self,'extractor_version','amind-refresh-2026-10-18-1'))
   auditpolicy=json.loads((ROOT/'config/nuwa-v1-claim-audit-policy.json').read_text());audits=[auditor.claim_attribution(c,auditpolicy) for c in claims]

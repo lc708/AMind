@@ -1,0 +1,33 @@
+{
+  "verdict": "PASS",
+  "checked_at": "2026-12-20T01:34:35.228461+08:00",
+  "previous_knowledge": "1.6.0",
+  "installed_knowledge": "1.7.0",
+  "backup_verified": true,
+  "changes": {
+    "amind": "replace",
+    "amind-fde": "unchanged",
+    "amind-engineering": "unchanged",
+    "eval-improve": "unchanged"
+  },
+  "source_matches_installed_by_sha256": {
+    "amind": 27,
+    "amind-fde": 16,
+    "amind-engineering": 53,
+    "eval-improve": 35
+  },
+  "standalone_verification": "PASS",
+  "outside_checkout_examples": {
+    "speaker": "Ram Ramalingam",
+    "organization": "Accenture",
+    "passage_checked": "nuwa1-claim-a6fd9161fbc22494a28736a1",
+    "older_beta_in_top_ten": {
+      "2026-12-16": true,
+      "2026-12-17": false
+    },
+    "manager_edition_eligible": {
+      "2026-12-19": false,
+      "2026-12-20": true
+    }
+  }
+}

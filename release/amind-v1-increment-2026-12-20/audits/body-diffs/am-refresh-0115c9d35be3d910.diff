@@ -1,0 +1,28 @@
+--- nuwa1804-unit-15f443deca643d3dac9c
+
++++ am-refresh-0115c9d35be3d910
+
+@@ -4,6 +4,22 @@
+
+ 
+ View updates
+ 
++## Policy proposal on embedded third-party evaluators
++
++Status: Completed December 15, 2026 and removed from the Roadmap on December 18, 2026.
++
++#### Version of this goal as set on: October 19, 2026
++
++Target date: December 15, 2026
++
++Independent evaluation is a core element of our Responsible Scaling Policy and our policy framework for mitigating catastrophic AI risks. We recently committed to going further by embedding independent evaluators, giving them deeper access to models and internal information than external evaluators typically have, while preserving their independence.
++
++We will develop and publish a policy proposal on how governments can support deeper access for independent evaluators, including how evaluators are funded, what access they need, and how their independence is protected. We will draw on our own experience working with them.
++
++Update
++
++December 18, 2026: Policy proposal on embedded third-party evaluators. We consider our policy principles, published on December 15, 2026, to fulfill this goal.
++
+ ## Moving toward an “eyes on everything” state for our internal AI development activities
+ 
+ Status: Security subgoal completed. It was removed from the Roadmap on December 15, 2026. The alignment subgoal remains on the Roadmap.

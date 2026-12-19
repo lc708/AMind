@@ -109,3 +109,8 @@ scripts/*
 
 # December 20 application refresh
 !scripts/test_amind_december_apps.py
+
+# December 20 knowledge snapshot
+!config/amind-refresh-2026-12-20-sources.json
+!scripts/curate_amind_december_20.py
+!scripts/test_amind_december_20.py

@@ -1,0 +1,150 @@
+{
+  "baseline": "amind-v1-increment-2026-12-19",
+  "source_attempts": "source-fetches.jsonl",
+  "source_outcomes": {
+    "anthropic-historical-policy-seeds": {
+      "previous": "failed_discovery",
+      "current": "failed_discovery",
+      "earlier_success": "",
+      "last_success": "",
+      "requests": 12,
+      "failed": [
+        {
+          "url": "https://www.anthropic.com/data-input-controls-and-audit",
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.anthropic.com/identifiers-of-ai-generated-material",
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.anthropic.com/model-reporting-and-information-sharing",
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.anthropic.com/preventing-and-monitoring-model-misuse",
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.anthropic.com/prioritising-research-on-risks-posed-by-ai",
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.anthropic.com/red-teaming-and-model-evaluations",
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.anthropic.com/reporting-structure-for-vulnerabilities",
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.anthropic.com/responsible-capability-scaling",
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.anthropic.com/security-controls-including-securing-model-weights",
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response",
+          "error": "HTTP 404"
+        }
+      ]
+    },
+    "anthropic-notebook-current": {
+      "previous": "failed_discovery",
+      "current": "failed_discovery",
+      "earlier_success": "2026-10-30T08:21:30.959098+00:00",
+      "last_success": "2026-10-30T08:21:30.959098+00:00",
+      "requests": 1,
+      "failed": [
+        {
+          "url": "https://notebook.anthropic.com/",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    "anthropic-notebook-home": {
+      "previous": "failed_discovery",
+      "current": "failed_discovery",
+      "earlier_success": "2026-10-30T08:21:30.959098+00:00",
+      "last_success": "2026-10-30T08:21:30.959098+00:00",
+      "requests": 1,
+      "failed": [
+        {
+          "url": "https://notebook.anthropic.com/",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    "anthropic-notebook-sitemap": {
+      "previous": "failed_discovery",
+      "current": "failed_discovery",
+      "earlier_success": "2026-10-30T08:21:30.959098+00:00",
+      "last_success": "2026-10-30T08:21:30.959098+00:00",
+      "requests": 1,
+      "failed": [
+        {
+          "url": "https://notebook.anthropic.com/sitemap.xml",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    "dario-archive": {
+      "previous": "failed_discovery",
+      "current": "failed_discovery",
+      "earlier_success": "",
+      "last_success": "",
+      "requests": 1,
+      "failed": [
+        {
+          "url": "https://darioamodei.com/archive",
+          "error": "HTTP 404"
+        }
+      ]
+    },
+    "dario-verified-written-seeds": {
+      "previous": "failed_discovery",
+      "current": "failed_discovery",
+      "earlier_success": "",
+      "last_success": "",
+      "requests": 6,
+      "failed": [
+        {
+          "url": "https://www.judiciary.senate.gov/imo/media/doc/2023-07-26_-_testimony_-_amodei.pdf",
+          "error": "fetch failed"
+        }
+      ]
+    },
+    "jared-kaplan-official-seeds": {
+      "previous": "failed_discovery",
+      "current": "failed_discovery",
+      "earlier_success": "",
+      "last_success": "",
+      "requests": 2,
+      "failed": [
+        {
+          "url": "https://physics-astronomy.jhu.edu/directory/jared-kaplan/",
+          "error": "HTTP 403"
+        },
+        {
+          "url": "https://krieger.jhu.edu/physics/wp-content/uploads/sites/11/2013/05/JaredKaplanCVFall2018.pdf",
+          "error": "HTTP 403"
+        }
+      ]
+    },
+    "jared-kaplan-publications": {
+      "previous": "failed_discovery",
+      "current": "failed_discovery",
+      "earlier_success": "",
+      "last_success": "",
+      "requests": 1,
+      "failed": [
+        {
+          "url": "https://physics-astronomy.jhu.edu/directory/jared-kaplan/",
+          "error": "HTTP 403"
+        }
+      ]
+    }
+  }
+}

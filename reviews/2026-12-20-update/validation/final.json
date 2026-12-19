@@ -1,0 +1,96 @@
+{
+  "verdict": "PASS",
+  "checked_at": "2026-12-20T01:35:19.962903+08:00",
+  "timezone": "Asia/Singapore",
+  "observed": "2026-12-20",
+  "observation_completed_at": "2026-12-19T17:21:21.455409+00:00",
+  "release": "amind-v1-increment-2026-12-20",
+  "baseline": "amind-v1-increment-2026-12-19",
+  "versions": {
+    "amind": "1.7.0",
+    "amind-fde": "0.2.0",
+    "amind-engineering": "0.6.0",
+    "eval-improve": "0.7.0"
+  },
+  "counts": {
+    "analysis_units": 1948,
+    "atomic_claims": 181397,
+    "equivalence_components": 189,
+    "new_claims": 403,
+    "new_passages": 49,
+    "new_units": 12,
+    "passages": 25023,
+    "reviewed_kernel_claims": 54
+  },
+  "lifecycle_decisions": 254,
+  "new_human_gold_rows": 0,
+  "tests": {
+    "total": 399,
+    "passed": 399,
+    "failures": 0,
+    "skipped": 0,
+    "knowledge": 157,
+    "applications": 242,
+    "by_suite": {
+      "test_amind_app_skills": 26,
+      "test_amind_behavior_regressions": 42,
+      "test_amind_billing_refresh": 29,
+      "test_amind_capability_kernel": 68,
+      "test_amind_december": 6,
+      "test_amind_december_19": 9,
+      "test_amind_december_20": 14,
+      "test_amind_december_apps": 20,
+      "test_amind_eval_reporting": 25,
+      "test_amind_fde": 11,
+      "test_amind_increment": 8,
+      "test_amind_october_curation": 28,
+      "test_amind_october_methods": 17,
+      "test_amind_october_package": 8,
+      "test_amind_refresh": 20,
+      "test_amind_refresh_sources": 9,
+      "test_amind_series_installation": 4,
+      "test_amind_skill": 23,
+      "test_amind_snapshot_contracts": 22,
+      "test_amind_snapshot_package": 10
+    }
+  },
+  "verification": {
+    "current": "PASS",
+    "historical": "PASS",
+    "history_files_unchanged": 4869,
+    "installed": "PASS",
+    "files_matched": 131,
+    "source_files_verified": 117,
+    "release_files_including_manifest": 448,
+    "index_sha256": "14d9b96276ce2a1d0a2584ad6f5f7fc9dc0740dbb74c2f82d5860a2bb6803086",
+    "local_links_checked": 149,
+    "knowledge_manifest_sha256": "486be53fe8e37730d602aa4b7a58b2058f37c2ea2475c68c6b7412c30fe21783",
+    "release_manifest_sha256": "cd94ac931b420d3a98c0f6fd9a8ea4173253c3dd41cd9d044f6d49dcf051fcf1"
+  },
+  "source_coverage": {
+    "body_captures": 29,
+    "configured_entry_points": 97,
+    "failed_entry_points": [
+      "anthropic-historical-policy-seeds",
+      "anthropic-notebook-current",
+      "anthropic-notebook-home",
+      "anthropic-notebook-sitemap",
+      "dario-archive",
+      "dario-verified-written-seeds",
+      "jared-kaplan-official-seeds",
+      "jared-kaplan-publications"
+    ],
+    "failed_selected_bodies": 0,
+    "retained_capture_records": 29,
+    "retained_metadata_only_records": 0,
+    "scope": "configured public entry points, reviewed new/backfill seeds and selected attachments; not complete internet or spoken-interview coverage"
+  },
+  "scope": "Offline regression suites and local retrieval examples. Public captures are recorded in the release. No paid target or judge calls. Incomplete entry points retain prior checkpoints.",
+  "sha256": {
+    "application-checks.json": "6a1786506c73e60bf588caf3a5c93b958e915a54ca11eeccbdb96a60f8f75f57",
+    "december-19-snapshot.json": "dab980d9f42e013c28a2e642e202ef634578307808ca00edd2958fe61b36d4a9",
+    "installation.json": "bdc1833d368a0a74e3ace48ca20c8075a7ccd21611cb188d5e6d8a9d02726321",
+    "knowledge-checks.json": "d825f191cb9237a863a5d4d8516110972cc4bce3e518f37f8caad2ee56fb79d8",
+    "knowledge-snapshot.json": "04672c2c28799c53933a1f186ebeaff11c25e920d8aaa3fa0a7963877d048b40"
+  }
+}

@@ -1,5 +1,6 @@
 """Exercise the December 19 evidence, dated transitions and source recovery."""
 import datetime
+import gzip
 import hashlib
 import json
 import sqlite3
@@ -41,15 +42,21 @@ class December19Package(unittest.TestCase):
         return lifecycle.assess(row,self.rules,date,self.manifest['source_observation_cutoff'])['eligible']
 
     def test_december_population(self):
-        self.assertEqual(self.manifest['source_observation_cutoff'],'2026-12-19')
-        self.assertEqual(self.db.execute('SELECT COUNT(*) FROM sources').fetchone()[0],1936)
-        self.assertEqual(self.db.execute('SELECT COUNT(*) FROM claims').fetchone()[0],180994)
+        self.assertGreaterEqual(self.manifest['source_observation_cutoff'],'2026-12-19')
+        for file, table, key, count in [('analysis-units','sources','analysis_unit_id',1936),
+                                         ('atomic-claims','claims','claim_id',180994)]:
+            with gzip.open(BATCH/'data'/(file+'.jsonl.gz'),'rt') as stream:
+                frozen = {json.loads(line)[key] for line in stream}
+            self.assertEqual(len(frozen),count)
+            self.assertLessEqual(frozen, {r[0] for r in self.db.execute(f'SELECT {key} FROM {table}')})
         dates = [u['published_at'] for u in self.decisions if u.get('analysis_unit_id')]
         self.assertEqual(len(dates),238)
         self.assertEqual(sum('2026-12-08' <= x <= '2026-12-19' for x in dates),134)
         self.assertEqual(dates.count('2026-12-07'),9)
         self.assertEqual(max(dates),'2026-12-18')
-        self.assertEqual(len(self.rules),243)
+        frozen_rules = rows(BATCH/'data/current-status.jsonl')
+        self.assertEqual(len(frozen_rules),243)
+        self.assertEqual(self.rules[:243],frozen_rules)
 
     def test_developer_blog_migrations_are_bound_and_not_reindexed(self):
         self.assertNotIn('not_fetched_candidate_limit',

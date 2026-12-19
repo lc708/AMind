@@ -1,0 +1,140 @@
+[
+  {
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5497409008",
+    "selection_reason": "Reconcile the December 20 FDE companion. Confirm posted responsibilities for this specific role and location.",
+    "publication_unknown": true
+  },
+  {
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5449229008",
+    "selection_reason": "Reconcile the December 20 FDE companion. Confirm posted responsibilities for this specific role and location.",
+    "publication_unknown": true
+  },
+  {
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5302966008",
+    "selection_reason": "First publication of the listing from the public job board. This edition of its responsibilities is confirmed only by capture.",
+    "publication_date": "2026-08-12",
+    "date_source": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs"
+  },
+  {
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5099753008",
+    "selection_reason": "First publication of the listing from the public job board. This edition of its responsibilities is confirmed only by capture.",
+    "publication_date": "2026-02-05",
+    "date_source": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs"
+  },
+  {
+    "selection_reason": "Recheck changed discovery metadata, dated governance pages and companion readings against frozen prior editions.",
+    "url": "https://www.anthropic.com/institute/scaling-agents",
+    "publication_date": "2026-12-15",
+    "authors": [
+      "Zhengdong Wang",
+      "Marina Favaro",
+      "Jack Clark"
+    ]
+  },
+  {
+    "selection_reason": "Recheck changed discovery metadata, dated governance pages and companion readings against frozen prior editions.",
+    "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+    "authors": [
+      "Sam McCandlish"
+    ]
+  },
+  {
+    "selection_reason": "Recheck changed discovery metadata, dated governance pages and companion readings against frozen prior editions.",
+    "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build"
+  },
+  {
+    "selection_reason": "Recheck changed discovery metadata, dated governance pages and companion readings against frozen prior editions.",
+    "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models"
+  },
+  {
+    "selection_reason": "Recheck changed discovery metadata, dated governance pages and companion readings against frozen prior editions.",
+    "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/"
+  },
+  {
+    "selection_reason": "Recheck changed discovery metadata, dated governance pages and companion readings against frozen prior editions.",
+    "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/"
+  },
+  {
+    "selection_reason": "Recheck changed discovery metadata, dated governance pages and companion readings against frozen prior editions.",
+    "url": "https://claude.dev/blog/unhobbling-agent-harnesses/"
+  },
+  {
+    "selection_reason": "Recheck changed discovery metadata, dated governance pages and companion readings against frozen prior editions.",
+    "url": "https://jack-clark.net/2026/12/07/import-ai-484-semi-autonomous-ai-research-googles-cell-llm-and-a-love-letter-for-an-ai/"
+  },
+  {
+    "selection_reason": "Recheck changed discovery metadata, dated governance pages and companion readings against frozen prior editions.",
+    "url": "https://www.anthropic.com/responsible-scaling-policy/roadmap"
+  },
+  {
+    "selection_reason": "Recheck changed discovery metadata, dated governance pages and companion readings against frozen prior editions.",
+    "url": "https://www.anthropic.com/responsible-scaling-policy/updates"
+  },
+  {
+    "url": "https://www.anthropic.com/news/claude-frontier-academy",
+    "selection_reason": "Recover partner quote attribution lost from the October text extraction. The publisher posted this announcement on October 2."
+  },
+  {
+    "url": "https://claude.com/changelog/claude-data-generally-available",
+    "selection_reason": "Recover a dated release note split across HTML data chunks in the previous capture.",
+    "publication_date": "2026-11-10",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/claude-for-manufacturing",
+    "selection_reason": "Recover a dated release note split across HTML data chunks in the previous capture.",
+    "publication_date": "2026-11-12",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/claude-saves-files-to-sharepoint-and-onedrive-faster",
+    "selection_reason": "Recover a dated release note split across HTML data chunks in the previous capture.",
+    "publication_date": "2026-12-02",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/desktop-two-new-inference-providers",
+    "selection_reason": "Recover a dated release note split across HTML data chunks in the previous capture.",
+    "publication_date": "2026-12-10",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/enterprise-frontier-safeguards-is-now-available-in-beta",
+    "selection_reason": "Recover a dated release note split across HTML data chunks in the previous capture.",
+    "publication_date": "2026-11-23",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/ip-allowlist-self-serve",
+    "selection_reason": "Recover a dated release note split across HTML data chunks in the previous capture.",
+    "publication_date": "2026-11-05",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/share-plugins",
+    "selection_reason": "Recover a dated release note split across HTML data chunks in the previous capture.",
+    "publication_date": "2026-09-02",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  }
+]

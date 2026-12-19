@@ -4,7 +4,7 @@ AMind has one knowledge skill and three application skills for enterprise delive
 
 | Skill | Version | Purpose |
 |---|---|---|
-| [`amind`](skills/amind/SKILL.md) | 1.6.0 | Source-grounded judgment from public evidence observed through 2026-12-19, with dated eligibility and retained history |
+| [`amind`](skills/amind/SKILL.md) | 1.7.0 | Source-grounded judgment from public evidence observed through 2026-12-20, with dated eligibility and retained history |
 | [`amind-fde`](skills/amind-fde/SKILL.md) | 0.2.0 | Customer discovery, pilot readiness and economics, launch, handoff and FDE teams. Reviewed 2026-12-20 with 29 sources and 66 attributed summaries |
 | [`amind-engineering`](skills/amind-engineering/SKILL.md) | 0.6.0 | Prompt and harness audits, latency, migration, multi-agent workflows, 13 templates, thread recovery, vision coordinates and post-review follow-up |
 | [`eval-improve`](skills/eval-improve/SKILL.md) | 0.7.0 | Application and grader evaluation, paired request and task timing, within-case variation, billing, judge calibration and quality guardrails |
@@ -72,11 +72,15 @@ Three repetitions on work-like projects found one gateway-contract difference an
 
 The original raw execution files are preserved in [checksum-bound review archives](reviews/2026-10-19-shipping/README.md). Run `python3 -B scripts/restore_amind_review_artifacts.py --apply` before opening raw-run links in a fresh checkout; restoration copies regular files only and executes no captured code.
 
-当前版本为知识 1.6.0 / FDE 0.2.0 / Engineering 0.6.0 / Eval Improve 0.7.0，离线检查数量和分项见上文。分阶段执行、多代理归属、费用身份、评分器、覆盖率和报告合同有本地回归；10 月 18 日对照记录了所测知识／时效与 helper 合同的改善，技能引导的模型工程与评估任务持平。24 次 CLI 任务执行覆盖 12 个配对任务，每个任务每版仅运行一次，不足以推出普遍优势。真实 API 兼容与生产质量、成本仍需另行验证；9 月未达到整体优于标准的结论保留。知识覆盖量与截止日期以独立 manifest 为准。工作场景三轮对照经评分语义修正后，工程仅网关出现一次拒绝合同差异，其余工程／评测任务持平；政策题的引用支持有所改善。42 次主执行、6 次确认、评分器修正与工具配置偏差见[工作场景评估报告](reviews/2026-10-19-workplace/report.zh-CN.md)。
+当前版本为知识 1.7.0 / FDE 0.2.0 / Engineering 0.6.0 / Eval Improve 0.7.0，离线检查数量和分项见上文。分阶段执行、多代理归属、费用身份、评分器、覆盖率和报告合同有本地回归；10 月 18 日对照记录了所测知识／时效与 helper 合同的改善，技能引导的模型工程与评估任务持平。24 次 CLI 任务执行覆盖 12 个配对任务，每个任务每版仅运行一次，不足以推出普遍优势。真实 API 兼容与生产质量、成本仍需另行验证；9 月未达到整体优于标准的结论保留。知识覆盖量与截止日期以独立 manifest 为准。工作场景三轮对照经评分语义修正后，工程仅网关出现一次拒绝合同差异，其余工程／评测任务持平；政策题的引用支持有所改善。42 次主执行、6 次确认、评分器修正与工具配置偏差见[工作场景评估报告](reviews/2026-10-19-workplace/report.zh-CN.md)。
+
+## December 20 knowledge update
+
+[AMind 1.7.0](release/amind-v1-increment-2026-12-20/reports/update.zh-CN.md) adds 12 analysis units, restores Academy speaker credits and checks all 29 FDE references. Its [verification record](reviews/2026-12-20-update/validation/final.json) covers the aligned four packages. The 27 content sources map to indexed passages. The collection and personal identity pages remain reference material.
 
 ## December 20 companion update
 
-[FDE](skills/amind-fde/references/readiness.md) covers all five field articles and helps identify who can resolve a missing pilot dependency. [Engineering](skills/amind-engineering/references/integration-review.md) checks unresolved effects, coordinates and follow-up windows. [Eval Improve](skills/eval-improve/references/field-evaluation.md) reports which cases changed across repetitions and compares [request timing](skills/eval-improve/references/timing.md) separately from task time and the quality decision. The knowledge release remains at its December 19 cutoff.
+[FDE](skills/amind-fde/references/readiness.md) covers all five field articles and helps identify who can resolve a missing pilot dependency. [Engineering](skills/amind-engineering/references/integration-review.md) checks unresolved effects, coordinates and follow-up windows. [Eval Improve](skills/eval-improve/references/field-evaluation.md) reports which cases changed across repetitions and compares [request timing](skills/eval-improve/references/timing.md) separately from task time and the quality decision. The companion checks preceded the December 20 knowledge refresh.
 
 ## December 19 knowledge update
 
