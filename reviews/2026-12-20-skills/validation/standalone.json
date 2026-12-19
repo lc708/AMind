@@ -1,0 +1,132 @@
+{
+  "checked_at": "2026-12-19T16:57:00.649830+00:00",
+  "scope": "Installed skills, unrelated working directory, bundled offline examples only. No API requests.",
+  "amind-fde": {
+    "field_ids": [
+      "agents",
+      "modern",
+      "fold",
+      "always",
+      "infra"
+    ],
+    "shadow": "blocked",
+    "outstanding": [
+      "capacity",
+      "gateway",
+      "runtime",
+      "traces",
+      "evaluation",
+      "compliance",
+      "authority",
+      "isolation",
+      "rollback"
+    ]
+  },
+  "amind-engineering": {
+    "thread": {
+      "status": "reconcile",
+      "missing_or_unresolved": [
+        "notify"
+      ],
+      "preserve_recorded_results": [
+        "reserve"
+      ],
+      "retry": false,
+      "scope": "Review only. No request sent or previous tool effect repeated."
+    },
+    "vision": {
+      "status": "mapped",
+      "source_point": [
+        700.0,
+        340.0
+      ],
+      "scope": "Continuous source pixels only. Recheck the view and target before acting."
+    },
+    "outcomes": {
+      "cohort": "synthetic-checkout-week-1",
+      "window_days": 7,
+      "population": 3,
+      "observed": 2,
+      "incomplete_ids": [
+        "three"
+      ],
+      "reverts": 1,
+      "forward_fixes": 2,
+      "both": 1,
+      "either": 2,
+      "observed_revert_rate": 0.5,
+      "observed_followup_rate": 1.0,
+      "status": "incomplete",
+      "scope": "Descriptive observations on fully followed changes. No release decision or causal comparison."
+    },
+    "aliases": {
+      "stock-watchlist-scanner": "watchlist-scanner",
+      "video-explainer-maker": "explainer-video-maker",
+      "explainer-video": "explainer-video-maker"
+    }
+  },
+  "eval-improve": {
+    "synthetic": true,
+    "split": "val",
+    "repetitions": 2,
+    "variants": {
+      "baseline": {
+        "planned_observations": 8,
+        "scored_observations": 8,
+        "metrics": {
+          "quality": {
+            "mean": 0.25,
+            "scored": 8
+          }
+        },
+        "latency_samples": 8,
+        "final_request_samples": 0,
+        "repeatability": {
+          "quality": {
+            "status": "complete",
+            "planned_cases": 4,
+            "reps": 2,
+            "complete_cases": 4,
+            "changed_case_ids": [],
+            "incomplete_case_ids": [],
+            "changed_fraction_of_complete": 0.0,
+            "mean_within_case_range": 0.0
+          }
+        },
+        "total_cost_usd": 0.0
+      },
+      "v1": {
+        "planned_observations": 8,
+        "scored_observations": 8,
+        "metrics": {
+          "quality": {
+            "mean": 1.0,
+            "scored": 8
+          }
+        },
+        "latency_samples": 8,
+        "final_request_samples": 0,
+        "repeatability": {
+          "quality": {
+            "status": "complete",
+            "planned_cases": 4,
+            "reps": 2,
+            "complete_cases": 4,
+            "changed_case_ids": [],
+            "incomplete_case_ids": [],
+            "changed_fraction_of_complete": 0.0,
+            "mean_within_case_range": 0.0
+          }
+        },
+        "total_cost_usd": 0.0
+      }
+    },
+    "decision": "gates_passed",
+    "scope": "selection_only",
+    "task_timing_pairs": 4,
+    "request_timing": "incomplete",
+    "expected_request_exit": 2,
+    "html_report_checked": true
+  },
+  "verdict": "PASS"
+}

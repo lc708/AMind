@@ -1,0 +1,10 @@
+{
+  "event": "thread_not_found",
+  "expected_context": "shop-A/reader-v2", "actual_context": "shop-A/reader-v2",
+  "history_complete": true, "replayed": false,
+  "tool_ids": ["reserve", "notify"],
+  "effects": [
+    {"tool_id": "reserve", "state": "committed", "result_ref": "fixture-result-1"},
+    {"tool_id": "notify", "state": "unknown", "result_ref": null}
+  ]
+}

@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "observed": "2026-12-09",
+  "version": "0.2.0",
+  "observed": "2026-12-20",
   "sources": [
     {
       "id": "index",
@@ -12,14 +12,16 @@
       "topics": [
         "FDE",
         "现场笔记",
-        "官方合集"
+        "官方合集",
+        "五篇",
+        "Notes from the Field"
       ],
       "limit": "合集会变动。收录关系只能说明编辑归类，不能据此确定每名作者的职称。",
       "claims": [
         {
           "id": "index-01",
           "locator": "Notes from the Field",
-          "summary": "截至观察日，合集列出从想法到投产、常驻智能体、合并子智能体和代码现代化四篇文章。"
+          "summary": "12 月 9 日上次核对有四篇。12 月 20 日复查共五篇，包括 12 月 14 日新增的企业智能体基础设施文章。"
         }
       ]
     },
@@ -680,6 +682,258 @@
           "id": "evals-01",
           "locator": "calibrated with human experts",
           "summary": "由领域专家校准模型评分器，用自动评测、线上监测和定期人审互相补充。"
+        }
+      ]
+    },
+    {
+      "id": "infra",
+      "title": "Don't let infrastructure slow down your agent build",
+      "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+      "date": "2026-12-14",
+      "kind": "field",
+      "author": "Alexander Bricken",
+      "topics": [
+        "基础设施",
+        "项目启动",
+        "第一周",
+        "容量",
+        "数据接入",
+        "环境",
+        "权限",
+        "MCP",
+        "可观测性",
+        "评测",
+        "infrastructure",
+        "readiness",
+        "FDE"
+      ],
+      "limit": "文章以发票流程举例。组件和首周申请可按场景删减，示例样本数不是验收线。",
+      "claims": [
+        {
+          "id": "infra-01",
+          "locator": "Backend access and capacity",
+          "summary": "先向系统负责人核对连接数和速率限制，按并发任务估算峰值，并在获准环境压测。"
+        },
+        {
+          "id": "infra-02",
+          "locator": "A test case schema and data intake",
+          "summary": "让业务专家用真实例子澄清规则，共同定义输入、预期结果和样本提交格式。"
+        },
+        {
+          "id": "infra-03",
+          "locator": "An MCP gateway",
+          "summary": "工具接入需要明确服务身份和访问边界，评测与生产要区分身份和路由。"
+        },
+        {
+          "id": "infra-04",
+          "locator": "An agent runtime",
+          "summary": "共享运行环境让多次重复执行可以并行，并需避免不同试验互相污染状态。"
+        },
+        {
+          "id": "infra-05",
+          "locator": "An observability platform",
+          "summary": "保留可定位到单次运行的工具调用与决策证据，同时约定谁能查看、保存多久。"
+        },
+        {
+          "id": "infra-06",
+          "locator": "An evaluation harness",
+          "summary": "用可重复执行的工具批量运行和评分，避免手工复制结果使版本间难以比较。"
+        },
+        {
+          "id": "infra-07",
+          "locator": "What to request in week one",
+          "summary": "第一周同步确认数据权限、后端容量、样本、网关、运行环境、追踪、评测及合规要求，明确每项负责方和可能的延误。"
+        },
+        {
+          "id": "infra-08",
+          "locator": "When you don't need all of this",
+          "summary": "筛选价值时可先用模拟数据。无工具的单次调用可从表格和短脚本开始，按真实瓶颈增配。"
+        }
+      ]
+    },
+    {
+      "id": "six",
+      "title": "How to evaluate new models: four best practices from six teams",
+      "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models",
+      "date": "2026-12-17",
+      "kind": "research",
+      "author": "Sara Mote",
+      "topics": [
+        "模型选型",
+        "评测",
+        "复跑",
+        "误报",
+        "漏报",
+        "评分器",
+        "努力程度",
+        "effort",
+        "consistency"
+      ],
+      "limit": "文章汇集六个团队的经验。同一企业在多个小节出现，客户报告的效果不能外推到其他业务。",
+      "claims": [
+        {
+          "id": "six-01",
+          "locator": "Build your eval from real work",
+          "summary": "围绕实际交付物和使用环境选任务，沿用领域人员判断工作质量的条件。"
+        },
+        {
+          "id": "six-02",
+          "locator": "Re-test every effort level",
+          "summary": "更换模型后重测可用的推理投入档位，按任务质量、成本与等待时间选择配置。"
+        },
+        {
+          "id": "six-03",
+          "locator": "Box: repeated runs reveal consistency",
+          "summary": "Box 通过重复运行观察同一任务的表现是否稳定，同时检查输出是否得到材料支持。"
+        },
+        {
+          "id": "six-04",
+          "locator": "Deloitte: count misses and false alarms together",
+          "summary": "Deloitte 在代码审查案例中同时记录检出的缺陷、漏检与误报。"
+        },
+        {
+          "id": "six-05",
+          "locator": "Check the eval, not just the model",
+          "summary": "复核异常答案和评分依据。识别已饱和的测试，另建更难的案例并留存旧版对照。"
+        }
+      ]
+    },
+    {
+      "id": "cresta",
+      "title": "How Cresta turned CX expertise into an agent builder on the Claude Agent SDK",
+      "url": "https://claude.com/resources/articles/how-cresta-turned-cx-expertise-into-an-agent-builder-on-the-claude-agent-sdk",
+      "date": "2026-10-05",
+      "kind": "case",
+      "author": "Claude 客户案例 · Cresta",
+      "topics": [
+        "客户案例",
+        "产品化",
+        "内部试用",
+        "客服",
+        "Conductor",
+        "Cresta"
+      ],
+      "limit": "这里描述的是 Cresta 的团队与产品，不能当成 Anthropic 内部交付流程。",
+      "claims": [
+        {
+          "id": "cresta-01",
+          "locator": "Conductor started inside Cresta",
+          "summary": "Cresta 先让自己的驻场团队识别可重复的工作、上下文依赖和人审点，之后才推广给客户和伙伴。"
+        },
+        {
+          "id": "cresta-02",
+          "locator": "How Cresta evaluates Conductor",
+          "summary": "评测覆盖创建智能体、补测试、修改现有智能体和根因分析，分别观察构建能力。"
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "title": "Anthropic invests $100 million into the Claude Partner Network",
+      "url": "https://www.anthropic.com/news/claude-partner-network",
+      "date": "2026-03-12",
+      "kind": "partner",
+      "author": "Anthropic",
+      "topics": [
+        "Applied",
+        "AI",
+        "Claude",
+        "Partner",
+        "Network",
+        "合作伙伴",
+        "赋能",
+        "培训"
+      ],
+      "limit": "伙伴项目公告可说明资源安排，不能直接证明部署成效或个人岗位。",
+      "claims": [
+        {
+          "id": "network-01",
+          "locator": "dedicated Applied AI engineers",
+          "summary": "公告将面向真实客户项目的 Applied AI 工程支持列为伙伴网络投入的一部分。"
+        }
+      ]
+    },
+    {
+      "id": "usrole",
+      "title": "Forward Deployed Engineer",
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5302966008",
+      "date": null,
+      "kind": "role",
+      "author": "Anthropic · US FDE",
+      "topics": [
+        "美国",
+        "招聘",
+        "前线部署",
+        "交付",
+        "复用",
+        "Applied",
+        "AI"
+      ],
+      "limit": "观察日可见的美国多地岗位说明，不能推断所有地区的职级或当前编制。",
+      "claims": [
+        {
+          "id": "usrole-01",
+          "locator": "Deliver technical artifacts",
+          "summary": "在客户系统中交付生产应用与集成组件，识别并沉淀可复用部署模式，向产品及工程反馈。"
+        }
+      ]
+    },
+    {
+      "id": "manager",
+      "title": "Manager, Forward Deployed Engineering",
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5099753008",
+      "date": null,
+      "kind": "role",
+      "author": "Anthropic · New York FDE Manager",
+      "topics": [
+        "纽约",
+        "招聘",
+        "经理",
+        "主管",
+        "选客",
+        "团队管理",
+        "资源分配",
+        "复用"
+      ],
+      "limit": "纽约管理岗位职责，不能据此推算汇报线、团队规模或全球统一制度。",
+      "claims": [
+        {
+          "id": "manager-01",
+          "locator": "Staff and oversee customer engagements",
+          "summary": "管理者参与售前筛选和界定范围，按客户项目组合配置人力，复核交付架构与代码。"
+        },
+        {
+          "id": "manager-02",
+          "locator": "Build repeatable playbooks",
+          "summary": "将现场做法沉淀为可复用手册、起步仓库和集成模板，把团队目标与客户成功和产品采用相连。"
+        }
+      ]
+    },
+    {
+      "id": "scaling",
+      "title": "Evidence from scaling agents at Anthropic",
+      "url": "https://www.anthropic.com/institute/scaling-agents",
+      "date": "2026-12-15",
+      "kind": "research",
+      "author": "The Anthropic Institute",
+      "topics": [
+        "内部研究",
+        "团队扩展",
+        "等待时间",
+        "并行",
+        "协作"
+      ],
+      "limit": "内部平台活动与受控研究的总体不同。不能用代理数推断客户人力节省或现金收益。",
+      "claims": [
+        {
+          "id": "scaling-01",
+          "locator": "Agents are working alongside people",
+          "summary": "内部使用研究描述了任务启动和协调方式的变化，客户评测仍要观察人的复核与接管工作。"
+        },
+        {
+          "id": "scaling-02",
+          "locator": "How agent teams scale in controlled settings",
+          "summary": "在研究所述受控任务中，更大团队的主要收益体现为加快完成。跨业务使用时还要计入资源投入。"
         }
       ]
     }

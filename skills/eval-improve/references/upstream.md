@@ -1,8 +1,16 @@
 # Provenance and adaptation
 
-Source: Anthropic's `claude-api` skill in [anthropics/skills](https://github.com/anthropics/skills/tree/8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4/skills/claude-api), inspected 2026-09-30.
+## December 20 review · 0.7.0
 
-Pinned commit: `8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4` (2026-09-29).
+The current [evaluation sources](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/shared/evals) were checked on December 20. All seven files belong to the same December 4 tree reviewed on December 7. Five changed relative to the October engineering inventory. The lite reporter remains byte-identical. The scripts for complete-pair final-request comparison and within-case variation are locally authored.
+
+The current workflow links evaluation design to candidate selection, treats cache health as a condition at every model or effort setting, separates request and task time, and preserves structured retry decisions and failed-attempt costs. The [field evaluation workflow](field-evaluation.md) adds current examples. The [platform lifecycle](platform-lifecycle.md) records completed shutdowns and the distinction between an in-session evaluator and independent validation.
+
+## Original adaptation
+
+Original source material comes from Anthropic's `claude-api` skill in [anthropics/skills](https://github.com/anthropics/skills/tree/8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4/skills/claude-api), inspected 2026-09-30.
+
+The original pin was `8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4` (2026-09-29).
 
 The workflows are adapted from `shared/evals/build-eval.md`, `eval-audit.md`, `eval-hillclimb.md`, `cost-hillclimb.md`, and the report schema/runner scaffold. Their published context is [Automating eval design and hillclimbing with Claude](https://claude.dev/blog/automating-eval-design-and-hillclimbing/) (2026-09-28).
 

@@ -15,7 +15,7 @@ def number(value):
     return finite(value) or isinstance(value, bool)
 
 
-def read_rows(path, metric):
+def read_rows(path, metric, *, request_time=False):
     rows = {}
     for row in read_jsonl(path):
         case_id, rep = row.get('prompt_id'), row.get('rep')
@@ -23,8 +23,15 @@ def read_rows(path, metric):
             raise ValueError('results require string prompt_id and nonnegative integer rep')
         key = (case_id, rep)
         if key in rows: raise ValueError('duplicate (case, rep)')
-        grade = row.get('grade', {})
-        score = row.get(metric) if metric in ('cost_usd', 'latency_s') else grade.get(metric)
+        if request_time:
+            score = row.get('final_request_s')
+            if not finite(score) or score < 0:
+                score = None
+        elif metric in ('cost_usd', 'latency_s'):
+            score = row.get(metric)
+        else:
+            grade = row.get('grade')
+            score = grade.get(metric) if isinstance(grade, dict) else None
         rows[key] = (row.get('status'), score)
     if metric == 'cost_usd':
         journal = path.with_name('attempts.jsonl')
@@ -66,6 +73,9 @@ def compare(flow, candidate, split, metric, reps, direction=None,
         if len(values) != len(set(values)) or set(values) & seen: raise ValueError('duplicate or overlapping split IDs')
         seen.update(values)
     manifests = None
+    request_time = False
+    if allow_legacy and metric == 'final_request_s':
+        raise ValueError('request timing requires identity-checked exports')
     groups = {key: key for key in ids}
     if not allow_legacy:
         manifests = compatible(flow, candidate)
@@ -74,16 +84,19 @@ def compare(flow, candidate, split, metric, reps, direction=None,
                 or identity['splits'].get(split, []) != ids or identity['metrics'] != state['metrics']):
             raise ValueError('requested population/metrics/reps differ from experiment identity')
         declared = {m['id']: m for m in identity['metrics']}
-        expected_direction = 'lower' if metric in ('cost_usd', 'latency_s') else declared.get(metric, {}).get('better', 'higher')
-        if metric not in declared and metric not in ('cost_usd', 'latency_s'): raise ValueError('undeclared metric')
+        # Retain the meaning of a pre-existing grader metric of the same name.
+        request_time = metric == 'final_request_s' and metric not in declared
+        builtin = request_time or metric in ('cost_usd', 'latency_s')
+        expected_direction = 'lower' if builtin else declared.get(metric, {}).get('better', 'higher')
+        if metric not in declared and not builtin: raise ValueError('undeclared metric')
         if direction is not None and direction != expected_direction: raise ValueError('direction differs from the declared metric')
         direction = expected_direction
         groups = identity['case_groups']
         if set(groups) != set(ids): raise ValueError('independent groups do not match cases')
     direction = direction or 'higher'
     if direction not in ('higher', 'lower'): raise ValueError('invalid direction')
-    baseline = read_rows(in_root(flow, 'baseline/results.jsonl'), metric)
-    current = read_rows(in_root(flow, f'{candidate}/results.jsonl'), metric)
+    baseline = read_rows(in_root(flow, 'baseline/results.jsonl'), metric, request_time=request_time)
+    current = read_rows(in_root(flow, f'{candidate}/results.jsonl'), metric, request_time=request_time)
     problems, pairs = [], []
     expected = {(key, rep) for key in ids for rep in range(reps)}
     for variant, rows in (('baseline', baseline), (candidate, current)):
@@ -108,10 +121,20 @@ def compare(flow, candidate, split, metric, reps, direction=None,
               'method': 'paired case means; percentile bootstrap of whole independent groups, case-weighted estimand',
               'bootstrap_samples': samples, 'seed': seed, 'identity_verified': manifests is not None,
               'comparison_hash': manifests[0]['comparison_hash'] if manifests else None}
+    if metric == 'final_request_s':
+        result['measurement_source'] = 'adapter_last_successful_request' if request_time else 'declared_grader'
+    if request_time:
+        result['planned_observations_per_arm'] = len(expected)
+        result['measured_observations'] = {
+            name: sum(key in expected and status == 'ok' and value is not None
+                      for key, (status, value) in rows.items())
+            for name, rows in (('baseline', baseline), (candidate, current))}
+        result['decision_scope'] = 'Request timing only. Check task duration, quality, failures and all-attempt spend separately.'
     if problems: return {**result, 'verdict': 'incomplete'}
     grouped = {}
     sign = 1 if direction == 'higher' else -1
     for key, a, b in pairs: grouped.setdefault(groups[key], []).append(sign * (b - a))
+    result['regressed_case_ids'] = [key for key, a, b in pairs if sign * (b - a) < 0]
     result['independent_groups'] = len(grouped)
     if len(grouped) < 2: return {**result, 'verdict': 'insufficient_independent_cases'}
     units = [(sum(values), len(values)) for values in grouped.values()]

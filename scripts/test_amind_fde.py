@@ -27,7 +27,7 @@ SOURCES = {s['id']: s for s in DATA['sources']}
 
 class FieldEvidence(unittest.TestCase):
     def test_provenance_and_unique_ids(self):
-        snapshot = json.loads((ROOT / 'reviews/2026-12-09-fde/sources.json').read_text())
+        snapshot = json.loads((ROOT / 'reviews/2026-12-20-skills/validation/fde-sources.json').read_text())
         self.assertEqual(DATA['observed'], snapshot['observed'])
         self.assertEqual(set(SOURCES), set(snapshot['captures']))
         self.assertEqual(snapshot['verified_locators'],
@@ -54,7 +54,7 @@ class FieldEvidence(unittest.TestCase):
 
     def test_collection_and_entire_five_phase_sequence(self):
         self.assertEqual({s['id'] for s in evidence.find(DATA, kind='field')},
-                         {'agents', 'fold', 'modern', 'always'})
+                         {'agents', 'fold', 'modern', 'always', 'infra'})
         self.assertEqual(SOURCES['agents']['date'], '2026-12-07')
         self.assertEqual(SOURCES['modern']['date'], '2026-09-23')
         self.assertEqual([c['locator'][:2] for c in SOURCES['agents']['claims']],

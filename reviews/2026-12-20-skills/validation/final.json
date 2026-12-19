@@ -1,0 +1,72 @@
+{
+  "verdict": "PASS",
+  "observed": "2026-12-20",
+  "timezone": "Asia/Singapore",
+  "checked_at": "2026-12-20T00:57:56.850016+08:00",
+  "versions": {
+    "amind": "1.6.0",
+    "amind-fde": "0.2.0",
+    "amind-engineering": "0.6.0",
+    "eval-improve": "0.7.0"
+  },
+  "knowledge_cutoff": "2026-12-19",
+  "tests": {
+    "total": 385,
+    "applications": 242,
+    "knowledge": 143,
+    "passed": 385,
+    "failures": 0,
+    "skipped": 0,
+    "by_suite": {
+      "test_amind_app_skills": 26,
+      "test_amind_behavior_regressions": 42,
+      "test_amind_billing_refresh": 29,
+      "test_amind_capability_kernel": 68,
+      "test_amind_december": 6,
+      "test_amind_december_19": 9,
+      "test_amind_december_apps": 20,
+      "test_amind_eval_reporting": 25,
+      "test_amind_fde": 11,
+      "test_amind_increment": 8,
+      "test_amind_october_curation": 28,
+      "test_amind_october_methods": 17,
+      "test_amind_october_package": 8,
+      "test_amind_refresh": 20,
+      "test_amind_refresh_sources": 9,
+      "test_amind_series_installation": 4,
+      "test_amind_skill": 23,
+      "test_amind_snapshot_contracts": 22,
+      "test_amind_snapshot_package": 10
+    }
+  },
+  "fde": {
+    "sources": 29,
+    "verified_locators": 66,
+    "field_articles": 5,
+    "registered_roles": 4,
+    "matched_units": 18,
+    "linked_units": 17
+  },
+  "upstream": {
+    "source_commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "reviewed_on": "2026-12-20",
+    "source_files": 117,
+    "section_locators": 1305,
+    "source_hashes_verified": true,
+    "meaning": "inventory and resource checks only; semantic/behavioral evidence is separate"
+  },
+  "knowledge_snapshot": "PASS",
+  "installed_files_match": true,
+  "installed_examples": "PASS",
+  "scope": "Offline suites and synthetic installed examples. Public source checks recorded separately. No live application, judge, customer deployment or paid model execution.",
+  "sha256": {
+    "application-checks.json": "1735f52056438a36ade64df451536c766cb98f8dbd2790425421d42cf040cbda",
+    "discovery.json": "dc1abe10c6eb0571d7702dbacfd55329d0056225dcb30fb47bc9c52c4267ff1b",
+    "fde-sources.json": "eb243dca29bfd965735b851917956dac3528e2ff04951233d03c74713c4f5000",
+    "installation.json": "d7e13b59857e906b5347dc8b65cdeb959929a09a2cab8d53f2ce8cf511ef8e78",
+    "knowledge-checks.json": "7f090db467d8e609633dd565adecb78763b6b4f4c4831ef668af2642df53df91",
+    "knowledge-snapshot.json": "1444b4c7188e69e34fd0f3401459d3bfd0dad8ef4cf2747e92fedc1e3b3a33ea",
+    "standalone.json": "3ea23f6e850f26511af9c1f80469863b226aea472e424159f2d40521de2dbbe1",
+    "upstream.json": "8cf933538450e602dfffa87ff2369d089b8e0f1e03dcce2b6e365c3e503eb150"
+  }
+}

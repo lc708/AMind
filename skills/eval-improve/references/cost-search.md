@@ -66,3 +66,7 @@ For each candidate include quality interval and non-inferiority margin, importan
 ## Cache checks after changing effort
 
 Treat each model and effort pair as a separate cold measurement until you have cache evidence. Changing top-level effort can change the rendered Messages prefix. Measure cache reads and writes before and after each switch against unchanged continuations on the same endpoint. Verify per-message support with the actual model and thinking settings. Repeat with production traffic proportions before claiming savings. See [timing and retries](timing.md).
+
+## Recheck the cache after each change
+
+At every model, effort, thinking or prompt-format setting, record the effective prefix and actual read and write counters from the deployed path. Treat initial trials as cold unless the counters demonstrate reuse. Alternate matched warm and cold tests, retain failed-attempt costs, and report the workload mix used for a projection. Reusing a conversation identifier cannot prove cache reuse. See the [upstream cost workflow](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/shared/evals/cost-hillclimb.md) and [provider cache documentation](https://developers.openai.com/api/docs/guides/prompt-caching).

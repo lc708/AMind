@@ -16,6 +16,13 @@ from pathlib import Path
 ASSETS=Path(__file__).resolve().parents[1]/'assets/templates'
 
 
+# The local keys remain stable for saved plans. Resolve renamed upstream
+# files and their console keys before looking up any packaged asset.
+ALIASES = {'stock-watchlist-scanner': 'watchlist-scanner',
+           'video-explainer-maker': 'explainer-video-maker',
+           'explainer-video': 'explainer-video-maker'}
+
+
 def templates():
     return {p.stem:json.loads(p.read_text()) for p in sorted(ASSETS.glob('*.json'))}
 
@@ -26,9 +33,15 @@ def plan(name=None,source=None,items=None,model=None,runtime='local_adapter'):
     catalog=templates()
     if name is not None:
         normalized=re.sub('[ _]','-',name.lower())
+        requested=normalized
+        normalized=ALIASES.get(requested,requested)
         if normalized not in catalog: raise ValueError('unknown template; list the packaged names')
         selected=catalog[normalized]; provenance={'kind':'bundled_template','name':normalized,
             'sha256':hashlib.sha256((ASSETS/(normalized+'.json')).read_bytes()).hexdigest()}
+        if requested!=normalized:
+            provenance['requested_name']=requested
+        if normalized=='performance-tuner':
+            provenance['origin']='retained_local_template'
     else:
         if not isinstance(source,dict) or not isinstance(source.get('url'),str) or not re.match(r'^https://[^/\s]+',source['url']):
             raise ValueError('extracted source requires its actual HTTPS URL')
@@ -90,8 +103,11 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__); parser.add_argument('--list',action='store_true')
     parser.add_argument('--template'); parser.add_argument('--source-json',type=Path); parser.add_argument('--items',type=Path)
     parser.add_argument('--runtime',default='local_adapter'); parser.add_argument('--model'); parser.add_argument('--output',type=Path); parser.add_argument('--write',action='store_true')
+    parser.add_argument('--aliases',action='store_true',help='show alternate names mapped to packaged keys')
     args=parser.parse_args()
-    if args.list:
+    if args.aliases:
+        print(json.dumps(ALIASES,indent=2))
+    elif args.list:
         print(json.dumps({name:record['goal'] for name,record in templates().items()},ensure_ascii=False,indent=2))
     else:
         result=plan(args.template,json.loads(args.source_json.read_text()) if args.source_json else None,

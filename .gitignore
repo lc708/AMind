@@ -106,3 +106,6 @@ scripts/*
 !config/amind-refresh-2026-12-19-sources.json
 !scripts/curate_amind_december_19.py
 !scripts/test_amind_december_19.py
+
+# December 20 application refresh
+!scripts/test_amind_december_apps.py

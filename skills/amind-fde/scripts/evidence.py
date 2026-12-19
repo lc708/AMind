@@ -8,6 +8,9 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / 'references' / 'evidence.json'
 ALIASES = {
+    '基础设施': ('infrastructure', 'infra', '交付准备', 'readiness'),
+    '容量': ('capacity', '压测', '限流'), '追踪': ('observability', '可观测性', 'trace'),
+    '复跑': ('consistency', '重复运行', '稳定性'), '团队管理': ('manager', '主管', '经理'),
     '影子': ('shadow', '并行处理', '影子模式', '影子运行'),
     '交接': ('handoff', 'handover', '接管', '移交'),
     '试点': ('pilot', 'poc', '概念验证'), '评测': ('eval', 'evals', '评价', '评估'),
@@ -45,7 +48,7 @@ def find(data, query='', kind=None, ident=None):
             continue
         meta = norm(' '.join([s['id'], s['title'], s['author'], s['kind'], *s['topics']]))
         if s['kind'] == 'field':
-            meta += 'forwarddeployedengineering'
+            meta += 'forwarddeployedengineeringfde'
         if s['kind'] == 'interview':
             meta += '访谈节目'
         hits = []

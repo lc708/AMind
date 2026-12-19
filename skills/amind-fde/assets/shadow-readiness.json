@@ -1,0 +1,12 @@
+{
+  "stage": "shadow",
+  "scope": "虚构门店调拨示例。只读库存，草稿仅供评测，禁止创建调拨单或通知门店。",
+  "checks": {
+    "data": {"state": "documented", "owner": "区域主管", "evidence": "示例只读数据清单 v1"},
+    "cases": {"state": "documented", "owner": "区域主管", "evidence": "示例冲突样本和预期升级规则 v2"},
+    "gateway": {"state": "unknown", "owner": "ERP 负责人"},
+    "evaluation": {"state": "blocked", "owner": "评测负责人", "reason": "漏转一笔预留冲突，需修正升级规则并独立复验"},
+    "authority": {"state": "unknown", "owner": "业务签批人"},
+    "isolation": {"state": "unknown", "owner": "工程负责人"}
+  }
+}

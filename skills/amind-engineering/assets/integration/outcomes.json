@@ -1,0 +1,9 @@
+{
+  "cohort": "synthetic-checkout-week-1",
+  "window_days": 7,
+  "changes": [
+    {"id": "one", "observed_days": 7, "reverted": true, "forward_fix": true},
+    {"id": "two", "observed_days": 7, "reverted": false, "forward_fix": true},
+    {"id": "three", "observed_days": 3, "reverted": false, "forward_fix": false}
+  ]
+}

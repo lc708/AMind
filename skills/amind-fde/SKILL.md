@@ -1,9 +1,9 @@
 ---
 name: amind-fde
-description: "Research Anthropic's Forward Deployed Engineering (FDE) practice, Notes from the Field, employee interviews and Frontier Deployed Engineer training. Use for enterprise AI discovery, use-case selection, customer workflow redesign, pilot ROI, shadow runs, go-live decisions, adoption, handoff and FDE team design. 适用于前线部署、客户共创、企业 AI 场景筛选、试点验收、上线交接和 FDE 团队建设。"
+description: "Research Anthropic's Forward Deployed Engineering (FDE) practice, Notes from the Field, employee interviews and Frontier Deployed Engineer training. Use for enterprise AI discovery, use-case selection, customer workflow redesign, infrastructure readiness, pilot ROI, shadow runs, go-live decisions, adoption, handoff and FDE team design. 适用于前线部署、客户共创、企业 AI 场景筛选、基础设施与试点验收、上线交接和 FDE 团队建设。"
 license: Apache-2.0 for original skill material. See LICENSE.txt.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   series: "AMind"
 ---
 
@@ -18,6 +18,7 @@ metadata:
 | Anthropic 怎么做，谁说过什么，有何分歧 | [来源与归属](references/sources.md) | 观点、原始链接、人物、日期、段落或时间码、适用限制 |
 | 值不值得做，先投哪个客户或场景 | [筛选与调研](references/discovery.md) | 机会比较、简单替代方案、前置条件、收益情景 |
 | 怎么访谈，需求与例外如何落到方案里 | [筛选与调研](references/discovery.md) | 访谈问题、现状和目标流程、智能体需求文档（ARD） |
+| 项目卡在数据、工具接入或容量，首周要找谁 | [交付准备](references/readiness.md) | 按阶段列出负责人、验证凭据与尚未解决的依赖 |
 | 如何试点、评测、上线、扩大或交接 | [试点与运营](references/delivery.md) | 验收表、放行建议、回退方案、运营责任 |
 | 要不要组建 FDE 团队，如何招聘和复用 | [团队与产品反馈](references/team.md) | 岗位边界、工作样题、交接与产品决策记录 |
 

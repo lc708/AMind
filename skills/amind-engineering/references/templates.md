@@ -1,6 +1,10 @@
 # Thirteen packaged task routes
 
-These local templates adapt workflow intentions from the October upstream quickstarts. They contain provider-neutral stages and task-specific output checks, not copied Claude prompts, console behavior or credentials. The actual source is `assets/templates/*.json`; list it with `onboarding_contract.py --list` and read the selected file.
+Twelve December upstream quickstarts map to local templates. The thirteenth, `performance-tuner`, remains available locally after removal from the current upstream tree. It still needs representative baseline measurements and independent correctness checks.
+
+Use `onboarding_contract.py --aliases` for renamed upstream paths. `stock-watchlist-scanner` resolves to `watchlist-scanner`. Both `video-explainer-maker` and the upstream console key `explainer-video` resolve to `explainer-video-maker`. An alias preserves the requested name and identifies the exact local template bytes. The existing keys keep working.
+
+These local templates adapt the original workflow intentions. They contain provider-neutral stages and task-specific output checks, not copied Claude prompts, console behavior or credentials. The actual source is `assets/templates/*.json`; list it with `onboarding_contract.py --list` and read the selected file.
 
 | Name | Work and key check |
 |---|---|

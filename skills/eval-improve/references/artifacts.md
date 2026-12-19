@@ -40,3 +40,7 @@ For every schema-2 variant, the report checks `_state.json` metrics, all split p
 Preserve actual per-attempt data rather than reconstructing usage from averages. Record adapter/runtime/lockfile hashes and model configuration before execution; mark historical gaps as unverified. Explain legitimate treatment differences and keep the grader fixed. Include artifacts or trusted references to them, with access controls appropriate to their content. Replay a small exported sample through both the project aggregate and AMind comparison to check denominators and score semantics.
 
 Neither an HTML report nor a self-consistent manifest proves answer isolation, honest instrumentation or generalization. Keep evidence claims tied to what the run actually measured.
+
+## December 20 additions
+
+Full reports now include per-metric [repeatability](field-evaluation.md), separate sample counts for task and request timing, and each observation's two time fields. `regressed_case_ids` compares matched case means in the registered direction. For [request timing](timing.md), inspect the measurement source and per-arm coverage. A reported difference is descriptive until the design, manifest integrity, completeness and group independence are established.

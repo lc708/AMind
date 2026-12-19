@@ -1,0 +1,296 @@
+{
+  "timezone": "Asia/Singapore",
+  "observed": "2026-12-20",
+  "captures": {
+    "index": {
+      "url": "https://claude.com/resources/collections/notes-from-the-field",
+      "final_url": "https://claude.com/resources/collections/notes-from-the-field",
+      "observed_at": "2026-12-19T16:36:55.358Z",
+      "bytes": 531499,
+      "html_sha256": "69ac0f0657b8eba1d04c43dd8f60ac603e56a81666cd4b0e9d6457f7c5d9fae1"
+    },
+    "agents": {
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "final_url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "observed_at": "2026-12-19T16:36:54.744Z",
+      "bytes": 651813,
+      "html_sha256": "8dc593664a4954d7027da9b91ee6cf3fd1e8ba115ea9cab83833cde05b51abd2"
+    },
+    "modern": {
+      "url": "https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects",
+      "final_url": "https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects",
+      "observed_at": "2026-12-19T16:36:55.686Z",
+      "bytes": 565090,
+      "html_sha256": "16385d01600d9e24f01efa8e4d00b4e8c5af4a48f9cf6e1f1357ae48058dae46"
+    },
+    "fold": {
+      "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "final_url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "observed_at": "2026-12-19T16:36:57.459Z",
+      "bytes": 562015,
+      "html_sha256": "54d864206ebef1b6ad121127c761102db6910ec76402a176dfaddf2e443e0df5"
+    },
+    "always": {
+      "url": "https://claude.com/resources/articles/building-always-on-agents",
+      "final_url": "https://claude.com/resources/articles/building-always-on-agents",
+      "observed_at": "2026-12-19T16:36:55.194Z",
+      "bytes": 566180,
+      "html_sha256": "b434b1623a9fb598b3cda45352d18e746a86bf3b43e3bfe732c00ceb3096bcef"
+    },
+    "academy": {
+      "url": "https://www.anthropic.com/news/claude-frontier-academy",
+      "final_url": "https://www.anthropic.com/news/claude-frontier-academy",
+      "observed_at": "2026-12-19T16:36:53.924Z",
+      "bytes": 160967,
+      "html_sha256": "1133c80c2dad470f7ee1ebbfaa66059690568b621b1b559934b23a0880bcdad9"
+    },
+    "job": {
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5497409008",
+      "final_url": "https://job-boards.greenhouse.io/anthropic/jobs/5497409008",
+      "observed_at": "2026-12-19T16:36:56.945Z",
+      "bytes": 81559,
+      "html_sha256": "6bafe420cd2e68403c272a2c8a80358d6152fc878870821cf66fc28a17f19eae",
+      "in_observed_listing": true
+    },
+    "staff": {
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5449229008",
+      "final_url": "https://job-boards.greenhouse.io/anthropic/jobs/5449229008",
+      "observed_at": "2026-12-19T16:36:57.637Z",
+      "bytes": 102383,
+      "html_sha256": "de1b66d4d3db3c7a7df9b54e3866f0dff5b9d17bbd8eb8ca888502275ba4f2de",
+      "in_observed_listing": true
+    },
+    "episode": {
+      "url": "https://www.buzzsprout.com/90361/episodes/19741274-anthropic-member-of-technical-staff-on-leading-forward-deployed-engineers-turning-down-2x-pay-and-why-leaders-are-becoming-ics-again-amandeep-khurana-e310",
+      "final_url": "https://www.buzzsprout.com/90361/episodes/19741274-anthropic-member-of-technical-staff-on-leading-forward-deployed-engineers-turning-down-2x-pay-and-why-leaders-are-becoming-ics-again-amandeep-khurana-e310",
+      "observed_at": "2026-12-19T16:36:58.563Z",
+      "bytes": 195363,
+      "html_sha256": "52f9bb749b1279a0d3ea78267e59569b03f021480bf1ca203bda651f10110f77"
+    },
+    "primer": {
+      "url": "https://fdepod.substack.com/p/test",
+      "final_url": "https://fdepod.substack.com/p/test",
+      "observed_at": "2026-12-19T16:36:58.914Z",
+      "bytes": 151769,
+      "html_sha256": "305d86fc5aaa19d09f9736263d882cdfb2e6bc5bb98977818c530c63a133f6ac"
+    },
+    "talk": {
+      "url": "https://www.ai.engineer/talks/KwhgfwOSToQ-forward-deployed-engineering-101",
+      "final_url": "https://ai.engineer/talks/KwhgfwOSToQ-forward-deployed-engineering-101",
+      "observed_at": "2026-12-19T16:37:04.802Z",
+      "bytes": 102458,
+      "html_sha256": "76263a44c07de6267df40738021d3cc16e212c72857273160960d3878893432a"
+    },
+    "kevin": {
+      "url": "https://zkevinbai.com/",
+      "final_url": "https://zkevinbai.com/",
+      "observed_at": "2026-12-19T16:37:02.242Z",
+      "bytes": 115793,
+      "html_sha256": "14b79745d6a2cde2ad7a65ea4e6592e104cf8d4c7629950903dcb2f17fa03723"
+    },
+    "dxc": {
+      "url": "https://www.anthropic.com/news/dxc-anthropic-alliance",
+      "final_url": "https://www.anthropic.com/news/dxc-anthropic-alliance",
+      "observed_at": "2026-12-19T16:36:59.002Z",
+      "bytes": 146932,
+      "html_sha256": "b9da7791cc8365ae3ed46f6ff86bf082fb2134fc8b5eb62c845aa52c0e6d83cc"
+    },
+    "acc": {
+      "url": "https://www.anthropic.com/news/anthropic-accenture-partnership",
+      "final_url": "https://www.anthropic.com/news/anthropic-accenture-partnership",
+      "observed_at": "2026-12-19T16:37:01.073Z",
+      "bytes": 156720,
+      "html_sha256": "c38f214c5cd5d0caca11b81d57c1829659ec1bb6cdacc190803b42ffe7e3a8a2"
+    },
+    "ust": {
+      "url": "https://www.anthropic.com/news/ust-claude",
+      "final_url": "https://www.anthropic.com/news/ust-claude",
+      "observed_at": "2026-12-19T16:37:01.006Z",
+      "bytes": 151513,
+      "html_sha256": "4c26449be82cb11d71db812fee0adc09b8c75910ab2fff02bfa273d5bf027448"
+    },
+    "cert": {
+      "url": "https://claude.com/resources/articles/four-role-based-claude-certifications",
+      "final_url": "https://claude.com/resources/articles/four-role-based-claude-certifications",
+      "observed_at": "2026-12-19T16:37:00.276Z",
+      "bytes": 491503,
+      "html_sha256": "f469dc61ddbfb0e3e07d97abad1fdfaebd5013e0317afaff7ec3b585cfe635fa"
+    },
+    "hcl": {
+      "url": "https://claude.com/resources/articles/hcltech-joins-claude-partner-network",
+      "final_url": "https://claude.com/resources/articles/hcltech-joins-claude-partner-network",
+      "observed_at": "2026-12-19T16:37:00.590Z",
+      "bytes": 484708,
+      "html_sha256": "e9a7ebfc85e2962a01ef6c8d3d8f36744dfba2867d20fba3413efcb979ab0fd6"
+    },
+    "services": {
+      "url": "https://www.anthropic.com/news/enterprise-ai-services-company",
+      "final_url": "https://www.anthropic.com/news/enterprise-ai-services-company",
+      "observed_at": "2026-12-19T16:37:01.952Z",
+      "bytes": 143426,
+      "html_sha256": "1809cbc3d50dd92cf12ab037901d4c3b2a193c1963274a9fc6403f3bab2662c9"
+    },
+    "curative": {
+      "url": "https://claude.com/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude",
+      "final_url": "https://claude.com/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude",
+      "observed_at": "2026-12-19T16:37:02.197Z",
+      "bytes": 521644,
+      "html_sha256": "e6d7831e387c32cd2aebcf7a39c1f9db77c83dd807ccafaec3529be34850aab1"
+    },
+    "work": {
+      "url": "https://www.anthropic.com/research/working-with-ai",
+      "final_url": "https://www.anthropic.com/research/working-with-ai",
+      "observed_at": "2026-12-19T16:37:01.965Z",
+      "bytes": 291256,
+      "html_sha256": "e98d4fab2cdf1091f2db41ad13f789eff27cd78e549afaaa5d7d002adfbfdaa6"
+    },
+    "build": {
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "final_url": "https://www.anthropic.com/research/building-effective-agents",
+      "observed_at": "2026-12-19T16:37:04.103Z",
+      "bytes": 226758,
+      "html_sha256": "900cc2c8de6aca98f43904b8b95249f76ecfab21e005c5eb68fe5c5827e67fd7"
+    },
+    "evals": {
+      "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "final_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "observed_at": "2026-12-19T16:37:03.405Z",
+      "bytes": 316497,
+      "html_sha256": "a3114194547d02158ebfe11910204fd943a9d95c3a271a6903aec559e0a5a0fc"
+    },
+    "infra": {
+      "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+      "final_url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+      "observed_at": "2026-12-19T16:37:03.410Z",
+      "bytes": 585886,
+      "html_sha256": "8e0f585b3eb29cb50feb4b13062b568632ee8ea655d1dfc0bb849de364643dd5"
+    },
+    "six": {
+      "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models",
+      "final_url": "https://claude.com/resources/articles/how-teams-evaluate-new-models",
+      "observed_at": "2026-12-19T16:37:04.217Z",
+      "bytes": 567556,
+      "html_sha256": "4d8d23d89cad1db47cf89093daf5d2c772f3af3bde6e4f55b60ae7b1b037da73"
+    },
+    "cresta": {
+      "url": "https://claude.com/resources/articles/how-cresta-turned-cx-expertise-into-an-agent-builder-on-the-claude-agent-sdk",
+      "final_url": "https://claude.com/resources/articles/how-cresta-turned-cx-expertise-into-an-agent-builder-on-the-claude-agent-sdk",
+      "observed_at": "2026-12-19T16:37:05.512Z",
+      "bytes": 539748,
+      "html_sha256": "1fa78b563a65aafc54a418d5b4b10174841bcf3abd8920fd56f885b60a01ea4d"
+    },
+    "network": {
+      "url": "https://www.anthropic.com/news/claude-partner-network",
+      "final_url": "https://www.anthropic.com/news/claude-partner-network",
+      "observed_at": "2026-12-19T16:37:05.231Z",
+      "bytes": 153203,
+      "html_sha256": "0b3a9477b17327417e447a9c3ae55391adeb9e47134bd0ce02a00245da07059c"
+    },
+    "usrole": {
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5302966008",
+      "final_url": "https://job-boards.greenhouse.io/anthropic/jobs/5302966008",
+      "observed_at": "2026-12-19T16:38:49.296Z",
+      "bytes": 99872,
+      "html_sha256": "d95780371c5cfbea06b821d4d8e562bb14346e6a5714e8fa75a419489aa9c104",
+      "in_observed_listing": true
+    },
+    "manager": {
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5099753008",
+      "final_url": "https://job-boards.greenhouse.io/anthropic/jobs/5099753008",
+      "observed_at": "2026-12-19T16:38:48.087Z",
+      "bytes": 103022,
+      "html_sha256": "594c36d303ed41874cd240c4d760284d0b2a6524393aa9fad911da8d35da0f9d",
+      "in_observed_listing": true
+    },
+    "scaling": {
+      "url": "https://www.anthropic.com/institute/scaling-agents",
+      "final_url": "https://www.anthropic.com/institute/scaling-agents",
+      "observed_at": "2026-12-19T16:37:06.219Z",
+      "bytes": 834479,
+      "html_sha256": "2d8e9b31f58a07105c3c0b9bfe678759837b0ecf1485c472529d0589ff4b8020"
+    }
+  },
+  "verified_locators": {
+    "index-01": "Notes from the Field",
+    "agents-01": "01 Prioritize",
+    "agents-02": "02 Discover",
+    "agents-03": "03 Design",
+    "agents-04": "04 Design",
+    "agents-05": "05 Design",
+    "agents-06": "06 Build",
+    "agents-07": "07 Create",
+    "agents-08": "08 Hillclimb",
+    "agents-09": "09 Set",
+    "agents-10": "10 Run",
+    "agents-11": "11 Finalize",
+    "agents-12": "12 Plan",
+    "agents-13": "13 Maintain",
+    "modern-01": "Define the certificate",
+    "modern-02": "Set the promotion policy",
+    "fold-01": "progressive disclosure",
+    "fold-02": "context bloat",
+    "always-01": "The core primitives",
+    "always-02": "Deferred tool calls",
+    "academy-01": "Frontier Deployed Engineer Residency",
+    "academy-02": "Steve Corfield",
+    "academy-03": "12-week residency",
+    "academy-04": "Ram Ramalingam",
+    "academy-05": "by the end of 2027",
+    "job-01": "Key responsibilities",
+    "staff-01": "Responsibilities",
+    "episode-01": "00:09:33",
+    "episode-02": "00:13:32",
+    "primer-01": "One Role",
+    "talk-01": "Match the product",
+    "talk-02": "Let field work",
+    "kevin-01": "Member of Technical Staff",
+    "dxc-01": "For its FDE program",
+    "dxc-02": "Paul Smith",
+    "acc-01": "reinvention deployed",
+    "ust-01": "forward-deployed engineers",
+    "cert-01": "EPAM",
+    "hcl-01": "forward-deployed engineers",
+    "services-01": "a small team",
+    "curative-01": "Gwen:",
+    "work-01": "66 interviews",
+    "work-02": "Reorganizing around AI",
+    "build-01": "When (and when not)",
+    "evals-01": "calibrated with human experts",
+    "infra-01": "Backend access and capacity",
+    "infra-02": "A test case schema and data intake",
+    "infra-03": "An MCP gateway",
+    "infra-04": "An agent runtime",
+    "infra-05": "An observability platform",
+    "infra-06": "An evaluation harness",
+    "infra-07": "What to request in week one",
+    "infra-08": "When you don't need all of this",
+    "six-01": "Build your eval from real work",
+    "six-02": "Re-test every effort level",
+    "six-03": "Box: repeated runs reveal consistency",
+    "six-04": "Deloitte: count misses and false alarms together",
+    "six-05": "Check the eval, not just the model",
+    "cresta-01": "Conductor started inside Cresta",
+    "cresta-02": "How Cresta evaluates Conductor",
+    "network-01": "dedicated Applied AI engineers",
+    "usrole-01": "Deliver technical artifacts",
+    "manager-01": "Staff and oversee customer engagements",
+    "manager-02": "Build repeatable playbooks",
+    "scaling-01": "Agents are working alongside people",
+    "scaling-02": "How agent teams scale in controlled settings"
+  },
+  "field_article_paths": [
+    "/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+    "/resources/articles/building-always-on-agents",
+    "/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+    "/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+    "/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects"
+  ],
+  "method": "TLS capture. Locators verified in extracted article or transcript. Collection title checked in native HTML. A locator confirms a location, not an endorsement or an independent human review.",
+  "role_listing": {
+    "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs",
+    "final_url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs",
+    "observed_at": "2026-12-19T16:37:12.619Z",
+    "bytes": 522175,
+    "html_sha256": "0b064d4d7562269397bb787342530bc01e290020216e597d73e1345e0f793924"
+  }
+}

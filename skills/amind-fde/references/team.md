@@ -23,3 +23,9 @@
 ## 每次收尾做两份交付
 
 第一份交客户，证明客户能自行处理差错、更新规则并退出。第二份交产品，写出多个现场共有的问题、最小脱敏复现、可配置差异、已有替代、潜在复用者、维护责任和下一次验证。保留客户特有政策在客户侧，避免复制客户原始数据。用第二次交付节时、独立接管率、重复投诉与单位维护投入验证复用，签约额和演示次数单独列出。可直接填写[团队模板](../assets/field-kit.md)。
+
+## 何时由经理介入
+
+[美国工程岗](https://job-boards.greenhouse.io/anthropic/jobs/5302966008)（`usrole-01`）强调在客户系统交付并反馈可复用模式。[纽约管理岗](https://job-boards.greenhouse.io/anthropic/jobs/5099753008)（`manager-01` 至 `manager-02`）还涉及选客、跨项目调配、技术复核与培养。两者均按 2026-12-20 观察的职位说明使用。
+
+若两家客户争用同一工程师，请候选人各写一项推迟的后果、可替代路径和接管人。再请其指出哪些客户约束不能写入通用模板。可对读 [Cresta 的内部试用案例](https://claude.com/resources/articles/how-cresta-turned-cx-expertise-into-an-agent-builder-on-the-claude-agent-sdk)（`cresta-01`）和 [Claude 伙伴支持计划](https://www.anthropic.com/news/claude-partner-network)（`network-01`），分别判断客户团队、伙伴和供应方的责任。

@@ -25,7 +25,7 @@
 
 ## 60 秒开始
 
-AMind 包含三个应用技能。[`amind-fde` 0.1.0](skills/amind-fde/SKILL.md) 用于检索 Anthropic 的 FDE 观点、筛选企业场景、设计试点、验收上线和运营交接。[12 月 9 日专题索引与验证](reviews/2026-12-09-fde/report.zh-CN.md)独立于知识主库。[`amind-engineering` 0.5.0](skills/amind-engineering/SKILL.md) 负责提示词与代理运行流程审查、延迟优化、迁移、多代理合同、持久分阶段工作流及 13 个任务模板。[`eval-improve` 0.6.0](skills/eval-improve/SKILL.md) 负责应用／评分器评测、请求与任务分开计时、精确计费范围、评分器校准和严格比较。对象是 AI 产品及其行为，不要求产品使用 Codex harness。三个应用技能都无需 Claude。安装和中文用例见[系列说明](AMIND-SERIES.md)，实际实现与验证见[12 月 7 日应用更新报告](reviews/2026-12-07-update/report.zh-CN.md)。下方知识技能保留独立版本与资料边界。
+AMind 包含三个应用技能。[`amind-fde` 0.2.0](skills/amind-fde/SKILL.md) 汇集 29 个来源，帮助团队筛选企业场景、检查试点条件、验收上线和交接。[`amind-engineering` 0.6.0](skills/amind-engineering/SKILL.md) 提供提示词与代理流程审查、迁移、13 个任务模板和会话中断恢复检查。[`eval-improve` 0.7.0](skills/eval-improve/SKILL.md) 检查重复运行时的评分波动，分别比较请求耗时与任务总耗时，并核算成本。三个技能均无需 Claude，目标应用也无需使用 Codex。安装和中文用例见[系列说明](AMIND-SERIES.md)，补录范围和测试见[12 月 20 日更新报告](reviews/2026-12-20-skills/report.zh-CN.md)。知识主库单独记录资料截止日期。
 
 AMind **1.6.0** 的公开资料观察截至 **2026-12-19**。本轮收录 238 个分析单元，覆盖现场交付、代理工程与评测、经济研究、风险评估和政策版本。可查[中文更新报告](release/amind-v1-increment-2026-12-19/reports/update.zh-CN.md)、[逐条来源清单](release/amind-v1-increment-2026-12-19/reports/source-inventory.zh-CN.md)及[12 月 7 日历史快照](release/amind-v1-increment-2026-12-07/reports/update.zh-CN.md)。总量、哈希与观察时间以 [manifest](skills/amind/data/manifest.json)、`summary` 和 `stats` 为准。此版本按次采集，尚有 8 个入口未能完整复核。
 
@@ -196,7 +196,7 @@ python3 -B scripts/verify_amind_increment.py --historical
 python3 -B scripts/verify_amind_application_skills.py --output .codex-tmp/application-checks.json
 ```
 
-完整 SQLite 索引合并原始 v1 与截至当前 manifest 的各日期增量；54 条 Gold 保留原样，被更正或取代的证据也保留原始身份与段落。每个数据文件都有 SHA-256 和行数清单。`verify_amind_increment.py` 选择当前包的验证器，`--historical` 独立检查 9 月快照。当前应用与知识检查见[12 月 19 日验证记录](reviews/2026-12-19-update/validation/final.json)；10 月 19 日基线为 220 项。应用检查使用本地夹具、没有真实模型调用。历史[10 月 18 日新旧对照报告](reviews/2026-10-18-comparison/report.zh-CN.md)记录了所测知识／时效任务和 helper 合同的改善；技能引导的模型工程与评估任务持平。对照共 24 次 CLI 任务执行，覆盖 12 个配对任务，每个任务每版仅运行一次，不能据此声称普遍优于旧版。
+完整 SQLite 索引合并原始 v1 与截至当前 manifest 的各日期增量；54 条 Gold 保留原样，被更正或取代的证据也保留原始身份与段落。每个数据文件都有 SHA-256 和行数清单。`verify_amind_increment.py` 选择当前包的验证器，`--historical` 独立检查 9 月快照。当前应用与知识回归见[12 月 20 日验证记录](reviews/2026-12-20-skills/validation/final.json)，知识发布另有[12 月 19 日验证记录](reviews/2026-12-19-update/validation/final.json)。10 月 19 日基线为 220 项。应用检查使用本地夹具、没有真实模型调用。历史[10 月 18 日新旧对照报告](reviews/2026-10-18-comparison/report.zh-CN.md)记录了所测知识／时效任务和 helper 合同的改善；技能引导的模型工程与评估任务持平。对照共 24 次 CLI 任务执行，覆盖 12 个配对任务，每个任务每版仅运行一次，不能据此声称普遍优于旧版。
 
 工作场景三轮对照经评分语义修正后，工程仅网关出现一次拒绝合同差异，其余工程／评测任务持平；政策题的引用支持有所改善。42 次主执行、6 次确认、评分器修正与工具配置偏差见[工作场景评估报告](reviews/2026-10-19-workplace/report.zh-CN.md)。
 

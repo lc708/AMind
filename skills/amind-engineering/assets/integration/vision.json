@@ -1,0 +1,5 @@
+{
+  "observed_view": "cart-v3", "current_view": "cart-v3",
+  "crop": [100, 40, 1200, 600], "processed": [600, 400],
+  "padding": [10, 20, 6, 4], "point": [310, 220]
+}

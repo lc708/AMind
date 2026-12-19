@@ -1,6 +1,6 @@
 # 证据路线与归属
 
-独立快照观察于 2026-12-09。每条中文内容均为转述，原文权利归各自权利人。使用[离线索引](evidence.json)时，先看出处类型、发言主体和限制，再给结论。索引中的短定位词可在原页搜索。没有发布日期的页面仅报观察日。专题与 AMind 主库各自版本化。
+独立快照观察于 2026-12-20，共 29 个来源、66 条中文转述。原文权利归各自权利人。使用[离线索引](evidence.json)时，先看出处类型、发言主体和限制，再给结论。索引中的短定位词可在原页搜索。没有发布日期的页面仅报观察日。专题与 AMind 主库各自版本化。
 
 ```bash
 python3 scripts/evidence.py --list
@@ -16,10 +16,11 @@ python3 scripts/evidence.py 影子 验收
 
 ## 先找原始出处
 
-- `index` 是 [Notes from the Field 合集](https://claude.com/resources/collections/notes-from-the-field)。`field` 的四篇分别为 `agents`（投产全过程）、`modern`（现代化）、`fold`（合并子智能体）和 `always`（常驻）。归入合集不等于确认具体作者岗位。
+- `index` 是 [Notes from the Field 合集](https://claude.com/resources/collections/notes-from-the-field)。`field` 的五篇分别为 `agents`（投产全过程）、[infra](https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build)（数据、容量和评测准备）、`modern`（现代化）、`fold`（合并子智能体）和 `always`（常驻）。归入合集不等于确认具体作者岗位。
 - `episode` 是 Amandeep Khurana 访谈，按节目页答话起点定位。`primer`、`talk` 和 `kevin` 分别为 Kevin Bai 的个人文章、主办方整理的演讲和身份自述。不要把后两者当作同一观点的独立验证，也不要将整理稿写成直接引语。
-- `academy` 同时包含机构项目说明和具名高管观点，按条目归属。项目名使用 **Frontier** Deployed Engineer，岗位 `job`、`staff` 使用 **Forward** Deployed Engineer。报告中文时保留涉及的原名。只在上下文明确时将 FD 解释为此主题。
+- `academy` 同时包含机构项目说明和具名高管观点，按条目归属。项目名使用 **Frontier** Deployed Engineer，岗位 `job`、`usrole`、`staff`、`manager` 使用 **Forward** Deployed Engineer。报告中文时保留涉及的原名。只在上下文明确时将 FD 解释为此主题。
 - `partner` 覆盖 Accenture、DXC、UST、EPAM 和 HCLTech。区分承诺、试验、实现和测量。`services` 是相关交付模式。`curative` 是客户案例。`work` 是定性研究。`build` 和 `evals` 是相邻工程经验。保持这些边界，即使用户只问一句「Anthropic 觉得呢」。
+- `network` 是伙伴支持计划，`cresta` 描述客户自己的驻场团队。看模型选型和复跑用 `six`，内部代理使用研究用 `scaling`。
 - 其他企业的做法只在要求比较时另列。不得用第三方故事补写 Anthropic 内部决策。
 
 ## 表达结论
@@ -30,4 +31,4 @@ python3 scripts/evidence.py 影子 验收
 
 ## 查新时防漏
 
-先打开合集逐条枚举文章，核对作者、正文、发布日期和变更。再查 Anthropic 新闻、研究、工程、Claude 客户故事、招聘、公开讲座与访谈原始节目页。检索 Forward/Frontier Deployed、FDE、Applied AI、technical deployment lead 和文中署名，兼查不含缩写的交付案例。不要依赖 sitemap 的 lastmod 或只看标题。去除地区镜像、相关链接误命中、同一节目转载。记录新增、变更、不可核验和排除原因。保留旧 ID，原文改意时另建版本并标明继承关系。动态网页和个人发言无法保证穷尽。
+先打开合集逐条枚举文章，核对作者、正文、发布日期和变更。再查 Anthropic 新闻、研究、工程、Claude 客户故事、招聘、公开讲座与访谈原始节目页。检索 Forward/Frontier Deployed、FDE、Applied AI、technical deployment lead 和文中署名，兼查不含缩写的交付案例。职位用招聘编号核对，标题空格差异和地区变体容易误判。不要依赖 sitemap 的 lastmod 或只看标题。去除地区镜像、相关链接误命中、同一节目转载。记录新增、变更、不可核验和排除原因。保留旧 ID，原文改意时另建版本并标明继承关系。动态网页和个人发言无法保证穷尽。

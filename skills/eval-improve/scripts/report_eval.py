@@ -86,6 +86,34 @@ def validate_population(rows, events, planned_ids, reps, name):
                 raise ValueError(f'{name}: {kind} outside bound selected split/repetition population')
 
 
+def repeatability(rows, planned_ids, reps, metric):
+    """Describe within-case variation without treating repetitions as new cases."""
+    if type(reps) is not int or reps < 2 or not planned_ids:
+        return {'status': 'not_measured', 'reason': 'need planned cases and at least two repetitions'}
+    scores = {case: {} for case in planned_ids}
+    for row in rows:
+        cid = row['prompt_id']
+        if row.get('status') != 'ok' or cid not in scores:
+            continue
+        grade = row.get('grade')
+        value = grade.get(metric['id']) if isinstance(grade, dict) else None
+        if not (finite(value) or isinstance(value, bool)):
+            continue
+        if metric.get('kind') == 'binary' and value not in (0, 1):
+            continue
+        scores[cid][row['rep']] = float(value)
+    ranges = {cid: max(values.values()) - min(values.values())
+              for cid, values in scores.items()
+              if len(values) == reps and all(0 <= rep < reps for rep in values)}
+    changed = [cid for cid, span in ranges.items() if span > 0]
+    missing = [cid for cid in scores if cid not in ranges]
+    return {'status': 'incomplete' if missing else 'complete',
+            'planned_cases': len(scores), 'reps': reps, 'complete_cases': len(ranges),
+            'changed_case_ids': changed, 'incomplete_case_ids': missing,
+            'changed_fraction_of_complete': len(changed)/len(ranges) if ranges else None,
+            'mean_within_case_range': statistics.mean(ranges.values()) if ranges else None}
+
+
 def summarize(flow):
     state=read_json(in_root(flow,'_state.json')); summaries=[]; details=[]
     dirs=sorted([p for p in flow.iterdir() if p.name=='baseline' or re.fullmatch(r'v[1-9][0-9]*',p.name)],
@@ -129,14 +157,17 @@ def summarize(flow):
         known=sum(r.get('known_cost_usd',r.get('cost_usd') or 0.) for r in cost_items)
         unknown=sum(not finite(r.get('cost_usd')) for r in cost_items)+len(interrupted)
         latency=[r['latency_s'] for r in rows if finite(r.get('latency_s'))]
-        request_times = [r['final_request_s'] for r in rows if finite(r.get('final_request_s')) and r['final_request_s'] >= 0]
+        request_times = [r['final_request_s'] for r in rows if r.get('status')=='ok'
+                         and finite(r.get('final_request_s')) and r['final_request_s'] >= 0]
         summaries.append({'variant':name,'split':manifest.get('split','unknown'),'status':manifest.get('status','unknown'),
-                          'scored_observations':len(rows),'planned_observations':planned,'metrics':scores,
+                          'scored_observations':sum(r.get('status')=='ok' for r in rows),'planned_observations':planned,'metrics':scores,
+                          'repeatability':{m['id']: repeatability(rows,planned_ids,reps,m) for m in metric_specs},
                           'failed_attempts':len(errors),'attempts':len(attempts)+len(interrupted) if events else None,
                           'interrupted_attempts':len(interrupted),
                           'known_cost_usd':known,'unknown_cost_attempts':unknown,
                           'total_cost_usd':None if unknown else known,
                           'final_request_samples':len(request_times),
+                          'latency_samples':len(latency),
                           'final_request_p50_s':quantile(request_times,.5),
                           'final_request_p95_s':quantile(request_times,.95),
                           'latency_p50_s':quantile(latency,.5),'latency_p95_s':quantile(latency,.95),
@@ -151,6 +182,7 @@ def summarize(flow):
                 try: trace=read_json(in_root(flow,f"{name}/{row['trace_file']}"))
                 except (OSError,ValueError) as e: trace={'unavailable':str(e)}
             details.append({'variant':name,'case':row.get('prompt_id'),'rep':row.get('rep'),'grade':row.get('grade'),
+                            'status':row.get('status'),'latency_s':row.get('latency_s'),'final_request_s':row.get('final_request_s'),
                             'result_identity':row.get('result_identity'), 'billing_identity':row.get('billing_identity'),
                             'coverage':row.get('coverage', {'status':'unmeasured'}),
                             'cost_usd':row.get('cost_usd'),'output':row.get('output'),'explanation':row.get('explanation'),'trace':trace})
@@ -164,7 +196,7 @@ def summarize(flow):
 
 def build(flow):
     report=summarize(flow)
-    columns=['variant','split','status','scored_observations','planned_observations','failed_attempts','known_cost_usd','unknown_cost_attempts','latency_p50_s','latency_p95_s','final_request_samples','final_request_p50_s','final_request_p95_s','synthetic']
+    columns=['variant','split','status','scored_observations','planned_observations','failed_attempts','known_cost_usd','unknown_cost_attempts','latency_samples','latency_p50_s','latency_p95_s','final_request_samples','final_request_p50_s','final_request_p95_s','synthetic']
     table='<table><thead><tr>'+''.join('<th>'+esc(k)+'</th>' for k in columns)+'</tr></thead><tbody>'
     for row in report['variants']:
         table+='<tr>'+''.join('<td>'+esc(row[k])+'</td>' for k in columns)+'</tr>'
@@ -172,6 +204,7 @@ def build(flow):
     sections=''
     for row in report['variants']:
         sections+='<h2>'+esc(row['variant'])+'</h2><p>'+esc(row['integrity'])+'</p><pre>'+esc(row['metrics'])+'</pre><pre>'+esc(row['stage_coverage'])+'</pre>'
+        sections+='<h3>Within-case repeatability</h3><pre>'+esc(row['repeatability'])+'</pre>'
     for detail in report['details']:
         label=f"{detail['variant']} · {detail.get('case','failed attempt')} · rep {detail.get('rep','—')}"
         sections+='<details><summary>'+esc(label)+'</summary><pre>'+esc(detail)+'</pre></details>'

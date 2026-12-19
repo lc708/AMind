@@ -1,0 +1,198 @@
+{
+  "observed": "2026-12-20",
+  "timezone": "Asia/Singapore",
+  "basis": "amind-v1-increment-2026-12-19",
+  "scope": "Passage text across all retained analysis units. FDE term search alongside a separate review of public collections, articles, roles and indexes. Coverage applies to these checks only.",
+  "analysis_units": 1936,
+  "pattern": "(?i)\\b(?:forward.deployed|frontier.deployed|FDEs?|technical deployment lead|applied AI engineers?)\\b",
+  "normalization": "AMind canonical URLs, /resources/articles/ and /blog/ aliases, Buzzsprout episode ID 19741274.",
+  "matching_units": 18,
+  "linked_to_fde": 17,
+  "exclusion": "The PDF mentions forward-deployed support as a public policy proposal. It does not document Anthropic FDE practice.",
+  "matches": [
+    {
+      "analysis_unit_id": "nuwa1804-unit-012e9b91ffd83b612356",
+      "matching_passages": 1,
+      "canonical": "https://www.anthropic.com/news/enterprise-ai-services-company",
+      "fde_source": "services"
+    },
+    {
+      "analysis_unit_id": "nuwa1804-unit-12d4bc50dc0c0126061e",
+      "matching_passages": 1,
+      "canonical": "https://www.anthropic.com/news/claude-partner-network",
+      "fde_source": "network"
+    },
+    {
+      "analysis_unit_id": "nuwa1804-unit-227540f0fcf19dc64426",
+      "matching_passages": 1,
+      "canonical": "https://fdepod.substack.com/p/test",
+      "fde_source": "primer"
+    },
+    {
+      "analysis_unit_id": "nuwa1804-unit-31250346ce1872bd905f",
+      "matching_passages": 4,
+      "canonical": "https://www.anthropic.com/news/claude-frontier-academy",
+      "fde_source": "academy"
+    },
+    {
+      "analysis_unit_id": "nuwa1804-unit-44aef4ea40363c2bd39e",
+      "matching_passages": 1,
+      "canonical": "https://www-cdn.anthropic.com/files/4zrzovbb/website/0a58d567024a8b448ff15158ebc3625328dfcc1f.pdf",
+      "fde_source": null
+    },
+    {
+      "analysis_unit_id": "nuwa1804-unit-4c972c618236e8914771",
+      "matching_passages": 3,
+      "canonical": "https://theproductpodcast.buzzsprout.com/90361/episodes/19741274-anthropic-member-of-technical-staff-on-leading-forward-deployed-engineers-turning-down-2x-pay-and-why-leaders-are-becoming-ics-again-amandeep-khurana-e310",
+      "fde_source": "episode"
+    },
+    {
+      "analysis_unit_id": "nuwa1804-unit-6b006718149a7cb92693",
+      "matching_passages": 1,
+      "canonical": "https://www.anthropic.com/news/anthropic-accenture-partnership",
+      "fde_source": "acc"
+    },
+    {
+      "analysis_unit_id": "nuwa1804-unit-7c5b77301f5799602be4",
+      "matching_passages": 1,
+      "canonical": "https://claude.com/blog/four-role-based-claude-certifications",
+      "fde_source": "cert"
+    },
+    {
+      "analysis_unit_id": "nuwa1804-unit-817234af323e3db50719",
+      "matching_passages": 10,
+      "canonical": "https://ai.engineer/talks/KwhgfwOSToQ-forward-deployed-engineering-101",
+      "fde_source": "talk"
+    },
+    {
+      "analysis_unit_id": "nuwa1804-unit-aac7b6ad585f4af25854",
+      "matching_passages": 3,
+      "canonical": "https://job-boards.greenhouse.io/anthropic/jobs/5497409008",
+      "fde_source": "job"
+    },
+    {
+      "analysis_unit_id": "nuwa1804-unit-bee6eb5b9599ee41cb92",
+      "matching_passages": 2,
+      "canonical": "https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects",
+      "fde_source": "modern"
+    },
+    {
+      "analysis_unit_id": "nuwa1804-unit-db121a6bfc4cda10d9a7",
+      "matching_passages": 3,
+      "canonical": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "fde_source": "agents"
+    },
+    {
+      "analysis_unit_id": "nuwa1804-unit-e4e0caf3f5833cae68ed",
+      "matching_passages": 1,
+      "canonical": "https://claude.com/resources/articles/how-cresta-turned-cx-expertise-into-an-agent-builder-on-the-claude-agent-sdk",
+      "fde_source": "cresta"
+    },
+    {
+      "analysis_unit_id": "nuwa1804-unit-e567efa11e5a5c946b60",
+      "matching_passages": 1,
+      "canonical": "https://www.anthropic.com/news/ust-claude",
+      "fde_source": "ust"
+    },
+    {
+      "analysis_unit_id": "nuwa1804-unit-f19737a6d0464c1b7ce4",
+      "matching_passages": 4,
+      "canonical": "https://job-boards.greenhouse.io/anthropic/jobs/5449229008",
+      "fde_source": "staff"
+    },
+    {
+      "analysis_unit_id": "nuwa1804-unit-f9b28bc4bff7747c94d2",
+      "matching_passages": 2,
+      "canonical": "https://www.anthropic.com/news/dxc-anthropic-alliance",
+      "fde_source": "dxc"
+    },
+    {
+      "analysis_unit_id": "nuwa1804-unit-fe2cc782439005b921de",
+      "matching_passages": 1,
+      "canonical": "https://claude.com/resources/articles/hcltech-joins-claude-partner-network",
+      "fde_source": "hcl"
+    },
+    {
+      "analysis_unit_id": "nuwa1804-unit-ffc2d64126a1e8460362",
+      "matching_passages": 5,
+      "canonical": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+      "fde_source": "infra"
+    }
+  ],
+  "supplementary_captures": {
+    "pr": {
+      "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+      "final_url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+      "observed_at": "2026-12-19T16:37:05.740Z",
+      "bytes": 259491,
+      "html_sha256": "995a102f377544996ca9c70182ca8c05b627649d9f0df60603fb8d0c4b8eb8e7"
+    },
+    "harness": {
+      "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+      "final_url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+      "observed_at": "2026-12-19T16:37:06.196Z",
+      "bytes": 143922,
+      "html_sha256": "52b519355393679b3846f23962bee2eddc5de64a2088bcedc707c9d04d2cd4cd"
+    },
+    "best": {
+      "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+      "final_url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+      "observed_at": "2026-12-19T16:37:06.855Z",
+      "bytes": 360713,
+      "html_sha256": "342f330106e2d6a68132521f1e6922c6301d543aa9056aaa48e5b4c3a7e07806"
+    },
+    "safety": {
+      "url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
+      "final_url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
+      "observed_at": "2026-12-19T16:37:07.542Z",
+      "bytes": 238939,
+      "html_sha256": "bbd5305add3a6850a8d18614c84c8dc190c9148dff3b8c953759bcbe25c97de2"
+    },
+    "claudefeed": {
+      "url": "https://claude.com/resources/articles/rss.xml",
+      "final_url": "https://claude.com/resources/articles/rss.xml",
+      "observed_at": "2026-12-19T16:37:06.315Z",
+      "bytes": 17728,
+      "html_sha256": "b25c78c5e2b4bf4314bdc54cc2068e2c962f18ba91766c3d67cab5216bcd161e"
+    },
+    "devfeed": {
+      "url": "https://claude.dev/",
+      "final_url": "https://claude.dev/",
+      "observed_at": "2026-12-19T16:37:06.861Z",
+      "bytes": 118597,
+      "html_sha256": "c781797a55787ae39faa6519ba4300cf5a6916223ab02111a90df09c86b853e3"
+    },
+    "news": {
+      "url": "https://www.anthropic.com/news",
+      "final_url": "https://www.anthropic.com/news",
+      "observed_at": "2026-12-19T16:37:06.939Z",
+      "bytes": 348593,
+      "html_sha256": "5e7929f4fd5b7c767aff8da66626536a2e72a792bbc54d89449d1521344dda94"
+    },
+    "engineering": {
+      "url": "https://www.anthropic.com/engineering",
+      "final_url": "https://www.anthropic.com/engineering",
+      "observed_at": "2026-12-19T16:37:07.131Z",
+      "bytes": 349016,
+      "html_sha256": "df8797b0ba652150f7f96ebe38623c295eb312d0f752a5762fa1ee5031fc1753"
+    },
+    "research": {
+      "url": "https://www.anthropic.com/research",
+      "final_url": "https://www.anthropic.com/research",
+      "observed_at": "2026-12-19T16:37:07.292Z",
+      "bytes": 371227,
+      "html_sha256": "1e9088f15bea126ec5f2198dfcaf4481ce154882787bdd31a7bf1c7e000dc476"
+    },
+    "changelog": {
+      "url": "https://claude.com/changelog",
+      "final_url": "https://claude.com/changelog",
+      "observed_at": "2026-12-19T16:37:08.664Z",
+      "bytes": 845343,
+      "html_sha256": "b7dc9ceb7491a80e70308024611db7a41d757776ec2f886027aba6d0320dbed5"
+    }
+  },
+  "platform_references": [
+    "https://developers.openai.com/api/docs/changelog",
+    "https://developers.openai.com/api/docs/deprecations"
+  ]
+}

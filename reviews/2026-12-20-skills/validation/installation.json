@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-12-20T00:57:56.850016+08:00",
+  "scope": "Installed copies compared by relative path and SHA-256. Excludes bytecode and OS metadata. No machine-specific paths recorded.",
+  "packages": {
+    "amind": {
+      "version": "1.6.0",
+      "action": "unchanged",
+      "files": 26,
+      "matches_source": true
+    },
+    "amind-fde": {
+      "version": "0.2.0",
+      "action": "replace",
+      "files": 16,
+      "matches_source": true,
+      "backup_present": true,
+      "previous_version": "0.1.0"
+    },
+    "amind-engineering": {
+      "version": "0.6.0",
+      "action": "replace",
+      "files": 53,
+      "matches_source": true,
+      "backup_present": true,
+      "previous_version": "0.5.0"
+    },
+    "eval-improve": {
+      "version": "0.7.0",
+      "action": "replace",
+      "files": 35,
+      "matches_source": true,
+      "backup_present": true,
+      "previous_version": "0.6.0"
+    }
+  },
+  "verdict": "PASS"
+}

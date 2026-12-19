@@ -3,7 +3,7 @@ name: amind-engineering
 description: Build and improve LLM applications, agents, prompts, and skills through concrete engineering contracts, executable diagnostics and measured experiments. Use for prompt and harness audits, latency and cost optimization, model or API migration, SDK upgrades, conversation-state migration, agent implementation, and routing evaluation or hillclimbing work to AMind Eval Improve. Use this AMind application skill for engineering work, not for retrieving Anthropic's public positions or ordinary non-AI code changes.
 license: Apache-2.0; see LICENSE.txt and NOTICE.txt
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   series: "AMind"
 ---
 
@@ -24,7 +24,7 @@ These are workflow names inside a skill, not new CLI commands or API endpoints. 
 | `prompt-audit` | [Prompt audit](references/prompt-audit.md) | Findings with file/line evidence and a proposed patch |
 | `harness-audit` | [Harness review](references/december-methods.md#harness-review) | Trace-backed loop, context and tool findings with regression cases |
 | `latency-optimize` | [Latency](references/december-methods.md#latency) | Paired timing and quality checks for the critical path |
-| `api-version`, Message Threads, vision or instrumentation | [Integration checks](references/december-methods.md#integration-checks) | Version inventory and recovery tests for the chosen interface |
+| `api-version`, Message Threads, vision or instrumentation | [Integration checks](references/december-methods.md#integration-checks) and [local examples](references/integration-review.md) | Version inventory and recovery tests for the chosen interface |
 | `cost-optimize` | [Cost and latency](references/cost-optimization.md) | Usage profile, ranked changes, measured quality/cost tradeoffs |
 | `migrate` | [Model/API migration](references/migration.md#model-or-api-migration) | Scoped adapter/configuration/prompt changes and compatibility checks |
 | `upgrade` | [SDK/runtime upgrade](references/migration.md#sdk-or-runtime-upgrade) | Verified dependency changes, lockfile and affected call sites |
@@ -34,7 +34,7 @@ These are workflow names inside a skill, not new CLI commands or API endpoints. 
 | Large item populations / phased work | [Staged workflows](references/workflow-recipes.md) | Durable phase journal, recovery, complete coverage and a checked aggregate |
 | Architecture changes, review convergence, independent oversight or handoff audits | [Method diagnostics](references/method-diagnostics.md) | Read-only capture checks, complete paired coverage, regressions, provenance and stopping conditions |
 
-If `eval-improve` is missing, first check this checkout's `skills/eval-improve/SKILL.md` and use it directly when available. Otherwise report the missing module and use the user's existing evaluator; do not silently claim an evaluation was completed. The repository installer installs both application skills together.
+If `eval-improve` is missing, first check this checkout's `skills/eval-improve/SKILL.md` and use it directly when available. Otherwise report the missing module and use the user's existing evaluator; do not silently claim an evaluation was completed. The repository installer includes the three companion skills.
 
 ## Establish the execution contract
 
@@ -64,6 +64,7 @@ Use tools when they resolve the current task, not as a checklist to run indiscri
 | Native Multi-agent / WebSocket contracts | `scripts/response_contract.py` | Root-only answers and SSE projection; hosted/unknown item retention; incompatible modes and injection acknowledgements |
 | Staged workflow execution | `scripts/workflow_contract.py` | Item/aggregate phases, cumulative budgets, crash reconciliation and uncovered populations |
 | Source/template onboarding | `scripts/onboarding_contract.py` | List actual packaged templates, plan files by default, explicit local write without cloud deployment |
+| Thread recovery, vision coordinates and change outcomes | [Integration review](references/integration-review.md) and `scripts/integration_checks.py` | Reconcile uncertain effects, reject stale views and report reverts separately from forward fixes |
 | Cache and context-probe evidence | `scripts/cache_diagnostics.py` | Comparison identity, actual cache counters and not-measured/inconclusive outcomes |
 | Architecture, review and supervision evidence | `scripts/method_diagnostics.py` | Fold/merge/as-tool/keep choices, paired task regressions, bounded review, judgment independence and state-bound handoffs |
 | Durable tool execution reference | `scripts/tool_loop.py` | Validated/authorized dispatch, budgets, idempotency and unknown-outcome reconciliation |
@@ -72,7 +73,7 @@ Use tools when they resolve the current task, not as a checklist to run indiscri
 
 Read [agent lifecycle](references/agent-lifecycle.md) for environments, memory, multi-agent work, events, webhooks and schedules; [response recipes](references/response-recipes.md) for concrete API integration; [language adapters](references/language-adapters.md) for eight implementation surfaces; and [platform operations](references/platform-operations.md) for files, batches, retrieval, MCP, caching, usage, errors and availability.
 
-The [source capability map](references/capability-map.md) traces the current 96-file upstream pin to retained methods and destination-native contracts; the original 81-file inventory remains historical evidence. Capability coverage, local contract tests, live service compatibility and model-quality comparisons are different evidence levels. New workflows use injected adapters; no hosted deployment, schedule or paid run is implied by creating their local configuration.
+The [source capability map](references/capability-map.md) traces the current 117-file upstream pin to retained methods and destination-native contracts; the 81-file and 96-file inventories remain historical evidence. Capability coverage, local contract tests, live service compatibility and model-quality comparisons are different evidence levels. New workflows use injected adapters; no hosted deployment, schedule or paid run is implied by creating their local configuration.
 
 ## Deliver
 
