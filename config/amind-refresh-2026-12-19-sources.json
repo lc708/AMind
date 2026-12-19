@@ -1,0 +1,1726 @@
+[
+  {
+    "selection_reason": "New link in native blog or feed, including December 7 late arrivals",
+    "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+    "publication_date": "2026-12-09",
+    "authors": [
+      "Jacob Goldman-Wetzler",
+      "Eric Easley",
+      "Grace L",
+      "Neil Rathi",
+      "Matthew Jagielski",
+      "Yijin Hua",
+      "Jonathan Hayase",
+      "Aditya Singh",
+      "Monty Evans",
+      "Wes Gurnee",
+      "Harish Kamath",
+      "Daryl S",
+      "Thomas Steinke",
+      "Adam Jermyn",
+      "Zihan Wang",
+      "Arthur Conmy",
+      "Nina Panickssery"
+    ]
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/conjectures",
+    "publication_date": "2026-12-17"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/dec-2026-aird-risk-update",
+    "publication_date": "2026-12-10"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/dec-2026-alignment-risk-update",
+    "publication_date": "2026-12-10"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/features/81k-interviews"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/institute/scaling-agents",
+    "publication_date": "2026-12-15",
+    "authors": [
+      "Zhengdong Wang",
+      "Marina Favaro",
+      "Jack Clark"
+    ]
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/legal/aup"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/legal/consumer-terms"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/legal/cookies"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/legal/in-kind-support"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/legal/korea-consent-notice",
+    "language": "ko",
+    "publication_unknown": true
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/legal/linked-identity-terms"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/legal/privacy"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/legal/uk-tax-strategy"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+    "authors": [
+      "Sam McCandlish"
+    ]
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+    "publication_unknown": true
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/news/risk-report-updates"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/physical-ai"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/podcast/the-latest-from-our-biology-team",
+    "publication_date": "2026-12-17"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/podcast/welcome-to-anthropic",
+    "publication_date": "2026-12-11"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/podcast/what-could-ai-help-us-discover",
+    "publication_date": "2026-12-11"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+    "authors": [
+      "Charles I. Jones",
+      "Johannes Hermle",
+      "Benjamin F. Jones",
+      "Anton Korinek",
+      "Christopher Tonetti",
+      "Peter McCrory"
+    ]
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/research/economic-index-data-release-december-2026"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+    "authors": [
+      "Russell Legate-Yang",
+      "Eva Lyubich",
+      "Ryan Heller",
+      "Maxim Massenkoff",
+      "Peter McCrory"
+    ]
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/research/how-researchers-use-claude"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+    "authors": [
+      "Jared Kaplan"
+    ]
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/research/multi-agent-governance",
+    "authors": [
+      "Andrew Hall",
+      "Helen Wang",
+      "Carolyn Zou",
+      "Miles McCain",
+      "Deep Ganguli"
+    ]
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+    "authors": [
+      "Nolan Koblischke"
+    ]
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/research/progress-on-flashprove",
+    "authors": [
+      "Alex Allain",
+      "Alessandro Chiesa",
+      "Miranda Christ",
+      "Rahul Dalal",
+      "Giacomo Fenzi",
+      "Ben Mayer",
+      "Roy Rinberg",
+      "Guy Weissenberg"
+    ]
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/research/provable-inference",
+    "publication_unknown": true
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/research/social-science-rct",
+    "authors": [
+      "Thomas Lyttelton",
+      "Maxim Massenkoff",
+      "Nathan Wilmers"
+    ]
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/research/working-papers/2026-01"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/research/working-papers/2026-02"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/research/working-papers/2026-03"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/research/working-papers/2026-04"
+  },
+  {
+    "selection_reason": "First observed URL or revised sitemap entry, pending native date check",
+    "url": "https://www.anthropic.com/research/working-papers/2026-05"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/agent-observability-on-the-claude-platform"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/agents-you-can-coach-how-asana-builds-human-agent-teams-with-claude"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/async-tools"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/auto-model-router"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/build-plugins-for-claude"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/building-an-ai-native-revenue-organization"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/claude-code-mods"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/claude-for-government-is-now-generally-available"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/claude-for-microsoft-365-enterprise"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/claude-for-small-business-launches-new-workflows-integrations-and-training-programs"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/claude-marketplace"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/claude-now-works-in-google-docs-sheets-and-slides"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/claude-opus-5-5-built-for-coding-sessions-that-use-more-context"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/claude-science-easier-to-use-and-share"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/claude-security-now-scans-continuously-and-tracks-fixes"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/claude-tag-now-supports-personal-connectors-in-channels"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/code-review-is-now-generally-available"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/connect-plugins-with-claude-account"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/cowork-is-now-claude"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/dashboards-and-motion"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/deploying-ai-from-pilot-to-production"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/explore-artifacts"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/giving-companies-more-control-over-their-ai-agents-with-nvidia"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/how-an-anthropic-japan-business-development-representative-runs-his-day"
+  },
+  {
+    "authors": [
+      "Abby Sticha"
+    ],
+    "publication_date": "2026-12-07",
+    "selection_reason": "Notes from the Field article enumerated independently of sitemap dates",
+    "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/how-anthropics-sales-team-rebuilt-inbound-with-claude-managed-agents"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/how-block-orchestrates-claude-fable-across-thousands-of-pull-requests"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/how-coderabbit-power-digital-and-thoughtspot-scale-with-snowflake-and-vercel-on-claude-marketplace"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/how-comcast-booz-allen-use-claude-mythos-to-secure-their-codebases"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/how-cresta-turned-cx-expertise-into-an-agent-builder-on-the-claude-agent-sdk"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/how-healthcare-organizations-use-claude-tag"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/how-t-mobile-uses-claude"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts"
+  },
+  {
+    "authors": [
+      "Jonah Ezekiel",
+      "Lexie Tonelli"
+    ],
+    "publication_date": "2026-09-23",
+    "selection_reason": "Notes from the Field article enumerated independently of sitemap dates",
+    "url": "https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/introducing-reseller-program"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/intuit-quickbooks-in-claude"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/make-widgets"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/microsoft-purview-sensitivity-labels"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/morgan-stanley-works-with-claude"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/projects-redesigned"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/reducing-cost-and-improving-performance-with-claude-platform"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/salesforce-in-claude"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/seven-security-projects-defenders-start-now"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/t-rowe-price-brings-more-of-claude-to-its-investment-process"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/talk-instead-of-type"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/uber-s-ciso-on-building-an-insider-threat-program-for-ai"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/were-expanding-the-claude-startups-program-to-help-founders-build"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/what-1-000-small-business-owners-taught-us-about-ai"
+  },
+  {
+    "selection_reason": "Historical gap after excluding migrated blog slugs",
+    "url": "https://claude.com/resources/articles/working-at-the-frontier-how-balyasny-asset-management-evaluates-and-governs-claude-fable-5"
+  },
+  {
+    "selection_reason": "New Claude resource link without lastmod",
+    "url": "https://claude.com/resources/articles/workload-authorization-grant"
+  },
+  {
+    "selection_reason": "New link in native blog or feed, including December 7 late arrivals",
+    "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/"
+  },
+  {
+    "selection_reason": "New link in native blog or feed, including December 7 late arrivals",
+    "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/"
+  },
+  {
+    "selection_reason": "New link in native blog or feed, including December 7 late arrivals",
+    "url": "https://claude.dev/blog/unhobbling-agent-harnesses/"
+  },
+  {
+    "selection_reason": "New link in native blog or feed, including December 7 late arrivals",
+    "url": "https://jack-clark.net/2026/12/07/import-ai-484-semi-autonomous-ai-research-googles-cell-llm-and-a-love-letter-for-an-ai/"
+  },
+  {
+    "selection_reason": "New link in native blog or feed, including December 7 late arrivals",
+    "url": "https://transformer-circuits.pub/2026/birthyears/index.html",
+    "publication_date": "2026-12-18",
+    "authors": [
+      "Adam Pearce",
+      "Joshua Batson"
+    ]
+  },
+  {
+    "selection_reason": "New link in native blog or feed, including December 7 late arrivals",
+    "url": "https://transformer-circuits.pub/2026/december-update/index.html",
+    "authors": [
+      "Marco Bazzani",
+      "Dan Mossing"
+    ],
+    "publication_month": "December 2026"
+  },
+  {
+    "authors": [
+      "Diane Sarkis"
+    ],
+    "publication_date": "2026-10-22",
+    "selection_reason": "Notes from the Field article enumerated independently of sitemap dates",
+    "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop"
+  },
+  {
+    "authors": [
+      "William Hu"
+    ],
+    "selection_reason": "November article with an expanded architecture discussion, exact revision date unknown",
+    "url": "https://claude.com/resources/articles/building-always-on-agents",
+    "publication_unknown": true
+  },
+  {
+    "selection_reason": "Live edition recheck against December 7",
+    "url": "https://www.anthropic.com/responsible-scaling-policy"
+  },
+  {
+    "selection_reason": "Live edition recheck against December 7",
+    "url": "https://www.anthropic.com/responsible-scaling-policy/roadmap"
+  },
+  {
+    "selection_reason": "Live edition recheck against December 7",
+    "url": "https://www.anthropic.com/responsible-scaling-policy/updates"
+  },
+  {
+    "selection_reason": "Live edition recheck against December 7",
+    "url": "https://www.anthropic.com/legal/supported-regions"
+  },
+  {
+    "selection_reason": "Live edition recheck against December 7",
+    "url": "https://www.anthropic.com/constitution"
+  },
+  {
+    "selection_reason": "Live edition recheck against December 7",
+    "url": "https://www.anthropic.com/transparency/model-report"
+  },
+  {
+    "selection_reason": "Live edition recheck against December 7",
+    "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
+  },
+  {
+    "selection_reason": "Live edition recheck against December 7",
+    "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+  },
+  {
+    "selection_reason": "Previously blocked transparency page, compare current text",
+    "url": "https://www.anthropic.com/transparency/system-trust-reporting"
+  },
+  {
+    "selection_reason": "Previously blocked transparency page, compare current text",
+    "url": "https://www.anthropic.com/transparency/voluntary-commitments"
+  },
+  {
+    "publication_unknown": true,
+    "selection_reason": "Official replacement of broken historical RSP 2.0 attachment, audited December 7",
+    "url": "https://assets.claude.com/616dee633636e5bd309cb73aed8622e80fe47839.pdf",
+    "parent_url": "https://www.anthropic.com/responsible-scaling-policy",
+    "catalog_title": "Anthropic’s Responsible Scaling Policy, Version 2.0",
+    "reviewed_sha256": "cc522e2770c6fec6c2808ce5abd8b757a8d7fe2078d029879295df8443185f7f"
+  },
+  {
+    "selection_reason": "Revisit previously static seed: dario-verified-written-seeds",
+    "url": "https://www.anthropic.com/news/uk-ai-safety-summit",
+    "authors": [
+      "Dario Amodei"
+    ]
+  },
+  {
+    "selection_reason": "Revisit previously static seed: dario-verified-written-seeds",
+    "url": "https://www.anthropic.com/news/paris-ai-summit",
+    "authors": [
+      "Dario Amodei"
+    ]
+  },
+  {
+    "selection_reason": "Revisit previously static seed: dario-verified-written-seeds",
+    "url": "https://www.anthropic.com/news/statement-dario-amodei-american-ai-leadership",
+    "authors": [
+      "Dario Amodei"
+    ]
+  },
+  {
+    "selection_reason": "Revisit previously static seed: dario-verified-written-seeds",
+    "url": "https://www.anthropic.com/news/statement-department-of-war",
+    "authors": [
+      "Dario Amodei"
+    ]
+  },
+  {
+    "selection_reason": "Revisit previously static seed: dario-verified-written-seeds",
+    "url": "https://www.anthropic.com/news/where-stand-department-war",
+    "authors": [
+      "Dario Amodei"
+    ]
+  },
+  {
+    "selection_reason": "Boris seed now redirects to product documentation. No individual byline inferred.",
+    "url": "https://www.anthropic.com/engineering/claude-code-best-practices"
+  },
+  {
+    "selection_reason": "Revisit previously static seed: anthropic-current-manual-seeds",
+    "url": "https://www.anthropic.com/policy-on-the-ai-exponential/epf"
+  },
+  {
+    "selection_reason": "Revisit previously static seed: anthropic-current-manual-seeds",
+    "url": "https://www.anthropic.com/responsible-scaling-policy/rsp-v3-0",
+    "parent_url": "https://www.anthropic.com/responsible-scaling-policy",
+    "catalog_title": "Anthropic’s Responsible Scaling Policy, Version 3.0",
+    "reviewed_sha256": "a71bfa08a7fa4b750b2b408b4b9c8681ad50c6b53271c314f591c59c84c38064"
+  },
+  {
+    "selection_reason": "Revisit previously static seed: anthropic-current-manual-seeds",
+    "url": "https://www.anthropic.com/research/visible-extended-thinking"
+  },
+  {
+    "selection_reason": "Revisit previously static seed: anthropic-historical-policy-seeds",
+    "url": "https://www.anthropic.com/legal/model-training-notice"
+  },
+  {
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5497409008",
+    "selection_reason": "FDE source refresh and previously separate evidence. Retain individual and role-specific attribution.",
+    "publication_unknown": true
+  },
+  {
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5449229008",
+    "selection_reason": "FDE source refresh and previously separate evidence. Retain individual and role-specific attribution.",
+    "publication_unknown": true
+  },
+  {
+    "url": "https://www.buzzsprout.com/90361/episodes/19741274-anthropic-member-of-technical-staff-on-leading-forward-deployed-engineers-turning-down-2x-pay-and-why-leaders-are-becoming-ics-again-amandeep-khurana-e310",
+    "selection_reason": "FDE source refresh and previously separate evidence. Retain individual and role-specific attribution.",
+    "publication_date": "2026-09-02"
+  },
+  {
+    "url": "https://fdepod.substack.com/p/test",
+    "selection_reason": "FDE source refresh and previously separate evidence. Retain individual and role-specific attribution.",
+    "publication_date": "2026-05-22"
+  },
+  {
+    "url": "https://www.ai.engineer/talks/KwhgfwOSToQ-forward-deployed-engineering-101",
+    "selection_reason": "FDE source refresh and previously separate evidence. Retain individual and role-specific attribution.",
+    "publication_unknown": true,
+    "authors": [
+      "Kevin Bai"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/accept-artifact-invites-existing-account",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-10",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/admins-can-now-audit-connectors",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-09",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/also-shipped-december-7-2026",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-12",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/async-tools-keep-claude-working",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-09",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/auto-mode-changes-february-16",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-18",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/auto-mode-for-custom-tools",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-09",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/auto-model-router-beta",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-14",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/bringing-quickbooks-financial-platform-into-claude",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-07",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/buddy-is-now-available-in-claude-code",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-15",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/centralized-management-is-generally-available",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-08",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/claude-data-certified-queries-live-sharing-ga",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-17",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/claude-design-built-into-claude",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-14",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/claude-docs-links-open-without-an-account",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-14",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/claude-duet-out-of-research-preview",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-10",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/claude-finds-verification-codes",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-18",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/claude-for-powerpoint-parallel-slides",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-16",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/claude-for-word-redlining",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-16",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/claude-motion-is-now-generally-available",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-17",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/claude-profiles-on-max-plans",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-15",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/claude-sheets-is-generally-available",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-17",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-08",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/claude-tag-read-only-github-access",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-07",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/claude-translates-face-to-face-conversations",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-17",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/claude-whiteboards-is-now-generally-available",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-17",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/compliance-api-sensitivity-labels-beta",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-09",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/connect-multiple-google-accounts",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-16",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-08",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/design-and-slides-desktop-3p-generally-available",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-15",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/desktop-3p-mcp-file-transfers",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-16",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/desktop-sharepoint-onenote",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-10",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/desktop-turn-off-memory",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-10",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/dictate-with-quick-write",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-17",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/dispatch-is-now-retired",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-11",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/enterprise-frontier-safeguards-for-platforms-beta",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-17",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/explore-is-now-in-beta",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-09",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/files-now-work-with-connectors",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-18",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/government-usage-and-spend-views",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-17",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/home-in-organization-settings",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-14",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/home-screen-widgets-from-claude",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-14",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/intuit-quickbooks-in-claude",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-08",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/ip-allowlist-api-beta",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-09",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/lock-effort-level",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-08",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-15",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/mcp-tasks-on-claude-managed-agents",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-09",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/mcp-tool-images-on-the-messages-api",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-18",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/mcp-tunnels-is-generally-available",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-16",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-09",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/mobile-restrictions-cover-browsers",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-09",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/more-voice-and-dictation-languages",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-17",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/move-chats-into-projects",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-14",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/new-menu-in-organization-settings",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-10",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-16",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/personal-finance-privacy-mode",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-18",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/plugins-api-is-generally-available",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-14",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/plugins-page-on-enterprise-plans",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-07",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/project-tags-admin-api-beta",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-10",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/project-tags-is-now-generally-available",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-18",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/proxy-for-self-hosted-claude-code",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-18",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/request-full-microsoft-365-files",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-11",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/request-work-in-voice-mode",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-11",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/retention-covers-scheduled-task-runs",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-08",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/rust-sdk-for-claude-api",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-16",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/salesforce-in-claude-is-generally-available",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-15",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/saved-logins-for-browser-tasks",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-18",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/secure-form-pins-and-api-keys",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-18",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/security-center-covers-microsoft-365",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-16",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/security-center-is-generally-available",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-09",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/sign-in-with-claude-is-now-available",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-16",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/smart-reports-mcp",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-17",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-15",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/status-page-uptime-from-requests",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-11",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/tags-on-chats-and-sessions-beta",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-11",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/unified-claude-works-with-cmek",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-09",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/usage-tags-desktop-third-party-clouds-beta",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-08",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/voice-conversations-in-claude-code",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-15",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/vs-code-new-look",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-07",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/vs-code-reads-terminal-and-tabs",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-13",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/web-search-on-by-default",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-16",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/workload-authorization-grant-beta",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-08",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://claude.com/changelog/your-library",
+    "selection_reason": "Product release note on the native dated changelog",
+    "publication_date": "2026-12-14",
+    "date_source": "https://claude.com/changelog",
+    "sources": [
+      "claude-changelog"
+    ]
+  },
+  {
+    "url": "https://alignment.anthropic.com/reports/active-concealment-of-information/",
+    "selection_reason": "New incident disclosure from the alignment reports index",
+    "publication_date": "2026-12-15",
+    "date_source": "https://alignment.anthropic.com/reports"
+  },
+  {
+    "url": "https://claude.com/customers/alter-domus",
+    "selection_reason": "New customer case study; reported experience only, no publication inferred"
+  },
+  {
+    "url": "https://claude.com/customers/canto",
+    "selection_reason": "New customer case study; reported experience only, no publication inferred"
+  },
+  {
+    "url": "https://claude.com/customers/doppel",
+    "selection_reason": "New customer case study; reported experience only, no publication inferred"
+  },
+  {
+    "url": "https://claude.com/customers/ferrovial",
+    "selection_reason": "New customer case study; reported experience only, no publication inferred"
+  },
+  {
+    "url": "https://claude.com/customers/magnific",
+    "selection_reason": "New customer case study; reported experience only, no publication inferred"
+  },
+  {
+    "url": "https://claude.com/customers/netomi",
+    "selection_reason": "New customer case study; reported experience only, no publication inferred"
+  },
+  {
+    "url": "https://claude.com/customers/optiver",
+    "selection_reason": "New customer case study; reported experience only, no publication inferred"
+  },
+  {
+    "url": "https://claude.com/customers/runway",
+    "selection_reason": "New customer case study; reported experience only, no publication inferred"
+  },
+  {
+    "url": "https://claude.com/customers/t-mobile",
+    "selection_reason": "New customer case study; reported experience only, no publication inferred"
+  },
+  {
+    "url": "https://claude.com/customers/tamko",
+    "selection_reason": "New customer case study; reported experience only, no publication inferred"
+  },
+  {
+    "url": "https://claude.com/customers/world-wide-technology",
+    "selection_reason": "New customer case study; reported experience only, no publication inferred"
+  },
+  {
+    "url": "https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf",
+    "selection_reason": "Primary study or appendix linked by its native release page",
+    "parent_url": "https://www.anthropic.com/institute/scaling-agents",
+    "publication_date": "2026-12-15",
+    "date_source": "https://www.anthropic.com/institute/scaling-agents",
+    "authors": [
+      "Zhengdong Wang",
+      "Marina Favaro",
+      "Jack Clark"
+    ]
+  },
+  {
+    "url": "https://assets.claude.com/cf59910693c2c7a052a0ba62959907ca1ec2fcc3.pdf",
+    "selection_reason": "Primary study or appendix linked by its native release page",
+    "parent_url": "https://www.anthropic.com/institute/scaling-agents",
+    "publication_date": "2026-12-15",
+    "date_source": "https://www.anthropic.com/institute/scaling-agents",
+    "catalog_title": "Evidence from scaling agents at Anthropic (one-page summary)",
+    "reviewed_sha256": "f9aadf0e3014b783484939043cfe9aa1798247c5b52db15accf56617ea984b5b"
+  },
+  {
+    "url": "https://www.anthropic.com/document/economic-index-december-2026-report",
+    "selection_reason": "Primary study or appendix linked by its native release page",
+    "parent_url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+    "publication_date": "2026-12-15",
+    "date_source": "https://www.anthropic.com/research/economic-index-december-2026-report",
+    "authors": [
+      "Russell Legate-Yang",
+      "Eva Lyubich",
+      "Ryan Heller",
+      "Maxim Massenkoff",
+      "Peter McCrory"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/document/economic-index-december-2026-appendix",
+    "selection_reason": "Primary study or appendix linked by its native release page",
+    "parent_url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+    "publication_date": "2026-12-15",
+    "date_source": "https://www.anthropic.com/research/economic-index-december-2026-report",
+    "authors": [
+      "Russell Legate-Yang",
+      "Eva Lyubich",
+      "Ryan Heller",
+      "Maxim Massenkoff",
+      "Peter McCrory"
+    ],
+    "title": "Appendix to “Anthropic Economic Index report: Undercurrents”"
+  },
+  {
+    "url": "https://www.anthropic.com/document/appendix-multi-agent-governance",
+    "selection_reason": "Primary study or appendix linked by its native release page",
+    "parent_url": "https://www.anthropic.com/research/multi-agent-governance",
+    "publication_date": "2026-12-09",
+    "date_source": "https://www.anthropic.com/research/multi-agent-governance",
+    "authors": [
+      "Andrew Hall",
+      "Helen Wang",
+      "Carolyn Zou",
+      "Miles McCain",
+      "Deep Ganguli"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/working-papers/2026-03/coding-agents-in-the-social-sciences.pdf",
+    "selection_reason": "Primary study or appendix linked by its native release page",
+    "parent_url": "https://www.anthropic.com/research/working-papers/2026-03",
+    "publication_date": "2026-12-07",
+    "date_source": "https://www.anthropic.com/research/working-papers/2026-03",
+    "authors": [
+      "Thomas Lyttelton",
+      "Maxim Massenkoff",
+      "Nathan Wilmers"
+    ],
+    "title": "Coding agents in the social sciences"
+  },
+  {
+    "url": "https://www.anthropic.com/research/working-papers/2026-01/an-evidence-review-of-worker-retraining.pdf",
+    "selection_reason": "Primary study or appendix linked by its native release page",
+    "parent_url": "https://www.anthropic.com/research/working-papers/2026-01",
+    "publication_date": "2026-08-12",
+    "date_source": "https://www.anthropic.com/research/working-papers/2026-01",
+    "authors": [
+      "David Roodman",
+      "Maxim Massenkoff"
+    ]
+  },
+  {
+    "url": "https://www.anthropic.com/research/working-papers/2026-02/economic-scenarios-for-transformative-ai.pdf",
+    "selection_reason": "Primary study or appendix linked by its native release page",
+    "parent_url": "https://www.anthropic.com/research/working-papers/2026-02",
+    "publication_date": "2026-09-09",
+    "date_source": "https://www.anthropic.com/research/working-papers/2026-02",
+    "authors": [
+      "Anton Korinek",
+      "Charles I. Jones",
+      "Szymon Sacher",
+      "Tess Cotter",
+      "Peter McCrory"
+    ],
+    "title": "Economic scenarios for transformative AI"
+  },
+  {
+    "url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf",
+    "selection_reason": "Primary study or appendix linked by its native release page",
+    "parent_url": "https://www.anthropic.com/research/working-papers/2026-04",
+    "publication_date": "2026-12-10",
+    "date_source": "https://www.anthropic.com/research/working-papers/2026-04",
+    "authors": [
+      "Charles I. Jones",
+      "Johannes Hermle",
+      "Benjamin F. Jones",
+      "Anton Korinek",
+      "Christopher Tonetti",
+      "Peter McCrory"
+    ],
+    "title": "Recursive self-improvement and the pace of AI progress"
+  },
+  {
+    "url": "https://www.anthropic.com/research/working-papers/2026-05/ai-for-scientific-discovery-how-researchers-use-claude.pdf",
+    "selection_reason": "Primary study or appendix linked by its native release page",
+    "parent_url": "https://www.anthropic.com/research/working-papers/2026-05",
+    "publication_date": "2026-12-16",
+    "date_source": "https://www.anthropic.com/research/working-papers/2026-05",
+    "authors": [
+      "Johannes Hermle",
+      "Benjamin Jones",
+      "Lukas Althoff",
+      "Ryan Heller",
+      "Thomas Lyttelton",
+      "Carolyn Stein",
+      "Nathan Wilmers",
+      "Maxim Massenkoff",
+      "Peter McCrory"
+    ]
+  },
+  {
+    "url": "https://assets.claude.com/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf",
+    "selection_reason": "Historical policy edition listed in the official RSP version directory",
+    "parent_url": "https://www.anthropic.com/responsible-scaling-policy",
+    "publication_unknown": true,
+    "catalog_title": "Anthropic’s Responsible Scaling Policy, Version 3.4",
+    "reviewed_sha256": "6247b9e4001fd342827526fabc476c9d4dd6b2041ac00055f0ccda26f4d0b07d"
+  },
+  {
+    "url": "https://assets.claude.com/c11e84981d0a7281a1b229f3fa6af0da66eaf43f.pdf",
+    "selection_reason": "Historical policy edition listed in the official RSP version directory",
+    "parent_url": "https://www.anthropic.com/responsible-scaling-policy",
+    "publication_unknown": true,
+    "catalog_title": "Anthropic’s Responsible Scaling Policy, Version 3.3",
+    "reviewed_sha256": "b7e7cc1e72e9371949415522ae3c9e61103cc739c5df64579af32dd941624f42"
+  },
+  {
+    "url": "https://assets.claude.com/28c6241900d90410628a8a2003a5572faae4365a.pdf",
+    "selection_reason": "Historical policy edition listed in the official RSP version directory",
+    "parent_url": "https://www.anthropic.com/responsible-scaling-policy",
+    "publication_unknown": true,
+    "catalog_title": "Anthropic’s Responsible Scaling Policy, Version 3.2",
+    "reviewed_sha256": "5410e3d986cf6917e9105c3d3a661ccc91bfbcb8672bca18b7752ca394e3f2a1"
+  },
+  {
+    "url": "https://assets.claude.com/bf04581e4f329735fd90634f6a1962c13c0bd351.pdf",
+    "selection_reason": "Historical policy edition listed in the official RSP version directory",
+    "parent_url": "https://www.anthropic.com/responsible-scaling-policy",
+    "publication_unknown": true,
+    "catalog_title": "Anthropic’s Responsible Scaling Policy, Version 3.1",
+    "reviewed_sha256": "5aa73a3b3155ef856e429711c8d156e18d9b5ce1e28c2e0a74019a2c3c764d7b"
+  },
+  {
+    "url": "https://assets.claude.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37.pdf",
+    "selection_reason": "Historical policy edition listed in the official RSP version directory",
+    "parent_url": "https://www.anthropic.com/responsible-scaling-policy",
+    "publication_unknown": true,
+    "catalog_title": "Anthropic’s Responsible Scaling Policy, Version 2.2",
+    "reviewed_sha256": "4807f3970c76968a75a6dffa55d8ffe547014522b63c67e261cd02f7b6fc1e39"
+  },
+  {
+    "url": "https://assets.claude.com/17310f6d70ae5627f55313ed067afc1a762a4068.pdf",
+    "selection_reason": "Historical policy edition listed in the official RSP version directory",
+    "parent_url": "https://www.anthropic.com/responsible-scaling-policy",
+    "publication_unknown": true,
+    "catalog_title": "Anthropic’s Responsible Scaling Policy, Version 2.1",
+    "reviewed_sha256": "f0ac67ca61b1726cbcd159e6d2f595ce4f26de2ee29c594ba488f53f780d4ee7"
+  },
+  {
+    "url": "https://assets.claude.com/1adf000c8f675958c2ee23805d91aaade1cd4613.pdf",
+    "selection_reason": "Historical policy edition listed in the official RSP version directory",
+    "parent_url": "https://www.anthropic.com/responsible-scaling-policy",
+    "publication_unknown": true,
+    "catalog_title": "Anthropic’s Responsible Scaling Policy, Version 1.0",
+    "reviewed_sha256": "14785337769bee567dd488d346f9cf6e36fed7792da9656a0a8b55b2f6d21c43"
+  },
+  {
+    "url": "https://assets.claude.com/08eca2757081e850ed2ad490e5253e940240ca4f.pdf",
+    "selection_reason": "Primary linked policy or transparency archive, date or version checked separately",
+    "parent_url": "https://www.anthropic.com/transparency/voluntary-commitments",
+    "publication_unknown": true
+  },
+  {
+    "url": "https://assets.claude.com/1ad8a528583bdc77728d1e9a24492e69eeaa3b5f.pdf",
+    "selection_reason": "Primary linked policy or transparency archive, date or version checked separately",
+    "parent_url": "https://www.anthropic.com/transparency/system-trust-reporting",
+    "publication_unknown": true,
+    "catalog_title": "Anthropic’s Transparency Hub: System Trust and Reporting, January–June 2025",
+    "reviewed_sha256": "4bc51eb8ba9b6d10d432ad4285c412122c018885ff0c75408a1dbbf7dc632061"
+  },
+  {
+    "url": "https://assets.claude.com/43ec7e770925deabc3f0bc1dbf0133769fd03812.pdf",
+    "selection_reason": "Primary linked policy or transparency archive, date or version checked separately",
+    "parent_url": "https://www.anthropic.com/transparency/voluntary-commitments",
+    "publication_unknown": true
+  },
+  {
+    "url": "https://assets.claude.com/50384a465da97cce5cbd3abfa752f5b39d7b7f65.pdf",
+    "selection_reason": "Primary linked policy or transparency archive, date or version checked separately",
+    "parent_url": "https://www.anthropic.com/transparency/voluntary-commitments",
+    "publication_unknown": true,
+    "catalog_title": "Anthropic’s Transparency Hub: Voluntary Commitments, January–June 2025",
+    "reviewed_sha256": "acfd24951ed7327031ebdd7184cb0abe5de50650f5d6d3473d37248c7922ffff"
+  },
+  {
+    "url": "https://assets.claude.com/51dab7c41a832caf249149c7bfdd56fe65ecf960.pdf",
+    "selection_reason": "Primary linked policy or transparency archive, date or version checked separately",
+    "parent_url": "https://www.anthropic.com/transparency/system-trust-reporting",
+    "publication_unknown": true
+  },
+  {
+    "url": "https://assets.claude.com/5d453bc3285b8e0c101b7193b5765419920cee24.pdf",
+    "selection_reason": "Primary linked policy or transparency archive, date or version checked separately",
+    "parent_url": "https://www.anthropic.com/transparency/system-trust-reporting",
+    "publication_unknown": true
+  },
+  {
+    "url": "https://assets.claude.com/5fb26a6974468f83ce87b4799a7ac957ce9d8f96.pdf",
+    "selection_reason": "Primary linked policy or transparency archive, date or version checked separately",
+    "parent_url": "https://www.anthropic.com/transparency/voluntary-commitments",
+    "publication_unknown": true,
+    "catalog_title": "Anthropic’s Transparency Hub: Voluntary Commitments, July–December 2025",
+    "reviewed_sha256": "766e24fdb1667a72a7880c4833e2f367bd5bd04e7f48173c16e15bfe97a71814"
+  },
+  {
+    "url": "https://assets.claude.com/96721850b17dfa09b4efe674ccf576a68906e508.pdf",
+    "selection_reason": "Primary linked policy or transparency archive, date or version checked separately",
+    "parent_url": "https://www.anthropic.com/transparency/system-trust-reporting",
+    "publication_unknown": true,
+    "catalog_title": "Anthropic’s Transparency Hub: System Trust and Reporting, July–December 2025",
+    "reviewed_sha256": "c552204b8b0a9dc85069abf143b27b8b6ce3510cfcfdc7563b65d029d7fb864c"
+  },
+  {
+    "url": "https://assets.claude.com/a5e41ab5c47afca9e39912a7cf94bd433d9b4533.pdf",
+    "selection_reason": "Primary linked policy or transparency archive, date or version checked separately",
+    "parent_url": "https://www.anthropic.com/transparency/system-trust-reporting",
+    "publication_unknown": true
+  },
+  {
+    "url": "https://assets.claude.com/b7a5629e40b391b2adfb4cc8c0888ac9d6bfddf6.pdf",
+    "selection_reason": "Primary linked policy or transparency archive, date or version checked separately",
+    "parent_url": "https://www.anthropic.com/responsible-scaling-policy",
+    "publication_unknown": true
+  },
+  {
+    "url": "https://assets.claude.com/b9033aa9eaf5af8a8f29e4b5587cce316b5e81a6.pdf",
+    "selection_reason": "Primary linked policy or transparency archive, date or version checked separately",
+    "parent_url": "https://www.anthropic.com/transparency/system-trust-reporting",
+    "publication_unknown": true
+  },
+  {
+    "url": "https://assets.anthropic.com/m/545ed3faa0bf5093/original/Anthropic-Platform-Security-Web-Archive.pdf",
+    "selection_reason": "Government requests or platform security archive",
+    "parent_url": "https://www.anthropic.com/transparency/system-trust-reporting",
+    "publication_unknown": true,
+    "catalog_title": "Anthropic’s Transparency Hub: Platform Security, July–December 2024",
+    "reviewed_sha256": "813e5d07600d70557eee79db08f5b070efee83ff68979cfa0de2047acd901dac"
+  },
+  {
+    "url": "https://assets.anthropic.com/m/604a7603983db0b9/original/Anthropic-Government-Requests-Report.pdf",
+    "selection_reason": "Government requests or platform security archive",
+    "parent_url": "https://www.anthropic.com/transparency/system-trust-reporting",
+    "publication_unknown": true
+  },
+  {
+    "url": "https://assets.anthropic.com/m/670b32af84ad8a00/original/Anthropic-Government-Requests-Report-Jan-June-2024.pdf",
+    "selection_reason": "Government requests or platform security archive",
+    "parent_url": "https://www.anthropic.com/transparency/system-trust-reporting",
+    "publication_unknown": true
+  }
+]

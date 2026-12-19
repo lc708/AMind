@@ -1,0 +1,29 @@
+--- nuwa1804-unit-8b6f8b2a9ac8eee34d84
+
++++ am-refresh-712074c22ede562f
+
+@@ -4,17 +4,15 @@
+
+ 
+ Download PDF
+ 
+-- Effective
+-
+-Nov 12, 2026
+-
+-- Type
++EffectiveNov 12, 2026
++
++Type
+ 
+ Policy
+ 
+-- Audience
+-
+-All users
++AudienceAll users
++
++Version history
+ 
+ Anthropic's products and services — including our apps (such as Claude.ai, Claude Code, and Cowork), our API and developer platform, and Claude models offered through cloud platforms and authorized resellers — are available only in the countries and regions listed below. Territories and dependencies of a listed country are also supported (for example, Puerto Rico as a territory of the United States).
+ 

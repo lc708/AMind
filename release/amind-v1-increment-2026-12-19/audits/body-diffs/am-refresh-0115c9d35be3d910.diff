@@ -1,0 +1,90 @@
+--- nuwa1804-unit-60d478f8f0df629d82aa
+
++++ am-refresh-0115c9d35be3d910
+
+@@ -4,6 +4,70 @@
+
+ 
+ View updates
+ 
++## Moving toward an “eyes on everything” state for our internal AI development activities
++
++Status: Security subgoal completed. It was removed from the Roadmap on December 15, 2026. The alignment subgoal remains on the Roadmap.
++
++#### Version of this goal as set on: February 24, 2026
++
++Target date: January 1, 2027
++
++For many reasons - preventing theft or sabotage of our models, ensuring adherence to Claude’s Constitution, and ensuring that our model training hasn’t been manipulated by insiders or attackers (or AI models themselves) - we want our internal environment to be intensively monitored and comprehensively understood. We aim to establish comprehensive, centralized records of all our critical AI development activities, and to use AI to analyze these records for issues including concerning behavior by insiders (both human and AI) and security threats.
++
++Security team subgoal
++
++We will improve our observability across the board to the point of relative maturity - involving centralized, searchable logs with the most important relevant information for all of our critical security systems, and robust processes for keeping these logs available. We believe that if we can establish comprehensive logging of crucial internal activity, we’ll put ourselves in a much better position to leverage current and future advanced AI capabilities for security (since AI systems can be used to analyze our logs). We also believe that some key threat models - including the possibility of both human and AI attackers corrupting our training runs - could be significantly ameliorated if we simply have high odds of detecting when they happen (even if response to those detections lags considerably).
++
++To assess whether we have reached this goal, we will prepare a report for the Responsible Scaling Officer to mark each invariant as "Not in place," "Mostly in place" or "Fully or near-fully in place." The report's conclusions (though not all details of our security posture) will be circulated to the full company and there will be at least a 7-day comment period for people to remark on observations they've made that may not be consistent with the conclusions. We will consider this goal reached if both of the following are true: we have achieved "Fully or near-fully in place" for at least 60% of invariants, and we have achieved "Mostly in place" for at least 80% of invariants.
++
++Area of improvement
++
++Desired State4
++
++Log coverage
++
++- A catalog of log sources exists, labeled by priority and criticality to security
++
++- A standardized ingestion process enables logging at deployment time with limited friction
++
++Instrumentation
++
++- Libraries and frameworks exist to streamline log onboarding and prevent inadvertent logging of sensitive information
++
++Log completeness
++
++- A standardized process evaluates log completeness and identifies gaps
++
++- A feedback loop between completeness assessments and instrumentation deployments systematically detects gaps when new systems or environments are created, with systematic remediation or flagging for review
++
++Log accessibility
++
++- AI-enabled search exists via a centralized platform with consistent query patterns across all log sources
++
++- The system maintains high availability and reliability sufficient for operational use
++
++Log pipeline health
++
++- Systematic monitoring continuously tracks pipeline health with alerting on failures, throughput degradation, and data quality problems
++
++We have moderate confidence that we can achieve this goal (somewhat more so than for our security maturity goal). The list of sub-goals is fairly long and has many dependencies, and we will need to prioritize and resource this work more than in the past, but we’ve made a substantial effort to determine what is realistic.
++
++Alignment team subgoal
++
++We will ensure that we are cataloging all high-stakes internal usage of Claude, such as situations where we use Claude internally for fully autonomous research or other situations where it might have an opportunity to engage in catastrophic sabotage, in line with our current threat models.
++
++We will implement monitoring that we believe is sufficient to produce evidence of egregious sabotage-oriented activities in high-stakes use cases with high probability, under the assumption that Claude has general capabilities broadly comparable to those of a full-time entry level Research Engineer. In cases where we have high confidence that models are sufficiently aligned such that risks are low, we will not consider this monitoring to be necessary.
++
++We will evaluate the effectiveness of our monitoring tools, likely using a combination of human and automated red teaming and adversarially-designed model organisms, and will discuss our findings in our Risk Reports.
++
++We have moderate confidence that we can make Claude aligned enough that monitoring will not be strictly necessary, at least in the medium term. We have moderate-to-high confidence we can put our monitoring goal in position to achieve the goal, as needed. We already do a fair amount of internal monitoring, but need to make it more comprehensive and accurate.
++
++4 Some content redacted for public safety considerations and intellectual property protection.
++
++Update
++
++December 15, 2026: Moving toward an “eyes on everything” state for our internal AI development activities. We completed the security subgoal and removed it from this page. We have only partially achieved the alignment subgoal, so it remains on the Roadmap. See our December AI R&D risk update for more details.
++
+ ## World-class internal red-teaming
+ 
+ Status: Completed October 6, 2026 and removed from the Roadmap on October 19, 2026.
+@@ -126,7 +190,11 @@
+
+ 
+ Update
+ 
+-October 19, 2026: “Moonshot R&D” projects. We believe we broadly achieved the substantive components of the first goal. We created a prototype of what our key workflows and infrastructure would look like if they were subject to extreme security practices. We’ve explored the longest lead-time systems that needed to change to achieve air-gapped operations. Most of our effort has been spent building prototype environments in which we run workloads to test what productivity cost they’ll incur and did not focus on commensurate physical security controls, in favor of other work. We plan to deploy inference systems in isolated environments in the near future. We also created an inventory of the needed controls and as the next step, have begun putting them into production in our environments. We believe we broadly achieved the second goal in full. For the provable inference project, we built a prototype that runs on production inference and checks that outputs come from a specific set of model weights. In developing this prototype, we rolled out signing on all of our internal token traffic, which has already caught one extremely rare, benign integrity glitch. We now use the term “inference verification,” rather than “provable inference”, our original aim with this moonshot is to achieve high assurance in the integrity of our token stream, which can be achieved in several ways, and “provable inference” suggests a narrower approach than we believe is necessary.
++October 19, 2026: “Moonshot R&D” projects. We believe we broadly achieved the substantive components of the first goal. We created a prototype of what our key workflows and infrastructure would look like if they were subject to extreme security practices. We’ve explored the longest lead-time systems that needed to change to achieve air-gapped operations. Most of our effort has been spent building prototype environments in which we run workloads to test what productivity cost they’ll incur and did not focus on commensurate physical security controls, in favor of other work. We plan to deploy inference systems in isolated environments in the near future. We also created an inventory of the needed controls and as the next step, have begun putting them into production in our environments. We believe we broadly achieved the second goal in full. For the provable inference project, we built a prototype that runs on production inference and checks that outputs come from a specific set of model weights. In developing this prototype, we rolled out signing of text outputs on all of our first-party production model deployments, except a few older models. This has already caught one extremely rare, benign integrity glitch. We now use the term “inference verification,” rather than “provable inference”, our original aim with this moonshot is to achieve high assurance in the integrity of our token stream, which can be achieved in several ways, and “provable inference” suggests a narrower approach than we believe is necessary.
++
++Update
++
++December 15, 2026: “Moonshot R&D” projects. We corrected a sentence in our October 19, 2026 update, which said we had rolled out signing on “all of our internal token traffic.” It now says that we rolled out signing of text outputs on all of our first-party production model deployments, except a few older models.
+ 
+ #### Version of this goal as set on: April 2, 2026
+ 

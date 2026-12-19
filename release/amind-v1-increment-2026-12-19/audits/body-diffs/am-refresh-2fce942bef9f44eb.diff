@@ -1,0 +1,110 @@
+--- nuwa1804-unit-b1721349ad55dc4c9479
+
++++ am-refresh-2fce942bef9f44eb
+
+@@ -2,21 +2,29 @@
+
+ 
+ Always-on agents run indefinitely, deciding how and when to act across many sessions. This guide walks through their core primitives and how they fit together.
+ 
+-- CategoryBest practices
+-
+-- ProductClaude Platform
+-
+-- AuthorWilliam Hu
+-
+-- DateNovember 13, 2026
+-
+-- Reading time14 min
++- Category Best practices
++
++- Product Claude Platform
++
++- Author William Hu
++
++- Date November 13, 2026
++
++- Reading time 14 min
+ 
+ - Share
+ 
+ Over the past few months, we’ve seen a resurgence of always-on agents.
+ 
+-Always-on agents are stateful and proactive, meaning they manage context across sessions and take actions without direct supervision. Underneath, they run on the same core loop as other agents. The difference is the surrounding architecture, which is built from primitives that control when the agents wake up, what carries over between runs, and how their work reaches the user.
++Always-on agents are stateful and proactive, meaning they manage context across sessions and take actions without direct supervision. Underneath, they run on the same core loop as other agents.
++
++Definition
++
++### What is agentic AI architecture?
++
++Agentic AI architecture is the system design around a model’s agent loop: the components that decide when the agent runs, what it can use and remember, what it’s allowed to do, and how its work reaches people.
++
++The difference is the surrounding architecture, which is built from primitives that control when the agents wake up, what carries over between runs, and how their work reaches the user.
+ 
+ The resurgence is largely due to recent model advancements, which have made always-on agents more practical to run. First, the latest models have better judgment: they’re more reliable at understanding user intent and knowing when to check in. Second, intelligence is becoming cheaper, with long-horizon tasks benefiting the most. For example, on one long-horizon coding benchmark, Opus 5.5 cost 78% less per solved task than Opus 5, compared with 40% less on typical workloads.
+ 
+@@ -26,9 +34,9 @@
+
+ 
+ ## The cycle behind the always-on agent
+ 
+-An always-on agent is not actually “always on.” This is just a description of the user experience.
+-
+-In reality, the agent spends most of its time asleep, waking up periodically to do work. Each stretch of work is called a run: the agent receives an event, completes its task, and then saves information about what happened. A run works inside a session, which is the transcript of messages and tool calls. Once the run is finished, the agent goes back to sleep, and the cycle repeats indefinitely.
++An always-on agent runs as a repeating cycle of brief runs separated by long stretches asleep. An always-on agent is not actually “always on.” This is just a description of the user experience.
++
++Each period of work is called a run: the agent receives an event, completes its task, and then saves information about what happened. A run works inside a session, which is the transcript of messages and tool calls. Once the run is finished, the agent goes back to sleep, and the cycle repeats indefinitely.
+ 
+ ## The core primitives
+ 
+@@ -44,7 +52,7 @@
+
+ 
+ ### Event inbox
+ 
+-Most AI agents only run when the user sends a message. In contrast, always-on agents can be triggered by many types of events, including webhooks, scheduled tasks, and background jobs.
++The event inbox is a durable list that every event source writes to, so a single worker can start runs without losing or duplicating events. Most AI agents only run when the user sends a message. In contrast, always-on agents can be triggered by many types of events, including webhooks, scheduled tasks, and background jobs.
+ 
+ One tempting approach is to have each event source call the agent directly, but that has a few failure modes. For example, two events arriving at the same time can start competing runs, and a crash can lose an event entirely.
+ 
+@@ -134,7 +142,7 @@
+
+ 
+ ### Outbox
+ 
+-With most AI agents, the response is streamed to the user as it’s generated, so they can follow along as Claude reasons through the problem, calls tools, and writes its answer.
++The outbox is where an always-on agent’s finished work waits to be delivered, so the user gets the outcome rather than a live stream of every step. With most AI agents, the response is streamed to the user as it’s generated, so they can follow along as Claude reasons through the problem, calls tools, and writes its answer.
+ 
+ Always-on agents, on the other hand, do most of their work in the background. The user gets the outcome and a few details, rather than the entire step-by-step breakdown.
+ 
+@@ -152,6 +160,15 @@
+
+ 
+ Beyond delivery, it’s important to tune how many messages the agent sends. An agent that sends too many becomes noisy, while an agent that doesn’t send enough misses things that the user needs to know. We recommend building evals to find the right balance. In practice, it’s better for the agent to start quiet and then earn more of the user’s attention over time.
+ 
++```source-table
++Primitive | What it does | Where it lives | What runs it
++Event inbox | Holds events that are ready to start a run. | A durable list, usually a database table. | Read by a worker.
++Timers | Hold follow-ups and schedules until they are due. | Stored separately from the inbox. | Polled by a scheduler.
++Memory | Carries what the agent can’t look up again across runs. | A directory of files on durable storage, usually a database or object store. | Used by the agent during each run.
++Permissions | Decide whether each tool call proceeds, is blocked or waits for approval. | A credential proxy, auto mode classifiers and deferred tool calls. | Applied during the run.
++Outbox | Holds outgoing messages until they are delivered. | A database table. | Delivered by a dispatcher.
++```
++
+ ## How everything fits together
+ 
+ Here is how the five primitives fit together for a custom build:
+@@ -186,6 +203,12 @@
+
+ 
+ To get started, see how to build a scheduled agent with Claude Managed Agents.
+ 
++Going further
++
++### Single agent vs. multi-agent: which architecture does an always-on agent need?
++
++Most agents should start as a single agent, and only split work across multiple agents when the task is broad enough to justify the extra tokens. For more details check out Building agents: When to fold subagents into your main agent loop.
++
+ ## Acknowledgements
+ 
+ Written by William Hu. Special thanks to Rodrigo Olivares and Michael Segner for their contributions.

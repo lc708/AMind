@@ -1,0 +1,27 @@
+{
+  "mode": "apply",
+  "skills": [
+    {
+      "name": "amind",
+      "action": "replace",
+      "destination": "$CODEX_HOME/skills/amind"
+    },
+    {
+      "name": "amind-fde",
+      "action": "unchanged",
+      "destination": "$CODEX_HOME/skills/amind-fde"
+    },
+    {
+      "name": "amind-engineering",
+      "action": "unchanged",
+      "destination": "$CODEX_HOME/skills/amind-engineering"
+    },
+    {
+      "name": "eval-improve",
+      "action": "unchanged",
+      "destination": "$CODEX_HOME/skills/eval-improve"
+    }
+  ],
+  "backup": "$CODEX_HOME/skill-backups/amind-series-22r_91nr",
+  "verified": true
+}

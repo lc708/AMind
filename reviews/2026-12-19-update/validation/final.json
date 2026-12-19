@@ -1,0 +1,90 @@
+{
+  "verdict": "PASS",
+  "checked_at": "2026-12-19T09:06:26.404012+00:00",
+  "versions": {
+    "amind": "1.6.0",
+    "amind-fde": "0.1.0",
+    "amind-engineering": "0.5.0",
+    "eval-improve": "0.6.0"
+  },
+  "source_observation_cutoff": "2026-12-19",
+  "source_observation_completed_at": "2026-12-19T08:51:31.894Z",
+  "source_coverage": {
+    "body_captures": 272,
+    "configured_entry_points": 97,
+    "failed_entry_points": [
+      "anthropic-historical-policy-seeds",
+      "anthropic-notebook-current",
+      "anthropic-notebook-home",
+      "anthropic-notebook-sitemap",
+      "dario-archive",
+      "dario-verified-written-seeds",
+      "jared-kaplan-official-seeds",
+      "jared-kaplan-publications"
+    ],
+    "failed_selected_bodies": 0,
+    "retained_capture_records": 272,
+    "retained_metadata_only_records": 0,
+    "scope": "configured public entry points, reviewed new/backfill seeds and selected attachments; not complete internet or spoken-interview coverage"
+  },
+  "entry_points_verified": 89,
+  "unresolved_previous_entries": {
+    "anthropic-historical-policy-seeds": "failed_discovery",
+    "anthropic-notebook-current": "failed_discovery",
+    "anthropic-notebook-home": "failed_discovery",
+    "anthropic-notebook-sitemap": "failed_discovery",
+    "dario-archive": "failed_discovery",
+    "dario-verified-written-seeds": "failed_discovery",
+    "jared-kaplan-official-seeds": "failed_discovery",
+    "jared-kaplan-publications": "failed_discovery"
+  },
+  "counts": {
+    "analysis_units": 1936,
+    "atomic_claims": 180994,
+    "equivalence_components": 189,
+    "new_claims": 23498,
+    "new_passages": 2088,
+    "new_units": 238,
+    "passages": 24974,
+    "reviewed_kernel_claims": 54
+  },
+  "new_claims_quote_verified": 23498,
+  "new_human_gold_rows": 0,
+  "lifecycle_decisions": 243,
+  "historical_files_unchanged": 3459,
+  "offline_tests": {
+    "knowledge": 143,
+    "applications": 222,
+    "total": 365
+  },
+  "installed_packages": {
+    "amind": {
+      "files": 26,
+      "inventory_sha256": "02317b647ee140b8d4694de30e41501059b1caef8907000f9ed69ae91a6011b0"
+    },
+    "amind-fde": {
+      "files": 13,
+      "inventory_sha256": "6fc5da6753b26520374852b889ca1209c0b11e690258850766f4bbaecb0217f5"
+    },
+    "amind-engineering": {
+      "files": 46,
+      "inventory_sha256": "bb5d73e6d89d7eea44cd8284e0c9f90849e337ff5f287f63daf23b2f927fc549"
+    },
+    "eval-improve": {
+      "files": 34,
+      "inventory_sha256": "8b41e865d853339ba6fa0948268b157812bfacc68acacc017c6ec23cde29898c"
+    }
+  },
+  "release_manifest_sha256": "ccf2068e0af053b92de12f7a654ac69dc5bee3c1d57577e43dac020aeeef8144",
+  "skill_manifest_sha256": "f7d9ad0884c71e5dba5af7541d1b5d624a4e13465d180af96907c283921ec582",
+  "receipts": {
+    "application-checks.json": "c7962efd4bec6e241b29778b68b585e89fb49b71b20d9c685a1512c75953e379",
+    "historical.json": "98a906c7343ef181f07800d38011840bde0b289e7779ef0506756ecf99f6ee49",
+    "installation.json": "21670d8c15e694a5d2bf3877a4f52202a607c03ba135ab969f1d89e7b60a149c",
+    "installed-plan.json": "d0ea04784a03b1ce4e6837add9c7a8d8d44fa3613a1e8dbfc5dd95b882ab8250",
+    "installed-retrieval.json": "17237314bb0cdd8f8a0480553482fd658805e9934fb2442ce71309c4f084d4d1",
+    "knowledge-checks.json": "31f05b65003b6df48c68e756a7c9db3cdc0d965acf1371281dfb88a2207bc5dd",
+    "snapshot.json": "1444b4c7188e69e34fd0f3401459d3bfd0dad8ef4cf2747e92fedc1e3b3a33ea"
+  },
+  "scope": "Completeness of packaged files, offline retrieval and local installation. External source coverage is bounded by the discovery and capture audits. No live model trials."
+}

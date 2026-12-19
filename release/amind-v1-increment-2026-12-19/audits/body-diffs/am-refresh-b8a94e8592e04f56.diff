@@ -1,0 +1,67 @@
+--- nuwa1804-unit-6569bae2dbf4c3a1dfdc
+
++++ am-refresh-b8a94e8592e04f56
+
+@@ -1,8 +1,22 @@
+
++###
++
++Legal center
++
+ # Non-User Privacy Policy
+ 
+-Effective July 8, 2026Previous Version
++Download PDF
+ 
+-English
++EffectiveJul 8, 2026
++
++Type
++
++Policy
++
++AudienceAll users
++
++Language
++
++Version history
+ 
+ Anthropic is an AI safety and research company, building reliable, interpretable, and steerable AI systems.
+ 
+@@ -96,12 +110,29 @@
+
+ 
+ We will only use your personal data in accordance with applicable laws. We use your personal data for the following purposes and rely upon the following legal bases to do so:
+ 
+-```source-table
+-Purpose | Legal Basis
+-To improve our services and conduct research, including to develop and improve our AI models (as described in more detail in section 4) | Legitimate interestsIt is in our legitimate interests to train and improve our AI models. This enables us to provide more accurate and helpful services to our users over time. Our AI models also offer significant societal benefits to the wider public such as supporting scientific and medical research, facilitating education, creating content, promoting software development, improving customer service and enhancing workplace productivity. Our research also benefits the AI industry and society: it investigates the safety, inner workings, and societal impact of AI models so that artificial intelligence has a positive impact on society as it becomes increasingly advanced and capable
+-To prevent and investigate fraud, abuse, and violations of our Usage Policy, unlawful or criminal activity, unauthorized access to or use of personal data or Anthropic systems and networks, to protect our rights and the rights of others, and to meet legal, governmental and institutional policy obligations | Legal obligationLegitimate interestsIt is in our legitimate interests to protect our business, and we also have a duty to cooperate with authorities.
+-To provide, maintain and facilitate any products and services | Legitimate interestsIt is in our and our users’ legitimate interests to expand our product features and deliver services that enhance platform functionality and user experience.
+-```
++Purpose
++
++Legal Basis
++
++To improve our services and conduct research, including to develop and improve our AI models (as described in more detail in section 4)
++
++- Legitimate interests
++
++It is in our legitimate interests to train and improve our AI models. This enables us to provide more accurate and helpful services to our users over time. Our AI models also offer significant societal benefits to the wider public such as supporting scientific and medical research, facilitating education, creating content, promoting software development, improving customer service and enhancing workplace productivity. Our research also benefits the AI industry and society: it investigates the safety, inner workings, and societal impact of AI models so that artificial intelligence has a positive impact on society as it becomes increasingly advanced and capable
++
++To prevent and investigate fraud, abuse, and violations of our Usage Policy, unlawful or criminal activity, unauthorized access to or use of personal data or Anthropic systems and networks, to protect our rights and the rights of others, and to meet legal, governmental and institutional policy obligations
++
++- Legal obligation
++
++- Legitimate interests
++
++It is in our legitimate interests to protect our business, and we also have a duty to cooperate with authorities.
++
++To provide, maintain and facilitate any products and services
++
++- Legitimate interests
++
++It is in our and our users’ legitimate interests to expand our product features and deliver services that enhance platform functionality and user experience.
+ 
+ Use of Personal Data
+ 

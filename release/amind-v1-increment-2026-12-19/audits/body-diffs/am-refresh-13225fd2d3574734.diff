@@ -1,0 +1,36 @@
+--- nuwa1804-unit-d9fc60a7c92ec89c4c0f
+
++++ am-refresh-13225fd2d3574734
+
+@@ -2,15 +2,15 @@
+
+ 
+ When building agents in Claude Platform, using fewer subagents in favor of progressively disclosed context and tools can improve quality while reducing cost and latency. Here’s when and how to migrate.
+ 
+-- CategoryBest practices, Perspectives
++- Category Best practices, Perspectives
+ 
+-- ProductClaude Platform
++- Product Claude Platform
+ 
+-- AuthorDiane Sarkis
++- Author Diane Sarkis
+ 
+-- DateOctober 22, 2026
++- Date October 22, 2026
+ 
+-- Reading time18 min
++- Reading time 18 min
+ 
+ - Share
+ 
+@@ -20,7 +20,7 @@
+
+ 
+ However, recently the Applied AI team has found a pattern of enterprise agent deployments that have benefited from folding routers, planners, and domain subagents into the main agent loop. In our comparisons across several enterprise deployments, a single agent with skills frequently outperformed both the one-prompt-for-everything design and the subagent design on quality, and often at a lower cost and latency per task.
+ 
+-For example, one company found the dozen of specialist subagents within its customer-facing agent made a consistent on-brand experience difficult to maintain and added latency that hurt the user experience.
++For example, one company found the dozen specialist subagents within its customer-facing agent made a consistent on-brand experience difficult to maintain and added latency that hurt the user experience.
+ 
+ We also often see proposed agent designs that follow a familiar progression: an intent classifier, a fixed multi-step reasoning pipeline, user-segment buckets, separate recommendation branches, and a multi-agent orchestrator on top.
+ 

@@ -1,0 +1,234 @@
+{
+  "standalone_package": "amind-fde 0.1.0",
+  "outcomes": [
+    {
+      "id": "index",
+      "url": "https://claude.com/resources/collections/notes-from-the-field",
+      "new_units": [],
+      "retained_units": [],
+      "role": "collection directory checked via claude-notes-from-the-field"
+    },
+    {
+      "id": "agents",
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "new_units": [
+        "nuwa1804-unit-db121a6bfc4cda10d9a7"
+      ],
+      "retained_units": [],
+      "role": "indexed evidence"
+    },
+    {
+      "id": "modern",
+      "url": "https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects",
+      "new_units": [
+        "nuwa1804-unit-bee6eb5b9599ee41cb92"
+      ],
+      "retained_units": [],
+      "role": "indexed evidence"
+    },
+    {
+      "id": "fold",
+      "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-d9fc60a7c92ec89c4c0f"
+      ],
+      "role": "indexed evidence"
+    },
+    {
+      "id": "always",
+      "url": "https://claude.com/resources/articles/building-always-on-agents",
+      "new_units": [
+        "nuwa1804-unit-fa2085d09c786d4b7512"
+      ],
+      "retained_units": [
+        "nuwa1804-unit-b1721349ad55dc4c9479"
+      ],
+      "role": "indexed evidence"
+    },
+    {
+      "id": "academy",
+      "url": "https://www.anthropic.com/news/claude-frontier-academy",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-31250346ce1872bd905f"
+      ],
+      "role": "indexed evidence"
+    },
+    {
+      "id": "job",
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5497409008",
+      "new_units": [
+        "nuwa1804-unit-aac7b6ad585f4af25854"
+      ],
+      "retained_units": [],
+      "role": "indexed evidence"
+    },
+    {
+      "id": "staff",
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5449229008",
+      "new_units": [
+        "nuwa1804-unit-f19737a6d0464c1b7ce4"
+      ],
+      "retained_units": [],
+      "role": "indexed evidence"
+    },
+    {
+      "id": "episode",
+      "url": "https://www.buzzsprout.com/90361/episodes/19741274-anthropic-member-of-technical-staff-on-leading-forward-deployed-engineers-turning-down-2x-pay-and-why-leaders-are-becoming-ics-again-amandeep-khurana-e310",
+      "new_units": [
+        "nuwa1804-unit-4c972c618236e8914771"
+      ],
+      "retained_units": [],
+      "role": "indexed evidence"
+    },
+    {
+      "id": "primer",
+      "url": "https://fdepod.substack.com/p/test",
+      "new_units": [
+        "nuwa1804-unit-227540f0fcf19dc64426"
+      ],
+      "retained_units": [],
+      "role": "indexed evidence"
+    },
+    {
+      "id": "talk",
+      "url": "https://www.ai.engineer/talks/KwhgfwOSToQ-forward-deployed-engineering-101",
+      "new_units": [
+        "nuwa1804-unit-817234af323e3db50719"
+      ],
+      "retained_units": [],
+      "role": "indexed evidence"
+    },
+    {
+      "id": "kevin",
+      "url": "https://zkevinbai.com/",
+      "new_units": [],
+      "retained_units": [],
+      "role": "identity reference only in standalone FDE evidence"
+    },
+    {
+      "id": "dxc",
+      "url": "https://www.anthropic.com/news/dxc-anthropic-alliance",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-f9b28bc4bff7747c94d2"
+      ],
+      "role": "indexed evidence"
+    },
+    {
+      "id": "acc",
+      "url": "https://www.anthropic.com/news/anthropic-accenture-partnership",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-6b006718149a7cb92693"
+      ],
+      "role": "indexed evidence"
+    },
+    {
+      "id": "ust",
+      "url": "https://www.anthropic.com/news/ust-claude",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-e567efa11e5a5c946b60"
+      ],
+      "role": "indexed evidence"
+    },
+    {
+      "id": "cert",
+      "url": "https://claude.com/resources/articles/four-role-based-claude-certifications",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-7c5b77301f5799602be4"
+      ],
+      "role": "indexed evidence"
+    },
+    {
+      "id": "hcl",
+      "url": "https://claude.com/resources/articles/hcltech-joins-claude-partner-network",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-fe2cc782439005b921de"
+      ],
+      "role": "indexed evidence"
+    },
+    {
+      "id": "services",
+      "url": "https://www.anthropic.com/news/enterprise-ai-services-company",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-012e9b91ffd83b612356"
+      ],
+      "role": "indexed evidence"
+    },
+    {
+      "id": "curative",
+      "url": "https://claude.com/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-b4e4025b3fe26c9db7da"
+      ],
+      "role": "indexed evidence"
+    },
+    {
+      "id": "work",
+      "url": "https://www.anthropic.com/research/working-with-ai",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-d2250e40483ed12533d5"
+      ],
+      "role": "indexed evidence"
+    },
+    {
+      "id": "build",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-567a23b5bdaf650c4f10"
+      ],
+      "role": "indexed evidence"
+    },
+    {
+      "id": "evals",
+      "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-0d83d873ef436e415578"
+      ],
+      "role": "indexed evidence"
+    }
+  ],
+  "current_articles": [
+    {
+      "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "analysis_unit_ids": [
+        "nuwa1804-unit-d9fc60a7c92ec89c4c0f"
+      ]
+    },
+    {
+      "url": "https://claude.com/resources/articles/building-always-on-agents",
+      "analysis_unit_ids": [
+        "nuwa1804-unit-b1721349ad55dc4c9479",
+        "nuwa1804-unit-fa2085d09c786d4b7512"
+      ]
+    },
+    {
+      "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+      "analysis_unit_ids": [
+        "nuwa1804-unit-ffc2d64126a1e8460362"
+      ]
+    },
+    {
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "analysis_unit_ids": [
+        "nuwa1804-unit-db121a6bfc4cda10d9a7"
+      ]
+    },
+    {
+      "url": "https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects",
+      "analysis_unit_ids": [
+        "nuwa1804-unit-bee6eb5b9599ee41cb92"
+      ]
+    }
+  ]
+}

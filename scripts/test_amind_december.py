@@ -1,4 +1,5 @@
 """Regression checks against the actual December package and dated retrieval."""
+import gzip
 import json
 from pathlib import Path
 import sqlite3
@@ -33,10 +34,17 @@ class DecemberPackage(unittest.TestCase):
         return lifecycle.assess(row, self.rules, day, self.manifest['source_observation_cutoff'])['eligible']
 
     def test_release_population(self):
-        self.assertEqual(self.manifest['source_observation_cutoff'], '2026-12-07')
-        self.assertEqual(self.db.execute('SELECT count(*) FROM claims').fetchone()[0], 157496)
-        self.assertEqual(self.db.execute('SELECT count(*) FROM sources').fetchone()[0], 1698)
-        self.assertEqual(len(self.rules), 163)
+        self.assertGreaterEqual(self.manifest['source_observation_cutoff'], '2026-12-07')
+        frozen = ROOT / 'release/amind-v1-increment-2026-12-07/data'
+        for file,table,key,expected in [('atomic-claims','claims','claim_id',157496),
+                                        ('analysis-units','sources','analysis_unit_id',1698)]:
+            with gzip.open(frozen/(file+'.jsonl.gz'),'rt') as stream:
+                original = {json.loads(row)[key] for row in stream}
+            self.assertEqual(len(original),expected)
+            self.assertTrue(original <= {r[0] for r in self.db.execute(f'SELECT {key} FROM {table}')})
+        rules = [json.loads(r) for r in (frozen/'current-status.jsonl').read_text().splitlines()]
+        self.assertEqual(len(rules),163)
+        self.assertEqual(self.rules[:len(rules)],rules)
 
     def test_pricing_replaces_proposal_without_erasing_filing(self):
         for suffix in ('9f1c07cd','8d598fc428','2604ff21f4'):
@@ -63,7 +71,7 @@ class DecemberPackage(unittest.TestCase):
         self.assertEqual(self.row('cb37808f4f')['voice']['name'], 'Jared Kaplan')
 
     def test_developer_blog_additions(self):
-        self.assertEqual(self.db.execute("SELECT count(*) FROM sources WHERE canonical LIKE '%claude.dev/blog/%' AND published_at > '2026-10-30'").fetchone()[0], 5)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM sources WHERE canonical LIKE '%claude.dev/blog/%' AND published_at > '2026-10-30' AND published_at <= '2026-12-07'").fetchone()[0], 5)
 
 
 if __name__ == '__main__':

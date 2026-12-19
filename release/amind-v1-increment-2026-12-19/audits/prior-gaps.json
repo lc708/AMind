@@ -1,0 +1,326 @@
+{
+  "baseline": "amind-v1-increment-2026-12-07",
+  "source_attempts": "source-fetches.jsonl",
+  "source_outcomes": {
+    "anthropic-current-manual-seeds": {
+      "previous": "blocked_source_bodies",
+      "current": "ingestion_verified",
+      "earlier_success": "",
+      "last_success": "2026-12-19T08:56:32.442625+00:00",
+      "requests": 22,
+      "failed": [],
+      "attachment_review": "attachment-replacements.jsonl"
+    },
+    "anthropic-historical-policy-seeds": {
+      "previous": "static_seed_not_refreshed",
+      "current": "failed_discovery",
+      "earlier_success": "",
+      "last_success": "",
+      "requests": 12,
+      "failed": [
+        {
+          "url": "https://www.anthropic.com/data-input-controls-and-audit",
+          "error": "HTTP 404",
+          "status": 404
+        },
+        {
+          "url": "https://www.anthropic.com/identifiers-of-ai-generated-material",
+          "error": "HTTP 404",
+          "status": 404
+        },
+        {
+          "url": "https://www.anthropic.com/model-reporting-and-information-sharing",
+          "error": "HTTP 404",
+          "status": 404
+        },
+        {
+          "url": "https://www.anthropic.com/preventing-and-monitoring-model-misuse",
+          "error": "HTTP 404",
+          "status": 404
+        },
+        {
+          "url": "https://www.anthropic.com/prioritising-research-on-risks-posed-by-ai",
+          "error": "HTTP 404",
+          "status": 404
+        },
+        {
+          "url": "https://www.anthropic.com/red-teaming-and-model-evaluations",
+          "error": "HTTP 404",
+          "status": 404
+        },
+        {
+          "url": "https://www.anthropic.com/reporting-structure-for-vulnerabilities",
+          "error": "HTTP 404",
+          "status": 404
+        },
+        {
+          "url": "https://www.anthropic.com/responsible-capability-scaling",
+          "error": "HTTP 404",
+          "status": 404
+        },
+        {
+          "url": "https://www.anthropic.com/security-controls-including-securing-model-weights",
+          "error": "HTTP 404",
+          "status": 404
+        },
+        {
+          "url": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response",
+          "error": "HTTP 404",
+          "status": 404
+        }
+      ],
+      "retained_documents": [
+        "am-refresh-b8a94e8592e04f56",
+        "am-refresh-6c7479b808d58d49"
+      ]
+    },
+    "anthropic-notebook-current": {
+      "previous": "failed_discovery",
+      "current": "failed_discovery",
+      "earlier_success": "2026-10-30T08:21:30.959098+00:00",
+      "last_success": "2026-10-30T08:21:30.959098+00:00",
+      "requests": 1,
+      "failed": [
+        {
+          "url": "https://notebook.anthropic.com/",
+          "error": "fetch failed",
+          "status": null
+        }
+      ]
+    },
+    "anthropic-notebook-home": {
+      "previous": "failed_discovery",
+      "current": "failed_discovery",
+      "earlier_success": "2026-10-30T08:21:30.959098+00:00",
+      "last_success": "2026-10-30T08:21:30.959098+00:00",
+      "requests": 1,
+      "failed": [
+        {
+          "url": "https://notebook.anthropic.com/",
+          "error": "fetch failed",
+          "status": null
+        }
+      ]
+    },
+    "anthropic-notebook-sitemap": {
+      "previous": "failed_discovery",
+      "current": "failed_discovery",
+      "earlier_success": "2026-10-30T08:21:30.959098+00:00",
+      "last_success": "2026-10-30T08:21:30.959098+00:00",
+      "requests": 1,
+      "failed": [
+        {
+          "url": "https://notebook.anthropic.com/sitemap.xml",
+          "error": "fetch failed",
+          "status": null
+        }
+      ]
+    },
+    "anthropic-transparency": {
+      "previous": "blocked_source_bodies",
+      "current": "ingestion_verified",
+      "earlier_success": "2026-10-30T08:21:30.959098+00:00",
+      "last_success": "2026-12-19T08:56:32.442625+00:00",
+      "requests": 1,
+      "failed": [],
+      "attachment_review": "attachment-replacements.jsonl"
+    },
+    "anthropic-transparency-model-report": {
+      "previous": "blocked_source_bodies",
+      "current": "ingestion_verified",
+      "earlier_success": "2026-10-30T08:21:30.959098+00:00",
+      "last_success": "2026-12-19T08:56:32.442625+00:00",
+      "requests": 1,
+      "failed": [],
+      "attachment_review": "attachment-replacements.jsonl"
+    },
+    "anthropic-transparency-system-trust": {
+      "previous": "blocked_source_bodies",
+      "current": "ingestion_verified",
+      "earlier_success": "2026-10-30T08:21:30.959098+00:00",
+      "last_success": "2026-12-19T08:56:32.442625+00:00",
+      "requests": 1,
+      "failed": [],
+      "attachment_review": "attachment-replacements.jsonl"
+    },
+    "anthropic-transparency-voluntary-commitments": {
+      "previous": "blocked_source_bodies",
+      "current": "ingestion_verified",
+      "earlier_success": "2026-10-30T08:21:30.959098+00:00",
+      "last_success": "2026-12-19T08:56:32.442625+00:00",
+      "requests": 1,
+      "failed": [],
+      "attachment_review": "attachment-replacements.jsonl"
+    },
+    "boris-verified-written-seeds": {
+      "previous": "static_seed_not_refreshed",
+      "current": "ingestion_verified",
+      "earlier_success": "",
+      "last_success": "2026-12-19T08:56:32.442625+00:00",
+      "requests": 1,
+      "failed": [],
+      "requested_url": "https://www.anthropic.com/engineering/claude-code-best-practices",
+      "destination": "https://code.claude.com/docs/en/best-practices",
+      "decision": "Redirect checked. No personal position inferred from a different page or current documentation."
+    },
+    "cat-wu-verified-written-seeds": {
+      "previous": "static_seed_not_refreshed",
+      "current": "ingestion_verified",
+      "earlier_success": "",
+      "last_success": "2026-12-19T08:56:32.442625+00:00",
+      "requests": 1,
+      "failed": [],
+      "requested_url": "https://claude.com/blog/product-management-on-the-ai-exponential",
+      "destination": "https://claude.com/resources/articles/product-development-in-the-agentic-era",
+      "decision": "Redirect checked. No personal position inferred from a different page or current documentation."
+    },
+    "dario-archive": {
+      "previous": "failed_discovery",
+      "current": "failed_discovery",
+      "earlier_success": "",
+      "last_success": "",
+      "requests": 1,
+      "failed": [
+        {
+          "url": "https://darioamodei.com/archive",
+          "error": "HTTP 404",
+          "status": 404
+        }
+      ],
+      "site_works": [
+        {
+          "canonical": "https://darioamodei.com/post/the-urgency-of-interpretability",
+          "analysis_unit_id": "nuwa1804-unit-49290ac624a45b6600d6"
+        },
+        {
+          "canonical": "https://darioamodei.com/post/policy-on-the-ai-exponential",
+          "analysis_unit_id": "nuwa1804-unit-6f45241acb8d5aa0146a"
+        },
+        {
+          "canonical": "https://darioamodei.com/essay/the-adolescence-of-technology",
+          "analysis_unit_id": "nuwa1804-unit-70c4443dd5507e799f15"
+        },
+        {
+          "canonical": "https://darioamodei.com/post/on-deepseek-and-export-controls",
+          "analysis_unit_id": "nuwa1804-unit-9a9509f3cd53e88e9a1f"
+        },
+        {
+          "canonical": "https://darioamodei.com/essay/machines-of-loving-grace",
+          "analysis_unit_id": "nuwa1804-unit-cd5e9a77f2e1f49c3900"
+        },
+        {
+          "canonical": "https://darioamodei.com/post/we-must-pace-the-frontier",
+          "analysis_unit_id": "nuwa1804-unit-b15e6f36c002799f1624"
+        },
+        {
+          "canonical": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+          "analysis_unit_id": "nuwa1804-unit-891f37c81784e1bd3347"
+        }
+      ]
+    },
+    "dario-verified-written-seeds": {
+      "previous": "static_seed_not_refreshed",
+      "current": "failed_discovery",
+      "earlier_success": "",
+      "last_success": "",
+      "requests": 6,
+      "failed": [
+        {
+          "url": "https://www.judiciary.senate.gov/imo/media/doc/2023-07-26_-_testimony_-_amodei.pdf",
+          "error": "fetch failed",
+          "status": null
+        }
+      ],
+      "site_works": [
+        {
+          "canonical": "https://darioamodei.com/post/the-urgency-of-interpretability",
+          "analysis_unit_id": "nuwa1804-unit-49290ac624a45b6600d6"
+        },
+        {
+          "canonical": "https://darioamodei.com/post/policy-on-the-ai-exponential",
+          "analysis_unit_id": "nuwa1804-unit-6f45241acb8d5aa0146a"
+        },
+        {
+          "canonical": "https://darioamodei.com/essay/the-adolescence-of-technology",
+          "analysis_unit_id": "nuwa1804-unit-70c4443dd5507e799f15"
+        },
+        {
+          "canonical": "https://darioamodei.com/post/on-deepseek-and-export-controls",
+          "analysis_unit_id": "nuwa1804-unit-9a9509f3cd53e88e9a1f"
+        },
+        {
+          "canonical": "https://darioamodei.com/essay/machines-of-loving-grace",
+          "analysis_unit_id": "nuwa1804-unit-cd5e9a77f2e1f49c3900"
+        },
+        {
+          "canonical": "https://darioamodei.com/post/we-must-pace-the-frontier",
+          "analysis_unit_id": "nuwa1804-unit-b15e6f36c002799f1624"
+        },
+        {
+          "canonical": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+          "analysis_unit_id": "nuwa1804-unit-891f37c81784e1bd3347"
+        }
+      ],
+      "preserved_testimony": [
+        {
+          "canonical": "https://www.govinfo.gov/content/pkg/CHRG-118shrg53503/pdf/CHRG-118shrg53503.pdf#page=44",
+          "analysis_unit_id": "nuwa1804-unit-8311c9ca91bcd0dc7561"
+        }
+      ],
+      "reviewed_statements": [
+        "am-refresh-4b6b49c3a5b7fbfc",
+        "am-refresh-9e173f0aea0b8ca4",
+        "am-refresh-6a298e198d08cf49",
+        "am-refresh-c33b928f4706b1a3",
+        "am-refresh-59a257d7d71585ca"
+      ]
+    },
+    "jared-kaplan-official-seeds": {
+      "previous": "static_seed_not_refreshed",
+      "current": "failed_discovery",
+      "earlier_success": "",
+      "last_success": "",
+      "requests": 2,
+      "failed": [
+        {
+          "url": "https://physics-astronomy.jhu.edu/directory/jared-kaplan/",
+          "error": "HTTP 403",
+          "status": 403
+        },
+        {
+          "url": "https://krieger.jhu.edu/physics/wp-content/uploads/sites/11/2013/05/JaredKaplanCVFall2018.pdf",
+          "error": "HTTP 403",
+          "status": 403
+        }
+      ]
+    },
+    "jared-kaplan-publications": {
+      "previous": "failed_discovery",
+      "current": "failed_discovery",
+      "earlier_success": "",
+      "last_success": "",
+      "requests": 1,
+      "failed": [
+        {
+          "url": "https://physics-astronomy.jhu.edu/directory/jared-kaplan/",
+          "error": "HTTP 403",
+          "status": 403
+        }
+      ]
+    },
+    "yuntao-bai-arxiv-name-feed": {
+      "previous": "failed_discovery",
+      "current": "ingestion_verified",
+      "earlier_success": "2026-10-30T08:21:30.959098+00:00",
+      "last_success": "2026-12-19T08:56:32.442625+00:00",
+      "requests": 1,
+      "failed": [],
+      "items": 19,
+      "latest_publication": "2024-01-10T22:14:35Z",
+      "caution": "Author-name search only. No new authorship inferred."
+    }
+  },
+  "prior_not_advanced": 16,
+  "recovered": 8,
+  "not_advanced": 8
+}

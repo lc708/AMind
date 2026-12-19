@@ -351,6 +351,11 @@ class Refresh:
      except ET.ParseError:pass
     else:
      e=extract_html(b,r.get('final_url',u));found.extend({'url':x['url'],'lastmod':''} for x in e['body_links'])
+     if s['id']=='claude-changelog':
+      # The publisher embeds dated records separately from the rendered links.
+      payload=b.decode('utf-8').replace(r'\"','"')
+      for slug,day in re.findall(r'"slug":"([a-z0-9-]+)","publishedDate":"(\d{4}-\d\d-\d\d)"',payload):
+       found.append({'url':urllib.parse.urljoin(u,'/changelog/'+slug),'lastmod':day})
    if s['method']=='seed':found.extend({'url':u,'lastmod':''} for u in s.get('urls',[]))
    elif s.get('url'):visit(s['url'],s['method'])
    return [{**r,'source_id':s['id'],'publisher':s.get('publisher',''),'lane':s['lane']} for r in found],observed
@@ -558,10 +563,10 @@ class Refresh:
   for x in exclusions:exby[x['analysis_unit_id']].append(x)
   for p in passages:
    u=byunit[p['analysis_unit_id']];text=p['text'];v=atoms.voice_defaults(u);count=0
-   guest=any(s in u['canonical'] for s in ['claude-shaped-science','yes-claude-can-do-nine-loops'])
+   guest=any(s in u['canonical'] for s in ['claude-shaped-science','yes-claude-can-do-nine-loops','new-dwarf-planet-hidden-in-public-data'])
    if guest:v['organization']='';v['attribution_basis']+=' Guest author hosted by Anthropic; not an institutional policy statement.'
-   if 'claude.com' in u['canonical'] or 'platform.claude.com' in u['canonical']:v['organization']='Anthropic'
-   reported=bool(u['extraction'].get('pages')) or 'jack-clark.net' in u['canonical']
+   if urllib.parse.urlsplit(u['canonical']).hostname in {'claude.com','platform.claude.com','code.claude.com','claude.dev'}:v['organization']='Anthropic'
+   reported=bool(u['extraction'].get('pages')) or 'jack-clark.net' in u['canonical'] or (hasattr(self,'reported_source') and self.reported_source(u))
    skip=atoms.passage_skip_reason(p,policy)
    ranges=exby[u['analysis_unit_id']]
    def overlap(a,b):return any(a<x['source_char_end'] and b>x['source_char_start'] for x in ranges)

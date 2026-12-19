@@ -64,13 +64,39 @@ def extract_article(raw, url):
         heading=re.search(r'(?m)^#{1,6}\s+(Import AI \d+:[^\n]+)',text)
         if heading:extracted['title']=heading.group(1).strip()
     if not extracted['authors']:
-        byline=re.search(r'(?m)^\s*-\s*Author\s*([^\n]+)',text)
-        if byline:extracted['authors']=[byline.group(1).strip()]
+        byline=re.search(r'(?m)^- Authors?[ \t]+([^\n]+)',text[:1000])
+        if byline:extracted['authors']=[a.strip() for a in byline.group(1).split(', ') if a.strip()]
     # Recommendation cards are outside the source's argument even when included
     # in a CMS main element. These are exact heading boundaries, not keywords.
     text = re.split(r'(?im)^#{1,4}\s+(?:Related articles|Explore more|Get the developer newsletter|Transform how your organization operates with Claude)\s*$', text)[0].strip()
+    host=urllib.parse.urlsplit(url).hostname or ''
+    if host=='claude.com':
+        text=re.split(r'(?im)^## (?:Keep exploring|Related stories)\s*$',text)[0].strip()
+    elif host=='claude.dev':
+        text=text.split('\nRelated posts\n')[0].strip()
+    elif host=='job-boards.greenhouse.io':
+        text=re.split(r'(?m)^(?:## Logistics|The annual compensation range)',text)[0].strip()
+    elif host.endswith('.buzzsprout.com') or host=='buzzsprout.com':
+        transcript=next((n for n in nodes if n.attrs.get('id')=='transcript'),None)
+        if transcript:
+            def speech(n):
+                if isinstance(n,str):return n
+                if n.tag=='br':return '\n'
+                return ''.join(map(speech,n.children))
+            text='\n\n'.join(line.strip() for line in speech(transcript).splitlines()
+                             if line.strip() and line.strip() not in ('Copy Transcript','Copied'))
+            extracted['title']=next((n.text().strip() for n in nodes if n.tag=='h1' and 'Khurana' in n.text()),extracted['title'])
+    elif host=='fdepod.substack.com' and article is not None:
+        text='\n\n'.join(n.text().strip() for n in article.walk() if n.tag in ('h1','h2','p'))
+        text=text.split('Thanks for reading FDE Pod!')[0].strip()
+    elif host in ('ai.engineer','www.ai.engineer'):
+        text=text.split('\nTranscript download\n')[0].strip()
+    elif host=='alignment.anthropic.com' and '/reports/' in url:
+        # A code example can contain an apparent Markdown H1.
+        title=next((n.text().strip() for n in nodes if n.tag=='title'),'')
+        if title:extracted['title']=title
     extracted['text'] = text
-    extracted['extractor'] = 'stdlib-article-markdown-v2'
+    extracted['extractor'] = 'stdlib-article-markdown-v3'
     return extracted
 
 
@@ -142,20 +168,44 @@ class Snapshot(old.Refresh):
             ('claude-developer-blog','https://claude.dev/'),
             ('anthropic-science-team','https://www.anthropic.com/research/team/science'),
             ('anthropic-notebook-current','https://notebook.anthropic.com/'),
+            ('alignment-reports','https://alignment.anthropic.com/reports'),
+            ('claude-notes-from-the-field','https://claude.com/resources/collections/notes-from-the-field'),
+            ('claude-changelog','https://claude.com/changelog'),
+            ('claude-developer-blog-2','https://claude.dev/page/2/'),
+            ('claude-developer-blog-3','https://claude.dev/page/3/'),
+            ('anthropic-working-papers','https://www.anthropic.com/research/working-papers'),
         ]
         known={s['id'] for s in sources}
         sources += [{'id':i,'url':u,'method':'index','publisher':'Anthropic','lane':'main'} for i,u in extra if i not in known]
+        if 'claude-articles-feed' not in known:
+            sources.append(dict(id='claude-articles-feed',url='https://claude.com/resources/articles/rss.xml',
+                                method='feed',publisher='Anthropic',lane='main'))
         return sources
 
     def discover(self):
         super().discover()
+        # Keep static seed checks separate from link enumeration. A configured
+        # URL is not evidence that discovery actually reached that source.
+        fetches=rows(self.release/'audits/source-fetches.jsonl')
+        for s in self.configured():
+            if s.get('method')=='seed':
+                for url in s['urls']:
+                    _,request=self.request(url)
+                    fetches.append(dict(request,source_id=s['id'],check='static entry point'))
+        putrows(self.release/'audits/source-fetches.jsonl',fetches)
+        summary_path=self.release/'audits/discovery-summary.json'
+        if summary_path.exists():
+            summary=json.loads(summary_path.read_text())
+            summary.update(failed_sources=sorted({r['source_id'] for r in fetches if not r['ok']}),
+                           completed_at=old.now())
+            put(summary_path,summary)
         # Retain native article dates on index links. A lastmod is never used as
         # a publication date. Explicit analysis seeds remain the minimum scope.
         ledger={}
         previous=self.base/'audits/source-checkpoints.json'
         if previous.exists(): ledger=json.loads(previous.read_text())
         for s in self.configured():
-            requests=[r for r in rows(self.release/'audits/source-fetches.jsonl') if r.get('source_id')==s['id']]
+            requests=[r for r in fetches if r.get('source_id')==s['id']]
             state={'last_attempt_at':max((r.get('completed_at','') for r in requests),default=''),
                 'status':'captured' if requests and all(r.get('ok') for r in requests) else 'failed_or_unobserved',
                 'previous_success_at':ledger.get(s['id'],{}).get('last_success_at','')}
@@ -168,7 +218,11 @@ class Snapshot(old.Refresh):
 
     def select(self):
         seeds=json.loads((ROOT/self.a.seeds).read_text())
+        prior_urls={normalize(s['url']) for s in rows(self.base/'audits/discovery.jsonl')}
         selected={normalize(s['url']):dict(s,selection_reason=s.get('selection_reason','analysis-reviewed source')) for s in seeds}
+        # Explicit reviewed URLs are always fetched. Only automatic additions
+        # consume the discovery budget, even when the seed list alone is large.
+        seed_count=len(selected)
         decisions=[]
         allowed={'anthropic.com','claude.com','claude.dev','alignment.anthropic.com','transformer-circuits.pub','jack-clark.net'}
         for r in rows(self.release/'audits/discovery.jsonl'):
@@ -179,13 +233,21 @@ class Snapshot(old.Refresh):
             if not translation and s.hostname in allowed:
                 if s.hostname=='claude.dev' and path.startswith('/blog/') and u not in self.known:
                     reason='developer-blog historical omission; native publication date checked after capture'
+                elif (s.hostname=='claude.com' and path.startswith('/resources/articles/')
+                      and not path.endswith('.xml') and u not in self.known
+                      and (u not in prior_urls or 'claude-notes-from-the-field' in r.get('sources',[]))):
+                    reason='new or field collection article link independent of sitemap modification time'
+                elif s.hostname=='alignment.anthropic.com' and path.startswith('/reports/') and u not in self.known:
+                    reason='new alignment disclosure'
                 elif u not in self.known and recent and path.startswith(('/news/','/research/','/engineering/','/resources/articles/','/2026/')):
                     reason='recent source candidate; sitemap/feed date is discovery metadata only'
             if path.startswith('/research/team/'):
                 reason=''
             disposition='excluded_translation_alias' if translation else 'not_selected_no_new_publication_signal'
             if reason:
-                if len(selected)<self.a.max_candidates: selected.setdefault(u,{**r,'url':r['url'],'selection_reason':reason})
+                if len(selected)-seed_count<self.a.max_candidates:
+                    native=next((v for v in r.get('observed_urls',[]) if normalize(v)==u and v.startswith('https://')),u)
+                    selected.setdefault(u,{**r,'url':native,'selection_reason':reason})
                 else: disposition='not_fetched_candidate_limit'
             if u in selected: disposition='selected_body_capture'
             decisions.append({**r,'disposition':disposition,'reason':reason or 'Explicit scope or no qualifying new/recent article signal'})
@@ -195,6 +257,11 @@ class Snapshot(old.Refresh):
 
     def collect(self):
         queue=self.select()
+        for item in queue:
+            address=normalize(item['url'])
+            if address.startswith('https://claude.dev/blog/'):
+                original=self.oldby.get(address.replace('https://claude.dev/','https://claude.com/'))
+                if original:self.request(original['canonical'])
         def one(item):
             raw,request=self.request(item['url']);record={**item,**request,'record_id':old.sid('am-refresh-',normalize(item['url']),16)}
             if request.get('ok'):
@@ -205,6 +272,10 @@ class Snapshot(old.Refresh):
                         text='\n\n'.join('## Page '+str(i+1)+'\n\n'+'\n\n'.join(re.sub(r'\s+',' ',x[4]).strip() for x in page.get_text('blocks',sort=True) if x[6]==0) for i,page in enumerate(doc))
                         e={'title':doc.metadata.get('title',''),'authors':[],'published_at':'','modified_at':'','date_evidence':[],'body_links':[],'text':text,'pages':len(doc),'extractor':'pymupdf-blocks-v1'}
                     else:e=extract_article(raw,request.get('final_url',item['url']))
+                    if item.get('publication_month'):
+                        if e.get('published_at') or item['publication_month'] not in e['title']:
+                            raise ValueError('month-only title evidence missing or contradicted')
+                        e['date_evidence'].append({'kind':'visible_month_only; exact day unavailable','value':item['publication_month']})
                     canonical=normalize(e.get('declared_canonical_url') or request.get('final_url',item['url']))
                     record['canonical_url']=canonical
                     if item.get('publication_date'):
@@ -219,6 +290,13 @@ class Snapshot(old.Refresh):
                         if re.sub(r'\W+','',item['title'].casefold()) not in re.sub(r'\W+','',e['text'].casefold()):
                             raise ValueError('reviewed title not present in native body')
                         e['title']=item['title']
+                    if item.get('catalog_title'):
+                        # Preserve the PDF metadata separately when a catalog
+                        # heading and edition are more useful than a file slug.
+                        if not e.get('pages') or item.get('reviewed_sha256')!=request['raw_sha256']:
+                            raise ValueError('PDF title review no longer binds this capture')
+                        e['native_title']=e['title']
+                        e['title']=item['catalog_title']
                     if item.get('authors'):
                         e['authors']=item['authors']
                         e['author_evidence']={'kind':'AI-reviewed native byline','value':item['authors'],'source':item['url']}
@@ -263,7 +341,27 @@ class Snapshot(old.Refresh):
         if '/hhh-robots' in unit['canonical'] and '### C Scenarios' in text:
             ranges.append((text.index('### C Scenarios'), len(text),
                            'robot task fixtures and example transcripts, not author statements'))
+        # Bound the evidence to the authors' discussion. Examples of model
+        # behavior, technical appendices and application forms are not positions.
+        for slug, start, end in [
+                ('/pretraining-misalignment', '## Appendix', ''),
+                ('/active-concealment-of-information', '## Examples', '## Prevalence and scope'),
+                ('/conjectures','## Scientific institutions in the early phase','## How to apply'),
+                ('/disrupting-deceptive-recruitment-russia','## GTG-23003','## Mitigations and next steps'),
+                ('/podcast/', '## Show notes', ''),
+                ('/podcast/the-latest-from-our-biology-team','## Transcript',''),
+                ('/podcast/what-could-ai-help-us-discover','## Transcript','')]:
+            if slug in unit['canonical'] and start in text:
+                left=text.index(start)
+                right=text.index(end,left) if end else len(text)
+                ranges.append((left,right,'Source examples, secondary material or transcripts outside the reviewed narrative'))
         return ranges
+
+    @staticmethod
+    def reported_source(unit):
+        return any(x in unit['canonical'] for x in ('/customers/', '/podcast/', 'buzzsprout.com/',
+            'ai.engineer/talks/', 'fdepod.substack.com/', 'job-boards.greenhouse.io/',
+            '/salesforce-meir-amiel-', '/agents-you-can-coach-', '/uber-s-ciso-'))
 
     def migration_alias(self,candidates,canonical,text):
         for candidate in candidates:
@@ -285,6 +383,7 @@ class Snapshot(old.Refresh):
         self.preserve();units=[];passages=[];decisions=[];versions=[];texts={};seen={}
         records=[json.loads(p.read_text()) for p in sorted((self.sources/'records').glob('*.json'))]
         records.sort(key=lambda r:(bool(r.get('parent_url')),r['url']))
+        replacements={a['url']:a for a in rows(self.release/'audits/attachment-replacements.jsonl')}
         editorial={r['record_id']:r for r in rows(self.release/'audits/reviewed-body-decisions.jsonl')}
         for r in records:
             e=r.get('extracted');canonical=r.get('canonical_url') or normalize(r['url'])
@@ -300,7 +399,19 @@ class Snapshot(old.Refresh):
                 if not prior or reviewed['prior_analysis_unit_id']!=prior['analysis_unit_id']:
                     raise ValueError('editorial review no longer binds the prior source')
                 decisions.append({**d,**reviewed});continue
-            if r.get('parent_url') and '.pdf' in r['url'].lower() and not e.get('pages'):
+            if '.pdf' in r['url'].lower() and not e.get('pages'):
+                fix=replacements.get(r['url'])
+                if fix:
+                    substitute=next((v for v in records if v['url']==fix['replacement_url']),None)
+                    directory=next((v for v in records if v['url']==fix['directory_url']),None)
+                    if (not substitute or not substitute.get('extracted',{}).get('pages')
+                            or substitute['raw_sha256']!=fix['replacement_sha256']
+                            or not directory or not any(link['url']==substitute['url']
+                                and link['anchor_text']==fix['version_label'] for link in directory['extracted']['body_links'])):
+                        raise ValueError('missing verified edition replacement for '+r['url'])
+                    decisions.append({**d,**fix,'disposition':'replaced_attachment',
+                                      'replacement_record_id':substitute['record_id']})
+                    continue
                 decisions.append({**d,'disposition':'unavailable','reason':'PDF link resolved to a non-PDF page'})
                 continue
             same_raw = getattr(self, 'oldraw', {}).get(r.get('raw_sha256'))
@@ -325,6 +436,14 @@ class Snapshot(old.Refresh):
                 decisions.append({**d,'disposition':'duplicate_carrier','equivalent_analysis_unit_id':seen[digest]});continue
             # A redirected URL can name an existing work under its new path.
             if not prior:
+                if canonical.startswith('https://claude.dev/blog/'):
+                    original=self.oldby.get(canonical.replace('https://claude.dev/','https://claude.com/'))
+                    proof=self.migration_alias([original],canonical,text) if original else None
+                    if proof:
+                        decisions.append({**d,'disposition':'baseline_redirect_alias',
+                            'alias_proof':proof,'equivalent_analysis_unit_id':original['analysis_unit_id'],
+                            'reason':'Old Claude blog URL now redirects to the same developer article with identical current text.'})
+                        continue
                 prior=next((u for u in self.oldunits if u['title'].casefold()==e['title'].casefold() and self.old_derivative(u) is not None and old.body_equal(self.old_derivative(u),text)),None)
                 alias_candidates=[u for u in self.oldtitle.get(re.sub(r'\W+','',e['title'].casefold()),[])
                     if urllib.parse.urlsplit(normalize(u['canonical'])).hostname==urllib.parse.urlsplit(normalize(canonical)).hostname
@@ -353,7 +472,7 @@ class Snapshot(old.Refresh):
             if 'jack-clark.net' in canonical:authors=['Jack Clark']
             u={'schema_name':'nuwa-v1-analysis-unit','schema_version':1,'analysis_unit_id':uid,'work_id':work,'edition_id':edition,'title':e['title'] or canonical.rsplit('/',1)[-1],
                 'authors':authors,'canonical':canonical,'published_at':pub,'publication_date_basis':'; '.join(str(x['kind'])+': '+str(x['value']) for x in e.get('date_evidence',[])) or 'unknown; observation is not publication',
-                'observed_at':r['completed_at'],'modified_at':e.get('modified_at',''),'language':'en','unit_status':'body_primary','component_origin':'revised_work' if prior else 'new_work',
+                'observed_at':r['completed_at'],'modified_at':e.get('modified_at',''),'language':r.get('language','en'),'unit_status':'body_primary','component_origin':'revised_work' if prior else 'new_work',
                 'historical_role':{'status':'native author/editorial attribution; no inferred institutional consensus'},'source_seed_record_ids':[r['record_id']],
                 'source_manifest_row_sha256':sha(jb(r)),'body_sha256':digest,'text_file_sha256':digest,'text_path':str((self.release/e['text_path']).relative_to(ROOT)),
                 'selection_reason':r['selection_reason'],'raw_sha256':r['raw_sha256'],'extraction':{'native_extractor':e['extractor'],'pages':e.get('pages'),'date_evidence':e.get('date_evidence',[])},'batch_id':self.date}
@@ -367,7 +486,9 @@ class Snapshot(old.Refresh):
         put(self.release/'audits/preparation-audit.json',{'analysis_units':len(units),'passages':len(passages),'publication_partitions':dict(collections.Counter(d.get('publication_partition') for d in decisions if d.get('analysis_unit_id'))),'source_dispositions':dict(collections.Counter(d['disposition'] for d in decisions))})
 
     def review(self):
-        if self.date == '2026-12-07':
+        if self.date == '2026-12-19':
+            import curate_amind_december_19 as curation
+        elif self.date == '2026-12-07':
             import curate_amind_december as curation
         elif self.date == '2026-10-30':
             import curate_amind_october_30 as curation
@@ -381,8 +502,15 @@ class Snapshot(old.Refresh):
         audits=[old.auditor.claim_attribution(c,json.loads((ROOT/'config/nuwa-v1-claim-audit-policy.json').read_text())) for c in claims]
         cb={c['claim_id']:c for c in claims};ab={a['claim_id']:a for a in audits}
         members=rows(self.release/'delta/theme-membership.jsonl.gz')
+        topic_reviews={r['claim_id']:r.get('reviewed_theme_ids',[]) for r in reviews}
         for m in members:
             a=ab[m['claim_id']];m.update(claim_row_sha256=sha(jb(cb[m['claim_id']])),attribution_class=a['attribution_class'],synthesis_disposition=a['synthesis_disposition'])
+            extra=topic_reviews.get(m['claim_id'])
+            if extra:
+                m['reviewed_theme_ids']=extra
+                m['theme_ids']=list(dict.fromkeys(m['theme_ids']+extra))
+                for theme in extra:
+                    m['match_terms_by_theme'].setdefault(theme,[])
         for name,values in [('atomic-claims',claims),('claim-attribution-audit',audits),('theme-membership',members)]:
             putrows(self.release/'delta'/(name+'.jsonl.gz'),values)
             putrows(self.release/'data'/(name+'.jsonl.gz'),sorted(rows(self.base/'data'/(name+'.jsonl.gz'))+values,key=lambda r:r['claim_id']))
@@ -404,12 +532,19 @@ class Snapshot(old.Refresh):
         terminal={'new_work','revised_work','unchanged_body','duplicate_carrier','baseline_redirect_alias',
             'future_publication','metadata_only','editorial_or_template_change'}
         def resolved(record):
-            return bool(record and record.get('extracted') and
-                decisions.get(record.get('record_id'),{}).get('disposition') in terminal)
+            if not record or not record.get('extracted'):return False
+            decision=decisions.get(record.get('record_id'),{})
+            if decision.get('disposition')=='replaced_attachment':
+                other=records.get(normalize(decision['replacement_url']),{})
+                return bool(other.get('record_id')==decision['replacement_record_id']
+                    and other.get('raw_sha256')==decision['replacement_sha256']
+                    and other.get('extracted',{}).get('pages')
+                    and decisions.get(other.get('record_id'),{}).get('disposition') in terminal)
+            return decision.get('disposition') in terminal
         unresolved=collections.defaultdict(list);counts=collections.Counter()
         for item in queue:
             key=normalize(item['url']);record=records.get(key);row=discovery.get(key,{})
-            origins=row.get('sources',[]) or item.get('sources',[])
+            origins=set(row.get('sources',[])) | set(item.get('sources',[]))
             for source_id in origins:
                 counts[source_id]+=1
                 if not resolved(record):
@@ -426,12 +561,22 @@ class Snapshot(old.Refresh):
         for item in rows(self.release/'audits/discovery-decisions.jsonl'):
             if item['disposition']=='not_fetched_candidate_limit':
                 for source_id in item.get('sources',[]):unresolved[source_id].append(item['url'])
+        # A ledger timestamp may be set for a static list even when no URL
+        # was contacted. Use actual fetch receipts to distinguish a failed
+        # attempt from a list that was only enumerated.
+        attempted={r['source_id'] for r in rows(self.release/'audits/source-fetches.jsonl')
+                   if r.get('check')=='static entry point'}
         completed=old.now()
         for source_id,state in ledger.items():
             state['selected_bodies']=counts[source_id];state['unresolved_selected_bodies']=sorted(set(unresolved[source_id]))
             if state.get('discovery_success_at') and not unresolved[source_id]:
                 state['last_success_at']=completed;state['status']='ingestion_verified'
-            else:state['status']='blocked_source_bodies' if unresolved[source_id] else 'static_seed_not_refreshed' if state.get('discovery_method')=='seed' else 'failed_discovery'
+            elif unresolved[source_id]:
+                state['status']='blocked_source_bodies'
+            elif state.get('discovery_method')=='seed' and source_id not in attempted:
+                state['status']='static_seed_not_refreshed'
+            else:
+                state['status']='failed_discovery'
         put(self.release/'audits/source-checkpoints.json',ledger)
         put(self.release/'audits/checkpoint-verification.json',{'verified_before_checkpoint_commit':verified,
             'committed_at':completed,'advanced':sum(s['status']=='ingestion_verified' for s in ledger.values()),
@@ -442,10 +587,10 @@ class Snapshot(old.Refresh):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('stage',choices=['discover','collect','build','review','commit_checkpoints','all'])
-    p.add_argument('--date',default='2026-12-07');p.add_argument('--since',default='2026-10-30')
-    p.add_argument('--baseline',default='release/amind-v1-increment-2026-10-30')
-    p.add_argument('--release',default='release/amind-v1-increment-2026-12-07')
-    p.add_argument('--seeds',default='config/amind-refresh-2026-12-07-sources.json')
+    p.add_argument('--date',default='2026-12-19');p.add_argument('--since',default='2026-12-07')
+    p.add_argument('--baseline',default='release/amind-v1-increment-2026-12-07')
+    p.add_argument('--release',default='release/amind-v1-increment-2026-12-19')
+    p.add_argument('--seeds',default='config/amind-refresh-2026-12-19-sources.json')
     p.add_argument('--workers',type=int,default=10);p.add_argument('--max-candidates',type=int,default=220)
     p.add_argument('--max-bytes',type=int,default=96*1024*1024);p.add_argument('--retry-failed',action='store_true')
     p.add_argument('--deps',action='append',default=[])

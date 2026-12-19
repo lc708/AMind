@@ -13,3 +13,6 @@ reviews/2026-10-19-workplace/**/*.diff -whitespace
 
 release/amind-v1-increment-2026-12-07/sources/texts/** -whitespace
 release/amind-v1-increment-2026-12-07/audits/body-diffs/*.diff -whitespace
+
+release/amind-v1-increment-2026-12-19/sources/texts/** -whitespace
+release/amind-v1-increment-2026-12-19/audits/body-diffs/*.diff -whitespace

@@ -1,0 +1,53 @@
+--- nuwa1804-unit-383207b0e602c2d6d415
+
++++ am-refresh-cbafc0cc6f94f171
+
+@@ -6,21 +6,17 @@
+
+ 
+ Download PDF
+ 
+-- Effective
+-
+-Nov 12, 2026
+-
+-- Type
++EffectiveDec 8, 2026
++
++Type
+ 
+ Policy
+ 
+-- Audience
+-
+-All users
+-
+-- Language
+-
+--
++AudienceAll users
++
++Language
++
++Version history
+ 
+ Our Usage Policy (also referred to as our “Acceptable Use Policy” or “AUP”) applies to anyone who submits inputs to Anthropic’s products or services, all of whom we refer to as “users.” This includes individuals using our apps (such as Claude.ai and Claude Code), developers and businesses using our API and developer platforms, customers accessing Claude through cloud providers and authorized resellers, and the end users of products or services integrating Claude. The Usage Policy is intended to prevent our products and services from being used to create or contribute to real-world harm, and to promote the responsible use of our products and services.
+ 
+@@ -92,6 +88,16 @@
+
+ 
+ This section does not prohibit security research, testing, or tool development conducted on systems you own or operate, with the authorization of the system owner, or within the scope of an authorized bug bounty program or vulnerability disclosure policy, provided the activity complies with applicable law. For work covered by our real-time cyber safeguards, users may apply for adjusted access through our Cyber Verification Program.
+ 
++### Do Not Develop Cryptographic Attacks
++
++This includes using our products or services to:
++
++- Develop novel or improved methods to break widely used cryptography deployed in real-world systems, including legacy or deprecated schemes
++
++- Develop novel or improved techniques for solving the mathematical problems that widely deployed cryptography relies on for its security
++
++This section does not prohibit learning about, teaching, or explaining published work, using or implementing cryptography, designing new cryptographic schemes, or unrelated mathematical research, provided these activities are not used for the purposes prohibited above.
++
+ ### Do Not Develop or Design Weapons
+ 
+ This includes using our products or services to:

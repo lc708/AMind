@@ -1,0 +1,30 @@
+--- nuwa1804-unit-e2876867e5c91366cc91
+
++++ am-refresh-0f7d6e9a7bec1680
+
+@@ -2,7 +2,7 @@
+
+ 
+ A voluntary framework for addressing catastrophic risks from advanced AI systems.
+ 
+-Last updated Dec 2, 2026
++Last updated Dec 10, 2026
+ 
+ Read Anthropic's Responsible Scaling Policy
+ 
+@@ -45,6 +45,14 @@
+
+ - Redacted Risk Report August 2026
+ 
+ - Redacted Risk Report February 2026
++
++### December 10, 2026
++
++We published two updates to our August 2026 Risk Report.
++
++Alignment. We believe catastrophic risk from misalignment has increased since August, and we are less confident in our assessment, though we still rate it “low.” Absent measures that might slow the acceleration in AI R&D, we may soon reach a point where our arguments would not support even a “low” rating. Read the Alignment Risk Update here.
++
++AI R&D. In August, we assessed catastrophic risk from automated AI R&D as “low.” We now assess it as “uncertain,” though we believe “high” or even “medium” would be an overstatement. A central reason for the new rating is security, since the consequences of theft grow as our models become more capable. We have completed four of the five Frontier Safety Roadmap goals for our RSP’s automated R&D threshold, but have not completed the alignment subgoal, and we do not yet meet our recommendations for industry-wide safety. Read the AI R&D Risk Update here.
+ 
+ ### December 2, 2026
+ 

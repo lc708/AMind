@@ -1,0 +1,18 @@
+# December 19, 2026 evidence changes
+
+This snapshot adds 238 analysis units to the December 7 release. Of these, 134 were published December 8–18, 9 on December 7 and 38 earlier. The other units consist of 48 first captures without an exact publication date and 9 revised editions. December 19 is the observation cutoff in Singapore. A newly captured page, its report and a PDF can cover a single study.
+
+## Applying the evidence
+
+- The [five field articles](https://claude.com/resources/collections/notes-from-the-field) cover project selection, infrastructure, persistent agents, integrating subagents and modernization. In [Sticha’s account](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents), identify the expected outcome and how to test it. Use [Bricken’s examples](https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build) to ask who can grant data access and maintain dependencies. The standalone FDE skill reflects its earlier December 9 collection.
+- Use [model evaluation examples](https://claude.com/resources/articles/how-teams-evaluate-new-models) to identify who supplied the grading criteria. The [code change analysis](https://claude.dev/blog/our-prs-doubled-every-45-days/) measures reverts and omits forward fixes. Check repositories and time periods before comparing results.
+- Separate [internal agent activity](https://www.anthropic.com/institute/scaling-agents), [social science trial outcomes](https://www.anthropic.com/research/social-science-rct) and [industry trends](https://www.anthropic.com/research/economic-index-december-2026-report). Distinguish project starts, completed work, publication and measured productivity.
+- Preserve the experimental scope of [pretraining results](https://alignment.anthropic.com/2026/pretraining-misalignment/) and the distinction between observed issues and mitigations in the [concealment report](https://alignment.anthropic.com/reports/active-concealment-of-information/). Treat [December circuits notes](https://transformer-circuits.pub/2026/december-update/index.html) as preliminary and month-dated.
+- For interviews, use `--include-reported` and inspect speaker and timestamp with `show --passage`. Preserve named-author attribution for edited conference accounts, hiring scope for role descriptions and customer attribution for case studies.
+
+## Dated retrieval
+
+- [Nine RSP editions](https://www.anthropic.com/responsible-scaling-policy) have starts checked against both the directory and PDF headers. The next listed start bounds the preceding edition by inference. [December risk updates](https://www.anthropic.com/news/risk-report-updates) distinguish the assessment of automated R&D from the assessment of misalignment.
+- In the [Roadmap](https://www.anthropic.com/responsible-scaling-policy/roadmap), distinguish the December 15 signing correction, completion of the security subgoal, partial progress on alignment and the December 18 proposal milestone. Keep legislative proposals separate from enactment. Undated changes switch at observation.
+- Consult the [Usage Policy](https://www.anthropic.com/legal/aup) and [Privacy Policy](https://www.anthropic.com/legal/privacy) by effective edition. Check plan, administrator options and region in the [changelog](https://claude.com/changelog). Use `--include-inactive` for future schedules and `--as-of YYYY-MM-DD` for earlier states. A later announcement can change a schedule.
+- Some older policy links, Notebook, Dario Amodei’s archive and testimony, and Jared Kaplan’s university pages could not be fully rechecked. Retained evidence remains historical. The 54 human-reviewed rows are unchanged.

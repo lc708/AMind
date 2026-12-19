@@ -1,0 +1,42 @@
+--- nuwa1804-unit-5b20227c378484d092bd
+
++++ am-refresh-2536dd9f059d27cf
+
+@@ -1,5 +1,3 @@
+
+-Models & pricingModels
+-
+ # Models overview
+ 
+ Claude is a family of state-of-the-art large language models developed by Anthropic. Compare the current lineup, find the model ID for every platform, and open each model’s page for its full specs and resources.
+@@ -79,17 +77,17 @@
+
+ 
+ The top-level code_executionPreview with links to the API reference available — press Tab until focus enters the card, Escape to return. capability is a different check. It reports whether code that Claude runs in the code execution tool can call the request’s other tools, as in programmatic tool calling. For Claude Haiku 4.5, for example, the Models API reports server_tools.code_execution.supported as true and code_execution.supported as false.
+ 
++Each model’s capabilities object also includes async_tools, which reports whether the model supports async tools. With async tools, you answer a slow tool call right away and send its result later. When async_tools.supported is false, a request returns a 400 error if it has the wait_20261101 tool or a tool_result block with status: "running". Even when supported is true, the API can still reject such a request for another reason. Examples are a call that can’t be async and an organization with HIPAA readiness enabled.
++
+ The API reference lists the List Models endpoint’s parameters and full response.
+ 
+ ## Prompt and output performance
+ 
+-Current Claude models excel in:
++Current Claude models excel at reasoning, coding, multilingual tasks, long-context handling, honesty, and image processing. For general and model-specific prompting guidance, see Prompting best practices.
+ 
+-- Performance: Top-tier results in reasoning, coding, multilingual tasks, long-context handling, honesty, and image processing. See Prompting best practices for general and model-specific prompting guidance.
++Claude’s engaging responses suit applications that need rich, human-like interactions. If you prefer shorter responses, use prompt engineering to guide the model toward the length you want.
+ 
+-- Engaging responses: Claude models are ideal for applications that require rich, human-like interactions. If you prefer more concise responses, adjust your prompts to guide the model toward the output length you want. Refer to the prompt engineering guides for details.
+-
+-- Output quality: When migrating from a previous model generation, you might notice larger improvements in overall performance. If you’re on Claude Opus 5 or earlier, see the Claude Opus 5.5 migration guide.
++When migrating from a previous model generation, you might notice larger improvements in overall performance. If you’re on Claude Opus 5 or earlier, see the Claude Opus 5.5 migration guide.
+ 
+ ## Get started with Claude
+ 
+@@ -122,3 +120,5 @@
+
+ Looking to chat with Claude? Visit claude.ai. If you have questions, contact the support team or the Discord community.
+ 
+ Was this page helpful?
++
++Discuss with ClaudeOpen as Markdown

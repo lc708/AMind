@@ -507,6 +507,12 @@ def rank_candidates(
         else:
             strong_match = len(matched_terms) >= strong_match_threshold
         score = 0.8 * (1.0 - index / total) + 2.4 * coverage
+        # An acronym in the title is stronger evidence of a named work
+        # than the same word occurring in passing in a different article.
+        if strong_match and ascii_tokens:
+            title_acronyms = re.findall(r"\b[A-Z][A-Z0-9]{2,}\b", row.get("source_title") or "")
+            if any(name.casefold() in matched_terms for name in title_acronyms):
+                score += 0.12
         if folded_phrase and folded_phrase in searchable:
             score += 0.8
         if detected_theme_ids.intersection(row.get("theme_ids") or []):

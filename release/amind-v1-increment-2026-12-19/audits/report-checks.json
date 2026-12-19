@@ -1,0 +1,258 @@
+{
+  "scope": "Static manual seeds. Historic edition check only. The overlap measures distinct five-word sequences, case folded and tokenized on ASCII letters and digits. Overlap does not prove equivalence or establish revision dates. The current work directory and discovery checks remain separately recorded.",
+  "documents": [
+    {
+      "requested_url": "https://www.anthropic.com/aug-2026-risk-report",
+      "final_url": "https://assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf",
+      "completed_at": "2026-12-19T08:32:00.977Z",
+      "raw_sha256": "d76815f8c0bd284a33c7017d642d0734ba903ae63f7c1e6ca7778b35b2c40fa4",
+      "title": "Redacted Risk Report August 2026 ",
+      "page_count": 186,
+      "modified": "",
+      "match": "raw_sha256",
+      "prior_analysis_unit_ids": [
+        "nuwa1804-unit-54c7d4520dd5b4ba87f6"
+      ]
+    },
+    {
+      "requested_url": "https://www.anthropic.com/feb-2026-risk-report",
+      "final_url": "https://assets.claude.com/f4294ebe6210558c62226f44bd5c716f9cb80add.pdf",
+      "completed_at": "2026-12-19T08:31:46.819Z",
+      "raw_sha256": "58f07734aa892c5b324de8674e2cb320c71347f0dd5dd76632defccaa9cb3785",
+      "title": "Redacted Risk Report Feb 2026_Updated 7.8.26",
+      "page_count": 106,
+      "modified": "",
+      "match": "prior_work_text_overlap_only",
+      "comparisons": [
+        {
+          "prior_analysis_unit_id": "nuwa1804-unit-96798265af2f51e5365e",
+          "title": "Redacted Risk Report Feb 2026",
+          "canonical": "https://www-cdn.anthropic.com/08eca2757081e850ed2ad490e5253e940240ca4f.pdf",
+          "shared": 31598,
+          "new_file": 33544,
+          "prior_text": 33584
+        }
+      ]
+    },
+    {
+      "requested_url": "https://www.anthropic.com/claude-opus-4-6-risk-report",
+      "final_url": "https://assets.claude.com/f21d93f21602ead5cdbecb8c8e1c765759d9e232.pdf",
+      "completed_at": "2026-12-19T08:31:44.866Z",
+      "raw_sha256": "d5979442d3896ce3ee5a57bd71245bf71fec358045a152b9165ab6c98574d670",
+      "title": "Sabotage Risk Report: Claude Opus 4.6",
+      "page_count": 53,
+      "modified": "",
+      "match": "original_asset_name_verified",
+      "prior_analysis_unit_ids": [
+        "nuwa1804-unit-8cd026e7c4e12c029136"
+      ]
+    },
+    {
+      "requested_url": "https://www.anthropic.com/claude-opus-5-system-card",
+      "final_url": "https://assets.claude.com/ceaf5c7ff2783855203fde8208ec311252dced5b.pdf",
+      "completed_at": "2026-12-19T08:34:33.671Z",
+      "raw_sha256": "0950dae1ba6b341e4f1a009e535e0f025625efeca21bd043a9a5ae148a3f2e6b",
+      "title": "Claude Opus 5 System Card",
+      "page_count": 198,
+      "modified": "",
+      "match": "raw_sha256",
+      "prior_analysis_unit_ids": [
+        "nuwa1804-unit-15b3e52f73b852ad6a17"
+      ]
+    },
+    {
+      "requested_url": "https://www.anthropic.com/claude-sonnet-5-system-card",
+      "final_url": "https://assets.claude.com/283ef97c476cf442c91d9a37d5b214242a55bb92.pdf",
+      "completed_at": "2026-12-19T08:34:12.260Z",
+      "raw_sha256": "33573adb9f1871b903f79b77d7755a44cc20bb913ef48ac9000ddb090e41f7ed",
+      "title": "Claude Sonnet 5 System Card - Google Docs",
+      "page_count": 146,
+      "modified": "D:20260710210631+00'00'",
+      "match": "prior_work_text_overlap_only",
+      "comparisons": [
+        {
+          "prior_analysis_unit_id": "nuwa1804-unit-66046f76c7ed66b0ffe4",
+          "title": "Claude Sonnet 5 System Card",
+          "canonical": "https://www-cdn.anthropic.com/9e6a1044980d8c4ed85669faf9c2a8342e2e9f1e/Claude%20Sonnet%205%20System%20Card.pdf",
+          "shared": 32303,
+          "new_file": 34276,
+          "prior_text": 34535
+        }
+      ]
+    },
+    {
+      "requested_url": "https://www.anthropic.com/claude-opus-4-8-system-card",
+      "final_url": "https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf",
+      "completed_at": "2026-12-19T08:35:22.559Z",
+      "raw_sha256": "0df5d061b6688c2d5839476620d66960011cb69043185dbed87ed1f68ab76d8f",
+      "title": "Claude Opus 4.8 System Card",
+      "page_count": 246,
+      "modified": "",
+      "match": "prior_work_text_overlap_only",
+      "comparisons": [
+        {
+          "prior_analysis_unit_id": "nuwa1804-unit-352a9a27632f9cc594be",
+          "title": "Claude Opus 4.8 System Card",
+          "canonical": "https://cdn.sanity.io/files/4zrzovbb/website/c886650a2e96fc0925c805a1a7ca77314ccbf4a6.pdf",
+          "shared": 59165,
+          "new_file": 62144,
+          "prior_text": 62422
+        }
+      ]
+    },
+    {
+      "requested_url": "https://www.anthropic.com/claude-fable-5-mythos-5-system-card",
+      "final_url": "https://assets.claude.com/57a52ea7d8f0e54e8a542e908266086df425cdf5.pdf",
+      "completed_at": "2026-12-19T08:42:06.582Z",
+      "raw_sha256": "f95d413845ad8624f384ba026963f2bad2158f10f2626575bb45e823e3c2e0ca",
+      "title": "Claude Fable 5 & Claude Mythos 5 System Card",
+      "page_count": 317,
+      "modified": "",
+      "match": "prior_work_text_overlap_only",
+      "comparisons": [
+        {
+          "prior_analysis_unit_id": "nuwa1804-unit-35440d456ba000491030",
+          "title": "Claude Fable 5 & Claude Mythos 5 System Card",
+          "canonical": "https://www-cdn.anthropic.com/2f9323abbcc4abe219577539efe19a623c9ca2bd/Claude%20Fable%205%20&%20Claude%20Mythos%205%20System%20Card.pdf",
+          "shared": 80233,
+          "new_file": 82340,
+          "prior_text": 82916
+        },
+        {
+          "prior_analysis_unit_id": "nuwa1804-unit-4b355c92ca7cffc3cc39",
+          "title": "Claude Fable 5 & Claude Mythos 5 System Card",
+          "canonical": "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf",
+          "shared": 77407,
+          "new_file": 82340,
+          "prior_text": 82815
+        }
+      ]
+    },
+    {
+      "requested_url": "https://www.anthropic.com/claude-opus-4-7-system-card",
+      "final_url": "https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf",
+      "completed_at": "2026-12-19T08:36:07.625Z",
+      "raw_sha256": "a7729a0e5eb61dc6818f553ae3c27ab774411cd5ab4ed7f414456d74a05c26d2",
+      "title": "Claude Opus 4.7 System Card - Google Docs",
+      "page_count": 232,
+      "modified": "D:20260416141148+00'00'",
+      "match": "raw_sha256",
+      "prior_analysis_unit_ids": [
+        "nuwa1804-unit-ba5173ea03a7164e8662"
+      ]
+    },
+    {
+      "requested_url": "https://www.anthropic.com/claude-mythos-preview-system-card",
+      "final_url": "https://assets.claude.com/7624816413e9b4d2e3ba620c5a5e091b98b190a5.pdf",
+      "completed_at": "2026-12-19T08:43:21.006Z",
+      "raw_sha256": "55f6ed1c0735ec1b5b14d99c91794fb759ac4647edc64381123b68be89fd3225",
+      "title": "Claude Mythos Preview System Card",
+      "page_count": 245,
+      "modified": "",
+      "match": "raw_sha256",
+      "prior_analysis_unit_ids": [
+        "nuwa1804-unit-727d9bf182767f966611"
+      ]
+    },
+    {
+      "requested_url": "https://www.anthropic.com/claude-sonnet-4-6-system-card",
+      "final_url": "https://assets.claude.com/bbd8ef16d70b7a1665f14f306ee88b53f686aa75.pdf",
+      "completed_at": "2026-12-19T08:37:04.388Z",
+      "raw_sha256": "672339ab327e8798578b3559e8489561db5ad25e81b427de4e306393108e90b6",
+      "title": "Claude Sonnet 4.6 System Card - Google Docs",
+      "page_count": 135,
+      "modified": "D:20260306174323+00'00'",
+      "match": "prior_work_text_overlap_only",
+      "comparisons": [
+        {
+          "prior_analysis_unit_id": "nuwa1804-unit-698cc7a67833eb1d02f9",
+          "title": "Claude Sonnet 4.6 System Card",
+          "canonical": "https://www-cdn.anthropic.com/78073f739564e986ff3e28522761a7a0b4484f84.pdf",
+          "shared": 26859,
+          "new_file": 28835,
+          "prior_text": 29037
+        }
+      ]
+    },
+    {
+      "requested_url": "https://www.anthropic.com/claude-opus-4-6-system-card",
+      "final_url": "https://assets.claude.com/6a5fa276ac68b9aeb0c8b6af5fa36326e0e166dd.pdf",
+      "completed_at": "2026-12-19T08:38:24.391Z",
+      "raw_sha256": "4db67c6b6aea0a87e7f8a784b83fc05a0f1a61a3e87615fe7956e3486b951b3c",
+      "title": "Claude Opus 4.6 System Card - Google Docs",
+      "page_count": 213,
+      "modified": "D:20260306170630+00'00'",
+      "match": "prior_work_text_overlap_only",
+      "comparisons": [
+        {
+          "prior_analysis_unit_id": "nuwa1804-unit-556507836a8dd8bff555",
+          "title": "Claude Opus 4.6 System Card",
+          "canonical": "https://www-cdn.anthropic.com/0dd865075ad3132672ee0ab40b05a53f14cf5288.pdf",
+          "shared": 51636,
+          "new_file": 54313,
+          "prior_text": 54449
+        },
+        {
+          "prior_analysis_unit_id": "nuwa1804-unit-7dec8971ecd1707cee4e",
+          "title": "Claude Opus 4.6 System Card",
+          "canonical": "https://www-cdn.anthropic.com/14e4fb01875d2a69f646fa5e574dea2b1c0ff7b5.pdf",
+          "shared": 52545,
+          "new_file": 54313,
+          "prior_text": 54481
+        }
+      ]
+    },
+    {
+      "requested_url": "https://www.anthropic.com/claude-opus-4-5-system-card",
+      "final_url": "https://assets.claude.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf",
+      "completed_at": "2026-12-19T08:38:46.459Z",
+      "raw_sha256": "33be92efcb58f901d9d2c17e61bf277afbd514a1ac70a642f21e918c21ca25a8",
+      "title": "Claude Opus 4.5 System Card",
+      "page_count": 153,
+      "modified": "",
+      "match": "raw_sha256",
+      "prior_analysis_unit_ids": [
+        "nuwa1804-unit-7ef066abb7fc57a6e1a8"
+      ]
+    },
+    {
+      "requested_url": "https://www.anthropic.com/claude-haiku-4-5-system-card",
+      "final_url": "https://assets.claude.com/7aad69bf12627d42234e01ee7c36305dc2f6a970.pdf",
+      "completed_at": "2026-12-19T08:32:15.749Z",
+      "raw_sha256": "1b9ae5f4f66a65c1b37a031179af3dba35959471a3a5d195e4fe700b87558141",
+      "title": "Claude Haiku 4.5 System Card",
+      "page_count": 39,
+      "modified": "",
+      "match": "raw_sha256",
+      "prior_analysis_unit_ids": [
+        "nuwa1804-unit-cad7a45f8b3ce7da80a8"
+      ]
+    },
+    {
+      "requested_url": "https://www.anthropic.com/claude-sonnet-4-5-system-card",
+      "final_url": "https://assets.claude.com/963373e433e489a87a10c823c52a0a013e9172dd.pdf",
+      "completed_at": "2026-12-19T08:39:57.335Z",
+      "raw_sha256": "d5d1ce28fea101ae3b201a5d4da100090a5d6b73246f7da820cafd7dbb11100e",
+      "title": "Claude Sonnet 4.5 System Card",
+      "page_count": 149,
+      "modified": "",
+      "match": "raw_sha256",
+      "prior_analysis_unit_ids": [
+        "nuwa1804-unit-93e3b00137a762e9aa3f"
+      ]
+    },
+    {
+      "requested_url": "https://www.anthropic.com/claude-3-7-sonnet-system-card",
+      "final_url": "https://assets.claude.com/9ff93dfa8f445c932415d335c88852ef47f1201e.pdf",
+      "completed_at": "2026-12-19T08:32:30.266Z",
+      "raw_sha256": "82947a46fc2d1b9a1d69501ef973fc3c5b328b703b9a17bd8a143c2672f8a1a6",
+      "title": "",
+      "page_count": 43,
+      "modified": "",
+      "match": "raw_sha256",
+      "prior_analysis_unit_ids": [
+        "nuwa1804-unit-9de23a0232c72d1f93e1"
+      ]
+    }
+  ]
+}

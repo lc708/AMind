@@ -1,0 +1,48 @@
+--- nuwa1804-unit-4cae45af9cef95100f71
+
++++ am-refresh-060f23059abcdf6c
+
+@@ -48,7 +48,7 @@
+
+ 
+ - July 29, 2026: “Moonshot R&D” projects. Corrected a date typo in the main text. The Phase 1 deadline is September 30, 2026 (per the goal set May 5, 2026 seen above), but we had erroneously stated September 15.
+ 
+-- October 19, 2026: “Moonshot R&D” projects. We believe we broadly achieved the substantive components of the first goal. We created a prototype of what our key workflows and infrastructure would look like if they were subject to extreme security practices. We’ve explored the longest lead-time systems that needed to change to achieve air-gapped operations. Most of our effort has been spent building prototype environments in which we run workloads to test what productivity cost they’ll incur and did not focus on commensurate physical security controls, in favor of other work. We plan to deploy inference systems in isolated environments in the near future. We also created an inventory of the needed controls and as the next step, have begun putting them into production in our environments. We believe we broadly achieved the second goal in full. For the provable inference project, we built a prototype that runs on production inference and checks that outputs come from a specific set of model weights. In developing this prototype, we rolled out signing on all of our internal token traffic, which has already caught one extremely rare, benign integrity glitch. We now use the term “inference verification,” rather than “provable inference”, our original aim with this moonshot is to achieve high assurance in the integrity of our token stream, which can be achieved in several ways, and “provable inference” suggests a narrower approach than we believe is necessary.
++- October 19, 2026: “Moonshot R&D” projects. We believe we broadly achieved the substantive components of the first goal. We created a prototype of what our key workflows and infrastructure would look like if they were subject to extreme security practices. We’ve explored the longest lead-time systems that needed to change to achieve air-gapped operations. Most of our effort has been spent building prototype environments in which we run workloads to test what productivity cost they’ll incur and did not focus on commensurate physical security controls, in favor of other work. We plan to deploy inference systems in isolated environments in the near future. We also created an inventory of the needed controls and as the next step, have begun putting them into production in our environments. We believe we broadly achieved the second goal in full. For the provable inference project, we built a prototype that runs on production inference and checks that outputs come from a specific set of model weights. In developing this prototype, we rolled out signing of text outputs on all of our first-party production model deployments, except a few older models. This has already caught one extremely rare, benign integrity glitch. We now use the term “inference verification,” rather than “provable inference”, our original aim with this moonshot is to achieve high assurance in the integrity of our token stream, which can be achieved in several ways, and “provable inference” suggests a narrower approach than we believe is necessary.
+ 
+ - October 19, 2026: Leveling up across the board. We added goals in two areas that matter more as our own datacenter buildout and bare-metal deployments ramp up: datacenter physical security and platform security.
+ 
+@@ -58,7 +58,13 @@
+
+ 
+ - October 19, 2026: New policy goals. We added two new policy goals. These are a policy proposal on embedded third-party evaluators (due December 15, 2026) and a policy framework for targeting the pace of AI development (due January 15, 2027).
+ 
+-## Our goals as of October 19th, 2026
++- December 15, 2026: Moving toward an “eyes on everything” state for our internal AI development activities. We completed the security subgoal and removed it from this page. We have only partially achieved the alignment subgoal, so it remains on the Roadmap. See our December AI R&D risk update for more details.
++
++- December 15, 2026: “Moonshot R&D” projects. We corrected a sentence in our October 19, 2026 update, which said we had rolled out signing on “all of our internal token traffic.” It now says that we rolled out signing of text outputs on all of our first-party production model deployments, except a few older models.
++
++- December 18, 2026: Policy proposal on embedded third-party evaluators. We consider our policy principles, published on December 15, 2026, to fulfill this goal.
++
++## Our goals as of December 18th, 2026
+ 
+ Collaborations to rapidly and responsibly develop AI alongside measures to mitigate the potential for our systems to cause undue harm.
+ 
+@@ -78,15 +84,7 @@
+
+ 
+ ### Moving toward an “eyes on everything” state for our internal AI development activities
+ 
+-For many reasons - preventing theft or sabotage of our models, ensuring adherence to Claude’s Constitution, and ensuring that our model training hasn’t been manipulated by insiders or attackers (or AI models themselves) - we want our internal environment to be intensively monitored and comprehensively understood. We aim to establish comprehensive, centralized records of all our critical AI development activities, and to use AI to analyze these records for issues including concerning behavior by insiders (both human and AI) and security threats.
+-
+-PolicyTarget: December 15, 2026
+-
+-### Policy proposal on embedded third-party evaluators
+-
+-Independent evaluation is a core element of our Responsible Scaling Policy and our policy framework for mitigating catastrophic AI risks. We recently committed to going further by embedding independent evaluators, giving them deeper access to models and internal information than external evaluators typically have, while preserving their independence.
+-
+-We will develop and publish a policy proposal on how governments can support deeper access for independent evaluators, including how evaluators are funded, what access they need, and how their independence is protected. We will draw on our own experience working with them.
++For many reasons - preventing theft or sabotage of our models, ensuring adherence to Claude’s Constitution, and ensuring that our model training hasn’t been manipulated by insiders or attackers (or AI models themselves) - we want our internal environment to be intensively monitored and comprehensively understood. We aim to establish comprehensive, centralized records of all our critical AI development activities, and to use AI to analyze these records for issues including concerning behavior by insiders (both human and AI) and security threats. We have removed the security component of this goal as we have achieved it, but not the alignment section.
+ 
+ PolicyTarget: January 15, 2027
+ 

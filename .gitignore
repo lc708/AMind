@@ -101,3 +101,8 @@ scripts/*
 !config/amind-refresh-2026-12-07-sources.json
 !scripts/curate_amind_december.py
 !scripts/test_amind_december.py
+
+# December 19 evidence refresh
+!config/amind-refresh-2026-12-19-sources.json
+!scripts/curate_amind_december_19.py
+!scripts/test_amind_december_19.py

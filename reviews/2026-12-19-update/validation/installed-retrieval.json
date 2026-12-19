@@ -1,0 +1,42 @@
+{
+  "scope": "Out-of-tree execution in /tmp using the personal skill. Searches use --current --limit 5.",
+  "verification": "AMind skill verification PASS: 180,994 indexed claims, 24,974 passages, 54 reviewed gold rows",
+  "summary": [
+    "AMind skill 1.6.0 — amind-v1-increment-2026-12-19",
+    "Source observation cutoff: 2026-12-19 (bounded collection; see update report for gaps)",
+    "Searchable atomic claims: 180994",
+    "Indexed analysis units: 1936",
+    "Bundled passage contexts: 24974",
+    "Human-reviewed gold rows: 54",
+    "Audited equivalence components: 189",
+    "Themes / voices / tensions: 9 / 5 / 5"
+  ],
+  "cases": [
+    {
+      "query": "FDE",
+      "top_source": "Don't let infrastructure slow down your agent build",
+      "claim_id": "nuwa1-claim-370176d9669e23bc72f02fc6"
+    },
+    {
+      "query": "Claude Tag Slack",
+      "top_source": "Claude Tag in Slack is now generally available",
+      "claim_id": "nuwa1-claim-001645bd489588a466fe751e"
+    },
+    {
+      "query": "TASTE research judgment",
+      "top_source": "TASTE: Can AI Models Judge AI Safety Research Proposals?",
+      "claim_id": "nuwa1-claim-62d85b6ecd14acee96239966"
+    },
+    {
+      "query": "pretraining data misalignment",
+      "top_source": "Pretraining data can play a large role in misalignment",
+      "claim_id": "nuwa1-claim-4cb8085c66e5eb9073d1bb4b"
+    }
+  ],
+  "interview_check": {
+    "claim_id": "nuwa1-claim-ea3bc0785cff318fa7713e83",
+    "voice": "Amandeep Khurana",
+    "answer_time": "00:09:33",
+    "epistemic_force": "quoted_position"
+  }
+}

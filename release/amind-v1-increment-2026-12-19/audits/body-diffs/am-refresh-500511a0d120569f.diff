@@ -1,0 +1,34 @@
+--- nuwa1804-unit-e422a9233591e68ba635
+
++++ am-refresh-500511a0d120569f
+
+@@ -6,8 +6,6 @@
+
+ 
+ PublishedNov 2, 2026
+ 
+-TeamFrontier Red Team
+-
+ Topics
+ 
+ - Transparency
+@@ -20,6 +18,8 @@
+
+ 
+ - Coding
+ 
++- Compute verification
++
+ Related articles
+ 
+ - Frontier Red Team
+@@ -220,6 +220,8 @@
+
+ 
+ - Longer contexts. The system currently proves inference over contexts of up to 1,024 tokens. This is quite short in comparison to the contexts accumulated in chat settings. Ideally, this context length could be increased to full context windows for frontier models (which regularly have context windows of 100s of thousands to millions of tokens).
+ 
++Updated on December 18, 2026: We’ve added this note to credit VerInf’s role in the development of FlashProve. An early prototype of FlashProve was built on VerInf, an open-source project by Eduard Kapelko, Levi Neuwirth, and James Petrie. We later rebuilt FlashProve on a different proof system: VerInf is built on Ligero, and FlashProve is based on [CFW26]. At the conceptual level, FlashProve also shares two ideas that VerInf described. One is keeping in the proof only the values of the expert that ran, while hiding which expert it was. The other is encoding the same weights again with fresh randomness, with a proof that links the new encoding to an earlier one. FlashProve ultimately implements both via different mechanisms.
++
+ ## Footnotes
+ 
+ 01For our open-source research, we used Llama 4 Maverick (400B parameters), a model by Meta, in a third party’s public 4-bit conversion on Hugging Face. The weights are not in this release: readers download them from Hugging Face themselves, under Meta’s Llama 4 license. In this release we share small things computed from the model, such as commitment IDs, checksums, performance numbers and some parameter settings (THIRD_PARTY.md lists them all), and we encourage readers to verify our results themselves, as well as to adapt this work to other models. Running the full example takes a large GPU machine and access to Meta’s tokenizers.

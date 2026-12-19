@@ -23,8 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'skills/amind/scripts'))
 import lifecycle
 
-DEFAULT_RELEASE = 'release/amind-v1-increment-2026-12-07'
-DEFAULT_BASE = 'release/amind-v1-increment-2026-10-30'
+DEFAULT_RELEASE = 'release/amind-v1-increment-2026-12-19'
+DEFAULT_BASE = 'release/amind-v1-increment-2026-12-07'
 TABLES = [('analysis-units', 'analysis_unit_id'), ('atomic-claims', 'claim_id'), ('passages', 'passage_id'),
           ('claim-attribution-audit', 'claim_id'), ('theme-membership', 'claim_id')]
 SUPPLEMENTS = {
@@ -97,13 +97,17 @@ def update_synthesis(data, base, release_id, date, units, claims, audits):
     new_ids = {c['claim_id'] for c in rows(data.parent / 'delta/atomic-claims.jsonl.gz')}
     direct_ids = {a['claim_id'] for a in audits if a['synthesis_disposition'] == 'eligible_for_source_level_synthesis'}
     supplements, voice_notes = SUPPLEMENTS, VOICE_NOTES
-    if date == '2026-12-07':
-        from curate_amind_december import THEMES, VOICES
+    if date in ('2026-12-07', '2026-12-19'):
+        if date == '2026-12-19':
+            from curate_amind_december_19 import THEMES, VOICES
+        else:
+            from curate_amind_december import THEMES, VOICES
         if len(THEMES) != len(SUPPLEMENTS):
             raise ValueError('missing December theme review')
         supplements, voice_notes = dict(zip(SUPPLEMENTS, THEMES)), VOICES
     elif date != '2026-10-30':
         raise ValueError('missing synthesis for this release')
+    reviewed = {r['claim_id'] for r in rows(data.parent/'delta/context-reviews.jsonl')} if date=='2026-12-19' else set()
     for theme in themes:
         matched = [m for m in memberships if theme['theme_id'] in m['theme_ids']]
         direct = [m for m in matched if m['claim_id'] in direct_ids]
@@ -114,6 +118,7 @@ def update_synthesis(data, base, release_id, date, units, claims, audits):
             bands['undated' if year is None else 'through_2018' if year <= 2018 else '2019_2022' if year <= 2022 else '2023_2024' if year <= 2024 else '2025_2026'] += 1
         text, needles = supplements[theme['theme_id']]
         candidates = [m for m in direct if m['claim_id'] in new_ids and any(n in unit_by_id[m['analysis_unit_id']]['canonical'] for n in needles)]
+        candidates.sort(key=lambda m: m['claim_id'] not in reviewed)
         chosen = []; works = set()
         for member in candidates:
             work = unit_by_id[member['analysis_unit_id']]['work_id']
@@ -166,7 +171,7 @@ def seal(release, base, counts=None):
     return manifest['counts']
 
 
-def package(release=DEFAULT_RELEASE, base=DEFAULT_BASE, date='2026-12-07', skill_version='1.5.0', seal_only=False):
+def package(release=DEFAULT_RELEASE, base=DEFAULT_BASE, date='2026-12-19', skill_version='1.6.0', seal_only=False):
     release, base = paths(release, base)
     require_owned_release(release,base,date)
     if seal_only: return seal(release, base)
@@ -243,7 +248,7 @@ def package(release=DEFAULT_RELEASE, base=DEFAULT_BASE, date='2026-12-07', skill
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--release', default=DEFAULT_RELEASE); parser.add_argument('--base', default=DEFAULT_BASE)
-    parser.add_argument('--date', default='2026-12-07'); parser.add_argument('--skill-version', default='1.5.0')
+    parser.add_argument('--date', default='2026-12-19'); parser.add_argument('--skill-version', default='1.6.0')
     parser.add_argument('--seal-only', action='store_true'); args = parser.parse_args()
     print(json.dumps(package(args.release, args.base, args.date, args.skill_version, args.seal_only), indent=2))
 

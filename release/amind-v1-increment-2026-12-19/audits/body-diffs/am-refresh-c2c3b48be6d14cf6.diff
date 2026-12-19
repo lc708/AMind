@@ -1,0 +1,38 @@
+--- nuwa1804-unit-bd5fac8468cc8eeb55e6
+
++++ am-refresh-c2c3b48be6d14cf6
+
+@@ -1,5 +1,3 @@
+
+-Models & pricingLifecycle and reference
+-
+ # Model deprecations
+ 
+ See which Claude models are active, deprecated, or retired, and find retirement dates and recommended replacements for models and API parameters.
+@@ -120,7 +118,7 @@
+
+ 
+ To migrate, see Migrating from Claude Opus 4.5 or earlier in the Claude Opus 5.5 migration guide.
+ 
+-If you use a platform other than the Claude API, see Overview for which dates apply. For what to change, see Migrating to replacements.
++If you use a platform other than the Claude API, see which retirement dates apply.
+ 
+ ### 2026-09-30: Claude Sonnet 4.5 model
+ 
+@@ -137,7 +135,7 @@
+
+ 
+ To migrate, see Migrating from Claude Sonnet 4.5 or earlier in the Claude Sonnet 5.5 migration guide.
+ 
+-If you use a platform other than the Claude API, see Overview for which dates apply.
++If you use a platform other than the Claude API, see which retirement dates apply.
+ 
+ ### 2026-06-05: Claude Opus 4.1 model
+ 
+@@ -260,3 +258,5 @@
+
+ For migration steps, see Migration guides.
+ 
+ Was this page helpful?
++
++Discuss with ClaudeOpen as Markdown

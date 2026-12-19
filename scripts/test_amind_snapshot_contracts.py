@@ -381,6 +381,15 @@ class CheckpointCommitContracts(unittest.TestCase):
                 self.assertEqual(state['last_success_at'], self.old_date)
                 self.assertEqual(state['status'], expected)
 
+    def test_failed_static_request_keeps_previous_checkpoint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            obj, _ = self.fixture(Path(tmp), discovery=False, method='seed')
+            snapshot.putrows(obj.release / 'audits/source-fetches.jsonl', [
+                {'source_id':'source','check':'static entry point','ok':False,'http_status':404}])
+            state = self.commit(obj)
+            self.assertEqual(state['last_success_at'], self.old_date)
+            self.assertEqual(state['status'], 'failed_discovery')
+
 
 if __name__ == '__main__':
     unittest.main()

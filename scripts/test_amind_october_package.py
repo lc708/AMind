@@ -46,14 +46,19 @@ class OctoberPackageTests(unittest.TestCase):
             self.assertFalse(self.status(row)['eligible'])
 
     def test_every_captured_future_policy_edition_stays_inactive_until_november(self):
-        sources=self.db.execute("SELECT id,canonical FROM sources WHERE canonical LIKE '%/legal/aup' OR canonical LIKE '%/legal/supported-regions'").fetchall()
-        self.assertGreaterEqual(len(sources),2)
+        with gzip.open(ROOT/'release/amind-v1-increment-2026-10-30/data/analysis-units.jsonl.gz','rt') as stream:
+            original = {u['analysis_unit_id'] for u in map(json.loads,stream)
+                        if u['canonical'].endswith(('/legal/aup','/legal/supported-regions'))}
+        self.assertGreaterEqual(len(original),2)
+        sources=self.db.execute("SELECT id,canonical,analysis_unit_id FROM sources WHERE canonical LIKE '%/legal/aup' OR canonical LIKE '%/legal/supported-regions'").fetchall()
+        self.assertLessEqual(original,{s['analysis_unit_id'] for s in sources})
         for source in sources:
             cid=self.db.execute('SELECT claim_id FROM claims WHERE source_id=? LIMIT 1',(source['id'],)).fetchone()[0]
             row=self.row(cid)
             with self.subTest(canonical=source['canonical'],source=source['id']):
                 self.assertFalse(self.status(row)['eligible'])
-                self.assertTrue(self.status(row,'2026-11-12')['eligible'])
+                # The December edition supersedes the November terms on its own effective date.
+                self.assertEqual(self.status(row,'2026-11-12')['eligible'],source['analysis_unit_id'] in original)
 
     def test_jpp_observation_confirms_availability_without_a_publication_day(self):
         source=self.db.execute("SELECT id,published_at FROM sources WHERE canonical LIKE '%/2026/october-update/index.html'").fetchone()
