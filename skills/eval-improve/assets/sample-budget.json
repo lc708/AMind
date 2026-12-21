@@ -1,0 +1,9 @@
+{
+  "tasks": ["format", "exception"],
+  "attempts_per_task": 3,
+  "k": [1, 2, 3],
+  "variants": {
+    "baseline": {"format": ["pass", "fail", "fail"], "exception": ["fail", "pass", "fail"]},
+    "candidate": {"format": ["fail", "pass", "pass"], "exception": ["fail", "pass", "fail"]}
+  }
+}

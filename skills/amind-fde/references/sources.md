@@ -1,6 +1,6 @@
 # 证据路线与归属
 
-独立快照观察于 2026-12-20，共 29 个来源、66 条中文转述。原文权利归各自权利人。使用[离线索引](evidence.json)时，先看出处类型、发言主体和限制，再给结论。索引中的短定位词可在原页搜索。没有发布日期的页面仅报观察日。专题与 AMind 主库各自版本化。
+独立快照观察于 2026-12-21，共 34 个来源、76 条中文转述。原文权利归各自权利人。使用[离线索引](evidence.json)时，先看出处类型、发言主体和限制，再给结论。索引中的短定位词可在原页搜索。没有发布日期的页面仅报观察日。专题与 AMind 主库各自版本化。
 
 ```bash
 python3 scripts/evidence.py --list
@@ -32,3 +32,10 @@ python3 scripts/evidence.py 影子 验收
 ## 查新时防漏
 
 先打开合集逐条枚举文章，核对作者、正文、发布日期和变更。再查 Anthropic 新闻、研究、工程、Claude 客户故事、招聘、公开讲座与访谈原始节目页。检索 Forward/Frontier Deployed、FDE、Applied AI、technical deployment lead 和文中署名，兼查不含缩写的交付案例。职位用招聘编号核对，标题空格差异和地区变体容易误判。不要依赖 sitemap 的 lastmod 或只看标题。去除地区镜像、相关链接误命中、同一节目转载。记录新增、变更、不可核验和排除原因。保留旧 ID，原文改意时另建版本并标明继承关系。动态网页和个人发言无法保证穷尽。
+
+## 12 月 21 日补录
+
+- `taskmix` 连接[多位作者的经济研究](https://arxiv.org/abs/2503.04761)。外部任务分布有助于提出候选场景。选型和收益估算要回到客户样本。
+- `mcpskills` 连接[技能正式发布公告](https://claude.com/changelog/skills-from-mcp-servers-are-generally-available)。当前产品设置另查[客户端说明](https://code.claude.com/docs/en/mcp#mcp-skills-default-change)。
+- `retention`、`modelcard`、`edgecases` 是英国政府政策回应的存档。每条保留原始地址、存档地址和抓取时间。没有依据把信件日期当作网页发布日期。对照今日流程的核对步骤属于 AMind 建议。
+- 新增条目的 `amind_claim_id` 可在主库用 `query.py show <ID> --passage` 核对。三篇存档在主库搜索时使用 `--include-inactive`。本技能仍可单独安装。

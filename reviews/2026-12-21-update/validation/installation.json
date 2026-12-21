@@ -1,0 +1,64 @@
+{
+  "verdict": "PASS",
+  "checked_at": "2026-12-21T14:47:27.055325+08:00",
+  "previous_versions": {
+    "amind": "1.7.0",
+    "amind-fde": "0.2.0",
+    "amind-engineering": "0.6.0",
+    "eval-improve": "0.7.0"
+  },
+  "installed_versions": {
+    "amind": "1.8.0",
+    "amind-fde": "0.3.0",
+    "amind-engineering": "0.7.0",
+    "eval-improve": "0.8.0"
+  },
+  "backup_verified": true,
+  "backup_files_by_sha256": {
+    "amind": 27,
+    "amind-fde": 16,
+    "amind-engineering": 53,
+    "eval-improve": 35
+  },
+  "changes": {
+    "amind": "replace",
+    "amind-fde": "replace",
+    "amind-engineering": "replace",
+    "eval-improve": "replace"
+  },
+  "source_matches_installed_by_sha256": {
+    "amind": 28,
+    "amind-fde": 16,
+    "amind-engineering": 56,
+    "eval-improve": 38
+  },
+  "standalone_verification": "PASS",
+  "outside_checkout_examples": {
+    "knowledge_eligibility": {
+      "nuwa1-claim-bf7856970ebdf68d3fa3dee1": {
+        "2023-11-30": true,
+        "2026-12-21": false
+      },
+      "nuwa1-claim-79a2977907af53ce14b89e62": {
+        "2021-07-07": false,
+        "2021-07-14": true
+      },
+      "nuwa1-claim-619238e0dc13422cbbeb528d": {
+        "2026-12-17": false,
+        "2026-12-18": true
+      }
+    },
+    "field_passages": [
+      "nuwa1-claim-4f2cabb5b322b1c453a9c4f0",
+      "nuwa1-claim-5ea9c1d79353e58f25c344d3",
+      "nuwa1-claim-892be773dbec874178ae3af9"
+    ],
+    "engineering": "evidence_consistent",
+    "evaluation": "complete",
+    "k": [
+      1,
+      2,
+      3
+    ]
+  }
+}

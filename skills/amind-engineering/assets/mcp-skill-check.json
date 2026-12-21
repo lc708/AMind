@@ -1,0 +1,13 @@
+{
+  "as_of": "2026-12-21",
+  "plan": "enterprise",
+  "client_version": "2.1.347",
+  "session": "local_interactive",
+  "sign_in": "/login",
+  "server": "connector",
+  "eligibility": "confirmed",
+  "goal": "keep_off",
+  "connector_policy": "keep_disabled",
+  "disableDirectMcpSkills": true,
+  "observed_skill": "blocked"
+}

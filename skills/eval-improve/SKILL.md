@@ -3,7 +3,7 @@ name: eval-improve
 description: Build or audit evaluations for LLM applications, agents, and skills, then improve quality, cost, or latency through measured iterations. Use for evaluation datasets, grader calibration, prompt or skill optimization, and hillclimbing against a runnable evaluation. Ordinary unit tests and general code review do not require this skill.
 license: Apache-2.0; see LICENSE.txt and references/upstream.md
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
   series: "AMind"
 ---
 
@@ -27,6 +27,8 @@ This is the AMind series' evaluation and improvement skill, adapted from evaluat
 Load only the relevant references. If improvement is requested without a working measurement, build or repair that measurement first. A request for an audit alone does not authorize changes to the application.
 
 For a model or effort change, follow the [field evaluation workflow](references/field-evaluation.md). Check repeated outcomes, missed and false alarms, stale references and whether a benchmark still distinguishes alternatives.
+
+For repeated code generation or other binary tasks, use [sample budgets](references/sample-budget.md) and `scripts/sample_budget.py` to distinguish first-attempt results from pass@k. Keep ordered attempts, including errors. Use the paired runner for decisions about promoting a variant.
 
 ## Establish the contract
 

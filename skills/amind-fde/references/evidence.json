@@ -1,6 +1,6 @@
 {
-  "version": "0.2.0",
-  "observed": "2026-12-20",
+  "version": "0.3.0",
+  "observed": "2026-12-21",
   "sources": [
     {
       "id": "index",
@@ -21,7 +21,7 @@
         {
           "id": "index-01",
           "locator": "Notes from the Field",
-          "summary": "12 月 9 日上次核对有四篇。12 月 20 日复查共五篇，包括 12 月 14 日新增的企业智能体基础设施文章。"
+          "summary": "12 月 9 日核对时有四篇。12 月 21 日复查共五篇，包括 12 月 14 日新增的企业智能体基础设施文章。"
         }
       ]
     },
@@ -936,6 +936,170 @@
           "summary": "在研究所述受控任务中，更大团队的主要收益体现为加快完成。跨业务使用时还要计入资源投入。"
         }
       ]
+    },
+    {
+      "id": "mcpskills",
+      "title": "Skills from MCP servers are now generally available",
+      "url": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available",
+      "date": "2026-12-18",
+      "kind": "release",
+      "author": "Anthropic",
+      "topics": [
+        "MCP",
+        "技能",
+        "连接器",
+        "插件",
+        "组织设置",
+        "变更",
+        "默认值",
+        "启用",
+        "技能交付"
+      ],
+      "limit": "公告只说明产品默认值。应另查登录方式、会话、客户端和管理员策略。",
+      "claims": [
+        {
+          "id": "mcpskills-01",
+          "locator": "alongside its tools",
+          "summary": "MCP 服务器除了工具，还可提供处理任务的技能说明。工具调用与技能加载要分别验收。",
+          "amind_claim_id": "nuwa1-claim-4f2cabb5b322b1c453a9c4f0"
+        },
+        {
+          "id": "mcpskills-02",
+          "locator": "off by default",
+          "summary": "按 12 月 18 日公告，Team 和 Enterprise 当前默认关闭，可由组织开启。",
+          "amind_claim_id": "nuwa1-claim-5ea9c1d79353e58f25c344d3"
+        },
+        {
+          "id": "mcpskills-03",
+          "locator": "eligible Team and Enterprise",
+          "summary": "公告计划于 2027 年 1 月 21 日为符合条件的 Team 和 Enterprise 成员改变默认值。届时需重新确认。",
+          "amind_claim_id": "nuwa1-claim-892be773dbec874178ae3af9"
+        }
+      ]
+    },
+    {
+      "id": "taskmix",
+      "title": "Which Economic Tasks are Performed with AI? Evidence from Millions of Claude Conversations",
+      "url": "https://arxiv.org/abs/2503.04761",
+      "date": "2025-02-11",
+      "kind": "research",
+      "author": "Kunal Handa 等合著，含 Jared Kaplan",
+      "topics": [
+        "任务分布",
+        "场景筛选",
+        "平台",
+        "经济",
+        "代表性",
+        "样本",
+        "客户收益"
+      ],
+      "limit": "研究只观察一个平台。无法直接推导某个客户的任务分布、节省工时或投资回报。",
+      "claims": [
+        {
+          "id": "taskmix-01",
+          "locator": "over four million",
+          "summary": "论文通过超过四百万次 Claude.ai 对话观察任务与职业分布。",
+          "amind_claim_id": "nuwa1-claim-62fb2a17ab21898137e4e24e"
+        },
+        {
+          "id": "taskmix-02",
+          "locator": "on a single platform",
+          "summary": "样本来自单一平台。将外部高频任务列为调研候选，再用客户实际工单核实。",
+          "amind_claim_id": "nuwa1-claim-cee683843db5ae3080c3e17b"
+        }
+      ]
+    },
+    {
+      "id": "retention",
+      "title": "Data input controls and audit",
+      "url": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/data-input-controls-and-audit",
+      "date": null,
+      "kind": "archive",
+      "author": "Anthropic",
+      "topics": [
+        "留存",
+        "期限",
+        "协议",
+        "企业",
+        "客户",
+        "数据治理"
+      ],
+      "limit": "2023 年英国政策回应存档。仅用来追溯当时的做法。现行要求须查客户协议、产品和地区适用条款。",
+      "claims": [
+        {
+          "id": "retention-01",
+          "locator": "specific services agreements",
+          "summary": "历史答复将企业客户的数据留存期限指向具体服务协议。",
+          "amind_claim_id": "nuwa1-claim-bf7856970ebdf68d3fa3dee1"
+        }
+      ],
+      "archive_url": "https://web.archive.org/web/20231129213701id_/https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/data-input-controls-and-audit",
+      "archived_at": "2023-11-29T21:37:01+00:00"
+    },
+    {
+      "id": "modelcard",
+      "title": "Model reporting and information sharing",
+      "url": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/model-reporting-and-information-sharing",
+      "date": null,
+      "kind": "archive",
+      "author": "Anthropic",
+      "topics": [
+        "模型卡",
+        "适用性",
+        "局限",
+        "性能",
+        "交接",
+        "评审"
+      ],
+      "limit": "2023 年英国政策回应存档。仅用来追溯当时的做法。现行要求须查客户协议、产品和地区适用条款。",
+      "claims": [
+        {
+          "id": "modelcard-01",
+          "locator": "intended purpose and limitations",
+          "summary": "历史答复提及用模型卡说明用途、限制、训练数据与性能。",
+          "amind_claim_id": "nuwa1-claim-43041e588c20e4d88f1bac8b"
+        },
+        {
+          "id": "modelcard-02",
+          "locator": "suitability for a particular use",
+          "summary": "披露有助于审查具体用途的适用性。验收时仍需对应客户自己的流程证据。",
+          "amind_claim_id": "nuwa1-claim-bbb20b4fea2ab59d9f898e62"
+        }
+      ],
+      "archive_url": "https://web.archive.org/web/20231129212350id_/https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/model-reporting-and-information-sharing",
+      "archived_at": "2023-11-29T21:23:50+00:00"
+    },
+    {
+      "id": "edgecases",
+      "title": "Preventing and monitoring model misuse",
+      "url": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/preventing-and-monitoring-model-misuse",
+      "date": null,
+      "kind": "archive",
+      "author": "Anthropic",
+      "topics": [
+        "边界案例",
+        "人工复核",
+        "例外",
+        "升级",
+        "审计"
+      ],
+      "limit": "2023 年英国政策回应存档。仅用来追溯当时的做法。现行要求须查客户协议、产品和地区适用条款。",
+      "claims": [
+        {
+          "id": "edgecases-01",
+          "locator": "queue human reviews",
+          "summary": "当时的流程把边界案例送交人工复核，也用人工复核检查自动系统。",
+          "amind_claim_id": "nuwa1-claim-74b9df1f567f2c15c1edf5c3"
+        },
+        {
+          "id": "edgecases-02",
+          "locator": "automated actions and reviews",
+          "summary": "旧流程根据监测指标和规则触发自动处理或复核。客户阈值要单独验证。",
+          "amind_claim_id": "nuwa1-claim-870200801e084f1b65a99b4d"
+        }
+      ],
+      "archive_url": "https://web.archive.org/web/20231129214127id_/https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/preventing-and-monitoring-model-misuse",
+      "archived_at": "2023-11-29T21:41:27+00:00"
     }
   ]
 }

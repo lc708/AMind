@@ -1,5 +1,9 @@
 # Provenance and adaptation
 
+## December 21 review · 0.8.0
+
+The same seven upstream evaluation files and full 117-file inventory were checked against the December 4 tree. [Sample budgets](sample-budget.md) applies the joint [code generation paper](https://arxiv.org/abs/2107.03374v2) and [BIG-bench](https://arxiv.org/abs/2206.04615v3) to local evaluation records. This helper is an AMind implementation. No live target or judge was run.
+
 ## December 20 review · 0.7.0
 
 The current [evaluation sources](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/shared/evals) were checked on December 20. All seven files belong to the same December 4 tree reviewed on December 7. Five changed relative to the October engineering inventory. The lite reporter remains byte-identical. The scripts for complete-pair final-request comparison and within-case variation are locally authored.

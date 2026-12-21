@@ -100,6 +100,10 @@ def verify(release=DEFAULT_RELEASE, base=DEFAULT_BASE, *, require_current=True):
             for chunk in iter(lambda:h.read(1024*1024),b''):digest.update(chunk)
         require(digest.hexdigest()==record['raw_sha256'],f'raw capture hash: {record_path.name}')
         checked_raw.add(raw_path)
+    if release.name == 'amind-v1-increment-2026-12-21':
+        from amind_source_recovery import recovery_report
+        expected=json.loads((release/'audits/source-recovery.json').read_text())
+        require(recovery_report(release,base)==expected, 'source recovery audit drift')
     new_units=rows(release/'delta/analysis-units.jsonl.gz')
     for unit in new_units:
         bound=[records[rid] for rid in unit['source_seed_record_ids'] if rid in records]

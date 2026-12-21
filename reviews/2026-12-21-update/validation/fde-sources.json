@@ -1,0 +1,420 @@
+{
+  "timezone": "Asia/Singapore",
+  "observed": "2026-12-21",
+  "captures": {
+    "index": {
+      "url": "https://claude.com/resources/collections/notes-from-the-field",
+      "final_url": "https://claude.com/resources/collections/notes-from-the-field",
+      "observed_at": "2026-12-21T06:06:11.058Z",
+      "bytes": 551600,
+      "html_sha256": "bee75c5f90e8e5897eef1d6f76ef9174750d0c133df0dd38d64ecac08bcc8a54"
+    },
+    "agents": {
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "final_url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "observed_at": "2026-12-21T06:19:50.656Z",
+      "bytes": 671914,
+      "html_sha256": "1d02c227e29cac953be4765ee973ca3b7100abe2b860a3940dfec397bfc207e3"
+    },
+    "modern": {
+      "url": "https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects",
+      "final_url": "https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects",
+      "observed_at": "2026-12-21T06:19:50.502Z",
+      "bytes": 585191,
+      "html_sha256": "9d97e66dd6d41f467888cf663cf7368b48e487222942f5f414d9a86b66858fa3"
+    },
+    "fold": {
+      "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "final_url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "observed_at": "2026-12-21T06:19:53.316Z",
+      "bytes": 562015,
+      "html_sha256": "59f53a718b6610feda5c1ff1911bff5beb6a6f11d62f1480333799fa6b1be3a9"
+    },
+    "always": {
+      "url": "https://claude.com/resources/articles/building-always-on-agents",
+      "final_url": "https://claude.com/resources/articles/building-always-on-agents",
+      "observed_at": "2026-12-21T06:19:51.754Z",
+      "bytes": 566180,
+      "html_sha256": "4fae2809ad16cc81c4e346387a4a3bfd8dfd4c9f041cbf13d74cd13e6063eab2"
+    },
+    "academy": {
+      "url": "https://www.anthropic.com/news/claude-frontier-academy",
+      "final_url": "https://www.anthropic.com/news/claude-frontier-academy",
+      "observed_at": "2026-12-21T06:19:49.943Z",
+      "bytes": 160967,
+      "html_sha256": "2342f4200b1deedbcf0553c3ef8686e55ed9cce6fc4fb7d394b450d4bf3440dc"
+    },
+    "job": {
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5497409008",
+      "final_url": "https://job-boards.greenhouse.io/anthropic/jobs/5497409008",
+      "observed_at": "2026-12-21T06:19:54.256Z",
+      "bytes": 81559,
+      "html_sha256": "6bafe420cd2e68403c272a2c8a80358d6152fc878870821cf66fc28a17f19eae",
+      "in_observed_listing": true
+    },
+    "staff": {
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5449229008",
+      "final_url": "https://job-boards.greenhouse.io/anthropic/jobs/5449229008",
+      "observed_at": "2026-12-21T06:19:54.095Z",
+      "bytes": 102383,
+      "html_sha256": "de1b66d4d3db3c7a7df9b54e3866f0dff5b9d17bbd8eb8ca888502275ba4f2de",
+      "in_observed_listing": true
+    },
+    "episode": {
+      "url": "https://www.buzzsprout.com/90361/episodes/19741274-anthropic-member-of-technical-staff-on-leading-forward-deployed-engineers-turning-down-2x-pay-and-why-leaders-are-becoming-ics-again-amandeep-khurana-e310",
+      "final_url": "https://www.buzzsprout.com/90361/episodes/19741274-anthropic-member-of-technical-staff-on-leading-forward-deployed-engineers-turning-down-2x-pay-and-why-leaders-are-becoming-ics-again-amandeep-khurana-e310",
+      "observed_at": "2026-12-21T06:19:55.575Z",
+      "bytes": 195363,
+      "html_sha256": "c15a4980e39ea0fc7eabc2d06bda26c1a96a5d067429550bc0bce80d804933db"
+    },
+    "primer": {
+      "url": "https://fdepod.substack.com/p/test",
+      "final_url": "https://fdepod.substack.com/p/test",
+      "observed_at": "2026-12-21T06:19:54.693Z",
+      "bytes": 153380,
+      "html_sha256": "bf22d60f10c1ca2a4d460e9a4f04fb9123b1e3d3ba92c62ea2d887b61f8b0454"
+    },
+    "talk": {
+      "url": "https://www.ai.engineer/talks/KwhgfwOSToQ-forward-deployed-engineering-101",
+      "final_url": "https://ai.engineer/talks/KwhgfwOSToQ-forward-deployed-engineering-101",
+      "observed_at": "2026-12-21T06:19:59.030Z",
+      "bytes": 102825,
+      "html_sha256": "b67bd19d7c4d04f3c6fc6a4e4e98fe045b0ab0b1f64c5bfc71f9d9720043dbfc"
+    },
+    "kevin": {
+      "url": "https://zkevinbai.com/",
+      "final_url": "https://zkevinbai.com/",
+      "observed_at": "2026-12-21T06:19:57.339Z",
+      "bytes": 115793,
+      "html_sha256": "19a4fa32cc08f14ecdf85a133386d58c22fb9d0e8462113e82cc60460b764cc1"
+    },
+    "dxc": {
+      "url": "https://www.anthropic.com/news/dxc-anthropic-alliance",
+      "final_url": "https://www.anthropic.com/news/dxc-anthropic-alliance",
+      "observed_at": "2026-12-21T06:19:55.154Z",
+      "bytes": 146932,
+      "html_sha256": "541e24acfb037470ea083197003f6eb8a4b4fdc748c73ce41ca0d8dfa3397171"
+    },
+    "acc": {
+      "url": "https://www.anthropic.com/news/anthropic-accenture-partnership",
+      "final_url": "https://www.anthropic.com/news/anthropic-accenture-partnership",
+      "observed_at": "2026-12-21T06:19:57.733Z",
+      "bytes": 156720,
+      "html_sha256": "e79c00a68f72bbcf3fd0d82e12bf2bb99932c80e7605ced664fedecff4d577c1"
+    },
+    "ust": {
+      "url": "https://www.anthropic.com/news/ust-claude",
+      "final_url": "https://www.anthropic.com/news/ust-claude",
+      "observed_at": "2026-12-21T06:19:56.210Z",
+      "bytes": 151513,
+      "html_sha256": "afa0f183f7cb9fb5bf85670b313715789f6cb16c6a86d1e75342c16218901d3b"
+    },
+    "cert": {
+      "url": "https://claude.com/resources/articles/four-role-based-claude-certifications",
+      "final_url": "https://claude.com/resources/articles/four-role-based-claude-certifications",
+      "observed_at": "2026-12-21T06:19:56.881Z",
+      "bytes": 511604,
+      "html_sha256": "9c84e23e88476ea528a30a28d5e2f3308ba22da8cb3509889bde8afaa0f28ebd"
+    },
+    "hcl": {
+      "url": "https://claude.com/resources/articles/hcltech-joins-claude-partner-network",
+      "final_url": "https://claude.com/resources/articles/hcltech-joins-claude-partner-network",
+      "observed_at": "2026-12-21T06:19:58.286Z",
+      "bytes": 484708,
+      "html_sha256": "c3353865955c1f101ac189be8b2faca25633d5fe6596a90e2a951d41008c8c0d"
+    },
+    "services": {
+      "url": "https://www.anthropic.com/news/enterprise-ai-services-company",
+      "final_url": "https://www.anthropic.com/news/enterprise-ai-services-company",
+      "observed_at": "2026-12-21T06:19:58.295Z",
+      "bytes": 143426,
+      "html_sha256": "bd497c76c93e2c42c4b21e9aee436f389c2285fbc35d47ece85cdf1cd447a2af"
+    },
+    "curative": {
+      "url": "https://claude.com/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude",
+      "final_url": "https://claude.com/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude",
+      "observed_at": "2026-12-21T06:19:59.091Z",
+      "bytes": 521644,
+      "html_sha256": "cc308b6737608079d86bca04184a562f3afb7bc87d8258cc60c8676d9eb7ab73"
+    },
+    "work": {
+      "url": "https://www.anthropic.com/research/working-with-ai",
+      "final_url": "https://www.anthropic.com/research/working-with-ai",
+      "observed_at": "2026-12-21T06:19:58.629Z",
+      "bytes": 291299,
+      "html_sha256": "8285f3c093adb9e9272e66ae8d89653ebd129654b84efffa18ed1cd163600957"
+    },
+    "build": {
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "final_url": "https://www.anthropic.com/research/building-effective-agents",
+      "observed_at": "2026-12-21T06:20:02.257Z",
+      "bytes": 226758,
+      "html_sha256": "8fcd7f1611c1e373440093ed5dc1b4be22c8ea63c5f4939b6cba0abf398a3a38"
+    },
+    "evals": {
+      "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "final_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "observed_at": "2026-12-21T06:19:59.796Z",
+      "bytes": 316497,
+      "html_sha256": "73d1cf5bf153df0abb854e79dc777b2d49a10793a7d80a7f88b45a0b83eebe10"
+    },
+    "infra": {
+      "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+      "final_url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+      "observed_at": "2026-12-21T06:20:00.510Z",
+      "bytes": 585886,
+      "html_sha256": "22d724b34348fbf46506b0988f0c831761b7c895fcfc519a56852131653c93ac"
+    },
+    "six": {
+      "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models",
+      "final_url": "https://claude.com/resources/articles/how-teams-evaluate-new-models",
+      "observed_at": "2026-12-21T06:20:01.407Z",
+      "bytes": 587657,
+      "html_sha256": "cfe3b948e51db1450953ec921dd7287f5b46a4cfb83ad47c1dd46d17c9174f5c"
+    },
+    "cresta": {
+      "url": "https://claude.com/resources/articles/how-cresta-turned-cx-expertise-into-an-agent-builder-on-the-claude-agent-sdk",
+      "final_url": "https://claude.com/resources/articles/how-cresta-turned-cx-expertise-into-an-agent-builder-on-the-claude-agent-sdk",
+      "observed_at": "2026-12-21T06:20:01.121Z",
+      "bytes": 539748,
+      "html_sha256": "4580688c680e35b9445b858d5fc20b63c168773a85a290e0f38bddc25dc868b8"
+    },
+    "network": {
+      "url": "https://www.anthropic.com/news/claude-partner-network",
+      "final_url": "https://www.anthropic.com/news/claude-partner-network",
+      "observed_at": "2026-12-21T06:20:00.434Z",
+      "bytes": 153130,
+      "html_sha256": "047e5704c06bd4aaebd223f4e946f75ce0b8177da0c3d0e1b2bdf93260af257e"
+    },
+    "usrole": {
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5302966008",
+      "final_url": "https://job-boards.greenhouse.io/anthropic/jobs/5302966008",
+      "observed_at": "2026-12-21T06:20:01.358Z",
+      "bytes": 99872,
+      "html_sha256": "d95780371c5cfbea06b821d4d8e562bb14346e6a5714e8fa75a419489aa9c104",
+      "in_observed_listing": true
+    },
+    "manager": {
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5099753008",
+      "final_url": "https://job-boards.greenhouse.io/anthropic/jobs/5099753008",
+      "observed_at": "2026-12-21T06:20:01.365Z",
+      "bytes": 103022,
+      "html_sha256": "594c36d303ed41874cd240c4d760284d0b2a6524393aa9fad911da8d35da0f9d",
+      "in_observed_listing": true
+    },
+    "scaling": {
+      "url": "https://www.anthropic.com/institute/scaling-agents",
+      "final_url": "https://www.anthropic.com/institute/scaling-agents",
+      "observed_at": "2026-12-21T06:20:02.385Z",
+      "bytes": 834479,
+      "html_sha256": "332ce0b3e80ee2e72f7581f351470dd9f80f60cc9aae9f1642dad882f22095b3"
+    },
+    "mcpskills": {
+      "url": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available",
+      "final_url": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available",
+      "observed_at": "2026-12-21T06:10:45.596Z",
+      "bytes": 368637,
+      "html_sha256": "8b273c78cb56dc0819768765d62940dfe09f71129d96c7795d0103efbcfde703"
+    },
+    "taskmix": {
+      "url": "https://arxiv.org/abs/2503.04761",
+      "final_url": "https://arxiv.org/abs/2503.04761",
+      "observed_at": "2026-12-21T06:13:59.306Z",
+      "bytes": 44220,
+      "html_sha256": "40dd2648d35d3997e49d0b6b2af7b3c8cb9bf03cab49bcd79ed1268e60f0e0ea",
+      "representation": "arxiv_author_abstract"
+    },
+    "retention": {
+      "url": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/data-input-controls-and-audit",
+      "final_url": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/data-input-controls-and-audit",
+      "observed_at": "2023-11-29T21:37:01+00:00",
+      "bytes": 22409,
+      "html_sha256": "d5f0c60942cf0e202d0fd436ff29baaee16953378c4dd33be36b59f1121a2c3a",
+      "archive_url": "https://web.archive.org/web/20231129213701id_/https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/data-input-controls-and-audit",
+      "representation": "archived_http_body"
+    },
+    "modelcard": {
+      "url": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/model-reporting-and-information-sharing",
+      "final_url": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/model-reporting-and-information-sharing",
+      "observed_at": "2023-11-29T21:23:50+00:00",
+      "bytes": 19555,
+      "html_sha256": "26b59febf51431b4fde3befa26f5af549334c0279751e67391e329bfa3b6557a",
+      "archive_url": "https://web.archive.org/web/20231129212350id_/https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/model-reporting-and-information-sharing",
+      "representation": "archived_http_body"
+    },
+    "edgecases": {
+      "url": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/preventing-and-monitoring-model-misuse",
+      "final_url": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/preventing-and-monitoring-model-misuse",
+      "observed_at": "2023-11-29T21:41:27+00:00",
+      "bytes": 19823,
+      "html_sha256": "3c337f1e92448c0e37e02d878b759a9486a197e90a445ccdf0dc37a8fac1a451",
+      "archive_url": "https://web.archive.org/web/20231129214127id_/https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/preventing-and-monitoring-model-misuse",
+      "representation": "archived_http_body"
+    }
+  },
+  "verified_locators": {
+    "index-01": "Notes from the Field",
+    "agents-01": "01 Prioritize",
+    "agents-02": "02 Discover",
+    "agents-03": "03 Design",
+    "agents-04": "04 Design",
+    "agents-05": "05 Design",
+    "agents-06": "06 Build",
+    "agents-07": "07 Create",
+    "agents-08": "08 Hillclimb",
+    "agents-09": "09 Set",
+    "agents-10": "10 Run",
+    "agents-11": "11 Finalize",
+    "agents-12": "12 Plan",
+    "agents-13": "13 Maintain",
+    "modern-01": "Define the certificate",
+    "modern-02": "Set the promotion policy",
+    "fold-01": "progressive disclosure",
+    "fold-02": "context bloat",
+    "always-01": "The core primitives",
+    "always-02": "Deferred tool calls",
+    "academy-01": "Frontier Deployed Engineer Residency",
+    "academy-02": "Steve Corfield",
+    "academy-03": "12-week residency",
+    "academy-04": "Ram Ramalingam",
+    "academy-05": "by the end of 2027",
+    "job-01": "Key responsibilities",
+    "staff-01": "Responsibilities",
+    "episode-01": "00:09:33",
+    "episode-02": "00:13:32",
+    "primer-01": "One Role",
+    "talk-01": "Match the product",
+    "talk-02": "Let field work",
+    "kevin-01": "Member of Technical Staff",
+    "dxc-01": "For its FDE program",
+    "dxc-02": "Paul Smith",
+    "acc-01": "reinvention deployed",
+    "ust-01": "forward-deployed engineers",
+    "cert-01": "EPAM",
+    "hcl-01": "forward-deployed engineers",
+    "services-01": "a small team",
+    "curative-01": "Gwen:",
+    "work-01": "66 interviews",
+    "work-02": "Reorganizing around AI",
+    "build-01": "When (and when not)",
+    "evals-01": "calibrated with human experts",
+    "infra-01": "Backend access and capacity",
+    "infra-02": "A test case schema and data intake",
+    "infra-03": "An MCP gateway",
+    "infra-04": "An agent runtime",
+    "infra-05": "An observability platform",
+    "infra-06": "An evaluation harness",
+    "infra-07": "What to request in week one",
+    "infra-08": "When you don't need all of this",
+    "six-01": "Build your eval from real work",
+    "six-02": "Re-test every effort level",
+    "six-03": "Box: repeated runs reveal consistency",
+    "six-04": "Deloitte: count misses and false alarms together",
+    "six-05": "Check the eval, not just the model",
+    "cresta-01": "Conductor started inside Cresta",
+    "cresta-02": "How Cresta evaluates Conductor",
+    "network-01": "dedicated Applied AI engineers",
+    "usrole-01": "Deliver technical artifacts",
+    "manager-01": "Staff and oversee customer engagements",
+    "manager-02": "Build repeatable playbooks",
+    "scaling-01": "Agents are working alongside people",
+    "scaling-02": "How agent teams scale in controlled settings",
+    "mcpskills-01": "alongside its tools",
+    "mcpskills-02": "off by default",
+    "mcpskills-03": "eligible Team and Enterprise",
+    "taskmix-01": "over four million",
+    "taskmix-02": "on a single platform",
+    "retention-01": "specific services agreements",
+    "modelcard-01": "intended purpose and limitations",
+    "modelcard-02": "suitability for a particular use",
+    "edgecases-01": "queue human reviews",
+    "edgecases-02": "automated actions and reviews"
+  },
+  "field_article_paths": [
+    "/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+    "/resources/articles/building-always-on-agents",
+    "/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+    "/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+    "/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects"
+  ],
+  "method": "Live TLS captures and three explicitly dated archived responses. Locators checked in source text. A match does not validate a recommendation. New summaries link to exact AMind evidence.",
+  "role_listing": {
+    "url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs",
+    "final_url": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs",
+    "observed_at": "2026-12-21T06:23:31.419Z",
+    "bytes": 520769,
+    "html_sha256": "2290b96bb06dc832d26c5f0192c3e3b4541628ba1f033ccee2865b5a0be57ca4"
+  },
+  "main_index_links": [
+    {
+      "field_id": "mcpskills-01",
+      "unit_id": "nuwa1804-unit-4a6916af1d4ee9aa18cd",
+      "passage_id": "nuwa1-passage-7ea0d642999ebdb315413880",
+      "claim_id": "nuwa1-claim-4f2cabb5b322b1c453a9c4f0",
+      "locator": "alongside its tools"
+    },
+    {
+      "field_id": "mcpskills-02",
+      "unit_id": "nuwa1804-unit-4a6916af1d4ee9aa18cd",
+      "passage_id": "nuwa1-passage-7ea0d642999ebdb315413880",
+      "claim_id": "nuwa1-claim-5ea9c1d79353e58f25c344d3",
+      "locator": "off by default"
+    },
+    {
+      "field_id": "mcpskills-03",
+      "unit_id": "nuwa1804-unit-4a6916af1d4ee9aa18cd",
+      "passage_id": "nuwa1-passage-7ea0d642999ebdb315413880",
+      "claim_id": "nuwa1-claim-892be773dbec874178ae3af9",
+      "locator": "eligible Team and Enterprise"
+    },
+    {
+      "field_id": "taskmix-01",
+      "unit_id": "nuwa1804-unit-02d39b61d48e9435be83",
+      "passage_id": "nuwa1-passage-6096e43e3de3bb6f44f964c3",
+      "claim_id": "nuwa1-claim-62fb2a17ab21898137e4e24e",
+      "locator": "over four million"
+    },
+    {
+      "field_id": "taskmix-02",
+      "unit_id": "nuwa1804-unit-02d39b61d48e9435be83",
+      "passage_id": "nuwa1-passage-6096e43e3de3bb6f44f964c3",
+      "claim_id": "nuwa1-claim-cee683843db5ae3080c3e17b",
+      "locator": "on a single platform"
+    },
+    {
+      "field_id": "retention-01",
+      "unit_id": "nuwa1804-unit-d02798685263cc6a61cb",
+      "passage_id": "nuwa1-passage-9e04f07181d0712f7fd99917",
+      "claim_id": "nuwa1-claim-bf7856970ebdf68d3fa3dee1",
+      "locator": "specific services agreements"
+    },
+    {
+      "field_id": "modelcard-01",
+      "unit_id": "nuwa1804-unit-b617d62736def1643488",
+      "passage_id": "nuwa1-passage-5b43de32857f1a802d95b35c",
+      "claim_id": "nuwa1-claim-43041e588c20e4d88f1bac8b",
+      "locator": "intended purpose and limitations"
+    },
+    {
+      "field_id": "modelcard-02",
+      "unit_id": "nuwa1804-unit-b617d62736def1643488",
+      "passage_id": "nuwa1-passage-5b43de32857f1a802d95b35c",
+      "claim_id": "nuwa1-claim-bbb20b4fea2ab59d9f898e62",
+      "locator": "suitability for a particular use"
+    },
+    {
+      "field_id": "edgecases-01",
+      "unit_id": "nuwa1804-unit-21bdf891f892e5b18aee",
+      "passage_id": "nuwa1-passage-01f9893532d92417a7a21d4d",
+      "claim_id": "nuwa1-claim-74b9df1f567f2c15c1edf5c3",
+      "locator": "queue human reviews"
+    },
+    {
+      "field_id": "edgecases-02",
+      "unit_id": "nuwa1804-unit-21bdf891f892e5b18aee",
+      "passage_id": "nuwa1-passage-01f9893532d92417a7a21d4d",
+      "claim_id": "nuwa1-claim-870200801e084f1b65a99b4d",
+      "locator": "automated actions and reviews"
+    }
+  ]
+}

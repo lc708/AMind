@@ -25,9 +25,9 @@
 
 ## 60 秒开始
 
-AMind 包含三个应用技能。[`amind-fde` 0.2.0](skills/amind-fde/SKILL.md) 汇集 29 个来源，帮助团队筛选企业场景、检查试点条件、验收上线和交接。[`amind-engineering` 0.6.0](skills/amind-engineering/SKILL.md) 提供提示词与代理流程审查、迁移、13 个任务模板和会话中断恢复检查。[`eval-improve` 0.7.0](skills/eval-improve/SKILL.md) 检查重复运行时的评分波动，分别比较请求耗时与任务总耗时，并核算成本。三个技能均无需 Claude，目标应用也无需使用 Codex。安装和中文用例见[系列说明](AMIND-SERIES.md)，补录范围和测试见[12 月 20 日更新报告](reviews/2026-12-20-skills/report.zh-CN.md)。知识主库单独记录资料截止日期。
+AMind 包含三个可独立安装的应用技能。[amind-fde 0.3.0](skills/amind-fde/SKILL.md) 用 34 个来源、76 条证据定位支持企业场景筛选、试点验收和交接。[amind-engineering 0.7.0](skills/amind-engineering/SKILL.md) 提供 13 个任务模板，新增 MCP 服务器技能配置检查。[eval-improve 0.8.0](skills/eval-improve/SKILL.md) 比较不同采样预算下的成功率，单独报告缺失样本、耗时和费用。详见[安装与使用](AMIND-SERIES.md)。
 
-AMind **1.7.0** 的公开资料观察截至 **2026-12-20**（新加坡时间）。本轮补入 9 项历史资料和 3 份修订版，涵盖 FDE 岗位职责、学院合作方署名和产品发布说明。详见[中文更新报告](release/amind-v1-increment-2026-12-20/reports/update.zh-CN.md)、[逐条来源清单](release/amind-v1-increment-2026-12-20/reports/source-inventory.zh-CN.md)及[12 月 19 日历史快照](release/amind-v1-increment-2026-12-19/reports/update.zh-CN.md)。总量、哈希与观察时间以 [manifest](skills/amind/data/manifest.json)、`summary` 和 `stats` 为准。97 个入口中，8 个未能完整复核。
+AMind **1.8.0** 的公开资料观察截至 **2026-12-21**（新加坡时间）。本次补入 26 个分析单元，包括英国历史政策回应、Dario 署名信、Kaplan 相关论文与讲义以及 MCP 发布说明。97 个入口中 89 个直接核验通过，其余 8 个保留原检查点。详见[更新报告](release/amind-v1-increment-2026-12-21/reports/update.zh-CN.md)、[逐条来源清单](release/amind-v1-increment-2026-12-21/reports/source-inventory.zh-CN.md)和[上次快照](release/amind-v1-increment-2026-12-20/manifest.json)。数量与截止时间以 [manifest](skills/amind/data/manifest.json)、`summary` 和 `stats` 为准。
 
 先安装 [Git LFS](https://git-lfs.com/)，再获取完整知识索引：
 
@@ -178,7 +178,7 @@ python3 -B release/amind-v1/amind.py search "model welfare" --limit 5
 python3 -B release/amind-v1/amind.py show nuwa1-claim-f169332e5fa3d349672a254d
 ```
 
-以上命令审计的是原始 v1 历史快照。小型高可信评测优先读取 [`representative-evidence-review.jsonl`](release/amind-v1/data/representative-evidence-review.jsonl)。自定义当前检索应选择 [manifest](skills/amind/data/manifest.json) 指向的发布包：目前为 [`atomic-claims.jsonl.gz`](release/amind-v1-increment-2026-12-20/data/atomic-claims.jsonl.gz) 连接 [`analysis-units.jsonl.gz`](release/amind-v1-increment-2026-12-20/data/analysis-units.jsonl.gz)，并应用 manifest 绑定的时效资格与归属过滤，详见[检索规则](skills/amind/references/retrieval.md)；也可以直接使用已实现这些规则的 `query.py`。未经筛选的原始流包含历史与转述内容，不能直接用于回答当前机构立场。
+以上命令审计的是原始 v1 历史快照。小型高可信评测优先读取 [`representative-evidence-review.jsonl`](release/amind-v1/data/representative-evidence-review.jsonl)。自定义当前检索应选择 [manifest](skills/amind/data/manifest.json) 指向的发布包：目前为 [`atomic-claims.jsonl.gz`](release/amind-v1-increment-2026-12-21/data/atomic-claims.jsonl.gz) 连接 [`analysis-units.jsonl.gz`](release/amind-v1-increment-2026-12-21/data/analysis-units.jsonl.gz)，并应用 manifest 绑定的时效资格与归属过滤，详见[检索规则](skills/amind/references/retrieval.md)；也可以直接使用已实现这些规则的 `query.py`。未经筛选的原始流包含历史与转述内容，不能直接用于回答当前机构立场。
 
 ## 跨 Agent 使用
 
@@ -196,7 +196,7 @@ python3 -B scripts/verify_amind_increment.py --historical
 python3 -B scripts/verify_amind_application_skills.py --output .codex-tmp/application-checks.json
 ```
 
-完整 SQLite 索引合并原始 v1 与截至当前 manifest 的各日期增量；54 条 Gold 保留原样，被更正或取代的证据也保留原始身份与段落。每个数据文件都有 SHA-256 和行数清单。`verify_amind_increment.py` 选择当前包的验证器，`--historical` 独立检查 9 月快照。主库和三个配套技能的回归结果见[12 月 20 日验证记录](reviews/2026-12-20-update/validation/final.json)。10 月 19 日基线为 220 项。应用检查使用本地夹具、没有真实模型调用。历史[10 月 18 日新旧对照报告](reviews/2026-10-18-comparison/report.zh-CN.md)记录了所测知识／时效任务和 helper 合同的改善；技能引导的模型工程与评估任务持平。对照共 24 次 CLI 任务执行，覆盖 12 个配对任务，每个任务每版仅运行一次，不能据此声称普遍优于旧版。
+完整 SQLite 索引合并原始 v1 与截至当前 manifest 的各日期增量；54 条 Gold 保留原样，被更正或取代的证据也保留原始身份与段落。每个数据文件都有 SHA-256 和行数清单。`verify_amind_increment.py` 选择当前包的验证器，`--historical` 独立检查 9 月快照。主库和三个配套技能的回归结果见[12 月 21 日验证记录](reviews/2026-12-21-update/validation/final.json)。10 月 19 日基线为 220 项。应用检查使用本地夹具、没有真实模型调用。历史[10 月 18 日新旧对照报告](reviews/2026-10-18-comparison/report.zh-CN.md)记录了所测知识／时效任务和 helper 合同的改善；技能引导的模型工程与评估任务持平。对照共 24 次 CLI 任务执行，覆盖 12 个配对任务，每个任务每版仅运行一次，不能据此声称普遍优于旧版。
 
 工作场景三轮对照经评分语义修正后，工程仅网关出现一次拒绝合同差异，其余工程／评测任务持平；政策题的引用支持有所改善。42 次主执行、6 次确认、评分器修正与工具配置偏差见[工作场景评估报告](reviews/2026-10-19-workplace/report.zh-CN.md)。
 

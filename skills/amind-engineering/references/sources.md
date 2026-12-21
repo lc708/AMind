@@ -1,6 +1,6 @@
 # Provenance and current documentation
 
-Engineering 0.6.0 was checked on 2026-12-20 against [Anthropic's claude-api skill](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api) at `c82f95bc9d46711013adb11f692bcd915f559ce0` (2026-12-04). The upstream SKILL.md digest is `d5907e45353aa67e513b800cc7c68a7f869e254f3a3bbd94e295b459e4fd9118`. The Apache 2.0 license is retained. This is an independent adaptation.
+Engineering 0.7.0 was checked on 2026-12-21 against [Anthropic's claude-api skill](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api) at `c82f95bc9d46711013adb11f692bcd915f559ce0` (2026-12-04). The upstream SKILL.md digest is `d5907e45353aa67e513b800cc7c68a7f869e254f3a3bbd94e295b459e4fd9118`. The Apache 2.0 license is retained. This is an independent adaptation.
 
 The [117-file inventory](upstream-capabilities.json) includes the previously reviewed December files. [Integration review](integration-review.md) covers the new executable checks, provider changes and scope. SDK examples and upstream live probes remain external references. The December 7 comparison saw this same upstream tree.
 
@@ -68,3 +68,7 @@ The October retirement review recorded Evals read-only October 31/shutdown Novem
 ## December 7 review · 0.5.0
 
 [Upstream delta](https://github.com/anthropics/skills/compare/ca45fc496a3436251f191354091d557da31c15b5...c82f95bc9d46711013adb11f692bcd915f559ce0) includes the December 1 and 4 changes. The reviewed claude-api tree now has 117 files. The 96-file capability map was the October implementation baseline. [December workflows](december-methods.md) adapt harness review, latency, version migration, thread recovery, coordinates and tracing. New SDK examples, hosted templates, native probes and model defaults remain external references. Check the deployed provider and version before applying them.
+
+## December 21 evidence
+
+The [MCP skills review](mcp-skills.md) links each rollout decision to the announcement and client guidance. This offline check is local to AMind. The upstream tree and its 117 source files are unchanged. When reporting code generation quality, send the ordered attempts and error states to Eval Improve for [HumanEval-style sampling](https://arxiv.org/abs/2107.03374).

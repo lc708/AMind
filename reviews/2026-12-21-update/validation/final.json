@@ -1,0 +1,126 @@
+{
+  "verdict": "PASS",
+  "checked_at": "2026-12-21T14:47:27.254105+08:00",
+  "timezone": "Asia/Singapore",
+  "observed": "2026-12-21",
+  "observation_completed_at": "2026-12-21T06:19:47.097Z",
+  "release": "amind-v1-increment-2026-12-21",
+  "baseline": "amind-v1-increment-2026-12-20",
+  "versions": {
+    "amind": "1.8.0",
+    "amind-fde": "0.3.0",
+    "amind-engineering": "0.7.0",
+    "eval-improve": "0.8.0"
+  },
+  "counts": {
+    "analysis_units": 1974,
+    "atomic_claims": 181785,
+    "equivalence_components": 189,
+    "new_claims": 388,
+    "new_passages": 121,
+    "new_units": 26,
+    "passages": 25144,
+    "reviewed_kernel_claims": 54
+  },
+  "lifecycle_decisions": 278,
+  "new_human_gold_rows": 0,
+  "tests": {
+    "total": 434,
+    "passed": 434,
+    "failures": 0,
+    "skipped": 0,
+    "knowledge": 173,
+    "applications": 261,
+    "by_suite": {
+      "test_amind_app_skills": 26,
+      "test_amind_behavior_regressions": 42,
+      "test_amind_billing_refresh": 29,
+      "test_amind_capability_kernel": 68,
+      "test_amind_december": 6,
+      "test_amind_december_19": 9,
+      "test_amind_december_20": 14,
+      "test_amind_december_21": 16,
+      "test_amind_december_apps": 20,
+      "test_amind_eval_reporting": 25,
+      "test_amind_fde": 11,
+      "test_amind_increment": 8,
+      "test_amind_october_curation": 28,
+      "test_amind_october_methods": 17,
+      "test_amind_october_package": 8,
+      "test_amind_recovery_apps": 19,
+      "test_amind_refresh": 20,
+      "test_amind_refresh_sources": 9,
+      "test_amind_series_installation": 4,
+      "test_amind_skill": 23,
+      "test_amind_snapshot_contracts": 22,
+      "test_amind_snapshot_package": 10
+    }
+  },
+  "verification": {
+    "current": "PASS",
+    "historical": "PASS",
+    "history_files_unchanged": 5317,
+    "installed": "PASS",
+    "files_matched": 138,
+    "source_files_verified": 117,
+    "release_files_including_manifest": 641,
+    "index_sha256": "4fa21cadfd41cd57aa38f70f830c42790bd5cafec168b8c6dd0a1154468e0103",
+    "local_links_checked": 266,
+    "knowledge_manifest_sha256": "872748c94a097c360a8a29ec259465c0b3fbe67afd38ed6c1a4978d9758bd9b1",
+    "release_manifest_sha256": "6a59b6859f9b8f869acb8951173cc7a035633b720deb306e754a10d1cd6697ce"
+  },
+  "source_coverage": {
+    "archived_bodies": 9,
+    "body_captures": 52,
+    "configured_entry_points": 97,
+    "failed_entry_points": [
+      "anthropic-historical-policy-seeds",
+      "anthropic-notebook-current",
+      "anthropic-notebook-home",
+      "anthropic-notebook-sitemap",
+      "dario-archive",
+      "dario-verified-written-seeds",
+      "jared-kaplan-official-seeds",
+      "jared-kaplan-publications"
+    ],
+    "failed_selected_bodies": 0,
+    "live_captures": 43,
+    "recovery_report": "audits/source-recovery.json",
+    "retained_capture_records": 52,
+    "retained_metadata_only_records": 0,
+    "scope": "Direct discovery failures retain their prior checkpoints. Archived bodies and alternate sources are separately verified. Public article coverage remains bounded."
+  },
+  "field": {
+    "sources": 34,
+    "indexed_sources": 32,
+    "locators": 76,
+    "passage_bound": 74
+  },
+  "recovery": {
+    "entry_points": 8,
+    "distinct_failed_urls": 16,
+    "outcomes": {
+      "anthropic-historical-policy-seeds": "recovered_historical_editions",
+      "anthropic-notebook-current": "partial_public_profile_only",
+      "anthropic-notebook-home": "partial_public_profile_only",
+      "anthropic-notebook-sitemap": "partial_public_profile_only",
+      "dario-archive": "reconciled_home_and_sitemap",
+      "dario-verified-written-seeds": "matched_existing_government_text",
+      "jared-kaplan-official-seeds": "public_reader_metadata_only",
+      "jared-kaplan-publications": "reconciled_selected_ai_works"
+    },
+    "new_quotes_checked": 388
+  },
+  "scope": "Offline regression suites and local retrieval examples. Public captures are recorded in the release. No paid target or judge calls. Incomplete entry points retain prior checkpoints.",
+  "sha256": {
+    "application-checks.json": "60920801422d54cca4e63679f2abc8b85de6fe888c6ca14bb0523a77c3dc7e89",
+    "december-20-snapshot.json": "24e921d31e9c15f0fdefd5a88918462c48a3d7252629d3243b643df716b26015",
+    "fde-2026-12-20.json": "f8280286ae326ea0f7a5dd4d07d4046ce145f135a44b4757703bc604d45b0f20",
+    "fde-sources.json": "5dde705584936e542c8e44f2fbf6c39546a2ccc28a168f6ac92b2d0b2b6f9c30",
+    "installation.json": "cfa8225f89858566e6b8471d62808d0f48300241b0ff5c648bff4ba19d734cf4",
+    "knowledge-checks.json": "fe0d34a17c21f1f6bfb3efc1e861074c81dec45bb181c5ade3562f3ef028d1c9",
+    "knowledge-snapshot.json": "c76205410381ec1b34c2b575a5f70837d78e34f450bc7239a141e6dd333d0430",
+    "september-snapshot.json": "c17da5a3e339a65a0a3831ce9cd50ac698252e82ecd9d20125284f1956fa2398",
+    "v1-snapshot.json": "f9cb56dd880899ab8ac8c9988be431a22c42335db13749aa8fc1e9443b7e9c53"
+  }
+}

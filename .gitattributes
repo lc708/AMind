@@ -19,3 +19,6 @@ release/amind-v1-increment-2026-12-19/audits/body-diffs/*.diff -whitespace
 
 release/amind-v1-increment-2026-12-20/sources/texts/** -whitespace
 release/amind-v1-increment-2026-12-20/audits/body-diffs/*.diff -whitespace
+
+release/amind-v1-increment-2026-12-21/sources/texts/** -whitespace
+release/amind-v1-increment-2026-12-21/audits/body-diffs/*.diff -whitespace

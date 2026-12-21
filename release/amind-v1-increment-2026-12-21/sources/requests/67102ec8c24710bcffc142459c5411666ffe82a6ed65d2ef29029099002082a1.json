@@ -1,0 +1,1 @@
+{"requested_url":"https://www.anthropic.com/responsible-capability-scaling","started_at":"2026-12-21T06:08:14.891Z","ok":false,"transport":"node-fetch-tls-verified","source_representation":"original_http_body","http_status":404,"final_url":"https://www.anthropic.com/responsible-capability-scaling","error":"HTTP 404","completed_at":"2026-12-21T06:08:15.525Z"}

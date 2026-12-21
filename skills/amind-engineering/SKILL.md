@@ -3,7 +3,7 @@ name: amind-engineering
 description: Build and improve LLM applications, agents, prompts, and skills through concrete engineering contracts, executable diagnostics and measured experiments. Use for prompt and harness audits, latency and cost optimization, model or API migration, SDK upgrades, conversation-state migration, agent implementation, and routing evaluation or hillclimbing work to AMind Eval Improve. Use this AMind application skill for engineering work, not for retrieving Anthropic's public positions or ordinary non-AI code changes.
 license: Apache-2.0; see LICENSE.txt and NOTICE.txt
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
   series: "AMind"
 ---
 
@@ -30,6 +30,7 @@ These are workflow names inside a skill, not new CLI commands or API endpoints. 
 | `upgrade` | [SDK/runtime upgrade](references/migration.md#sdk-or-runtime-upgrade) | Verified dependency changes, lockfile and affected call sites |
 | `context-migrate` | [Conversation state](references/context-state.md) | Explicit state ownership and tested continuation/compaction behavior |
 | `agent-build` / build an AI application | [Agent implementation](references/agent-build.md), then the relevant part of [API implementation](references/api-implementation.md) | Runnable application path, tool contracts, verification and operating notes |
+| MCP skill availability or a connector rollout | [MCP skills](references/mcp-skills.md) and `scripts/mcp_skill_audit.py` | Compare policy, release phase and an observed local session before rollout |
 | `agent-onboard` with a URL or template name | [Onboarding](references/onboarding.md), [thirteen templates](references/templates.md) | Committable local configuration, provenance, dry-run plan and offline workflow |
 | Large item populations / phased work | [Staged workflows](references/workflow-recipes.md) | Durable phase journal, recovery, complete coverage and a checked aggregate |
 | Architecture changes, review convergence, independent oversight or handoff audits | [Method diagnostics](references/method-diagnostics.md) | Read-only capture checks, complete paired coverage, regressions, provenance and stopping conditions |

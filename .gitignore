@@ -114,3 +114,10 @@ scripts/*
 !config/amind-refresh-2026-12-20-sources.json
 !scripts/curate_amind_december_20.py
 !scripts/test_amind_december_20.py
+
+# December 21 source recovery and application checks
+!config/amind-refresh-2026-12-21-sources.json
+!scripts/amind_source_recovery.py
+!scripts/curate_amind_december_21.py
+!scripts/test_amind_december_21.py
+!scripts/test_amind_recovery_apps.py

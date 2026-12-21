@@ -272,16 +272,41 @@ class Snapshot(old.Refresh):
             if address.startswith('https://claude.dev/blog/'):
                 original=self.oldby.get(address.replace('https://claude.dev/','https://claude.com/'))
                 if original:self.request(original['canonical'])
+        from amind_source_recovery import archive_bodies, archived_request, academic_article, archived_links
+        archives = archive_bodies(self.release) if any(i.get('archive_sha256') for i in queue) else {}
+
         def one(item):
-            raw,request=self.request(item['url']);record={**item,**request,'record_id':old.sid('am-refresh-',normalize(item['url']),16)}
+            if item.get('archive_sha256'):
+                raw,request=archived_request(archives,item)
+            else:
+                raw,request=self.request(item['url'])
+            record={**item,**request,'record_id':old.sid('am-refresh-',normalize(item['url']),16)}
             if request.get('ok'):
                 try:
-                    if raw.startswith(b'%PDF'):
+                    if item.get('academic_pdf'):
+                        pdf, proof = self.request(item['academic_pdf'])
+                        if not proof.get('ok'):
+                            raise ValueError('missing publication attachment')
+                        e=academic_article(raw,item,pdf)
+                    elif raw.startswith(b'%PDF'):
                         import pymupdf as fitz
                         doc=fitz.open(stream=raw,filetype='pdf')
                         text='\n\n'.join('## Page '+str(i+1)+'\n\n'+'\n\n'.join(re.sub(r'\s+',' ',x[4]).strip() for x in page.get_text('blocks',sort=True) if x[6]==0) for i,page in enumerate(doc))
+                        if item['url'].endswith('/6a3b14a98a781a6b69b9a3c5b65da26a44ecddc6.pdf'):
+                            text=re.sub(r'(?m)^548 Market St[.]([^\n]*)\n\n[\d-]+ anthropic[.]com\n\n','',text)
+                        if item['url'].endswith('/ContemporaryMLforPhysicists.pdf'):
+                            import unicodedata
+                            text=unicodedata.normalize('NFKC',text)
                         e={'title':doc.metadata.get('title',''),'authors':[],'published_at':'','modified_at':'','date_evidence':[],'body_links':[],'text':text,'pages':len(doc),'extractor':'pymupdf-blocks-v1'}
                     else:e=extract_article(raw,request.get('final_url',item['url']))
+                    if item.get('archive_sha256'):
+                        e['text']=e['text'].replace('\u00ad','')
+                        archived_links(e,item.get('archived_attachments',{}),self.oldby)
+                        heading='## '+item['title']
+                        if e['text'].count(heading) != 1:
+                            raise ValueError('missing archived section heading')
+                        e['text']=e['text'][e['text'].index(heading):]
+                        e['extractor']='archived-response-heading-v1'
                     if item.get('publication_month'):
                         if e.get('published_at') or item['publication_month'] not in e['title']:
                             raise ValueError('month-only title evidence missing or contradicted')
@@ -320,14 +345,24 @@ class Snapshot(old.Refresh):
         for r in records:
             for link in r.get('extracted',{}).get('body_links',[]):
                 url=link['url'];host=(urllib.parse.urlsplit(url).hostname or '')
-                if '.pdf' in url.lower() and (host.endswith('anthropic.com') or host=='cdn.sanity.io'):
+                if '.pdf' in url.lower() and (host.endswith('anthropic.com') or host=='cdn.sanity.io' or (link.get('alternate_sha256') and host=='assets.claude.com')):
                     attachments.setdefault(normalize(url),{'url':url,'parent_url':r['url'],'selection_reason':'explicit primary-source PDF attachment','publication_unknown':True})
         already={normalize(r['url']) for r in records}
         todo=[v for k,v in attachments.items() if k not in already]
         with concurrent.futures.ThreadPoolExecutor(min(4,self.a.workers)) as pool:records+=list(pool.map(one,todo))
+        for record in records:
+            for link in record.get('extracted',{}).get('body_links',[]):
+                if link.get('alternate_sha256'):
+                    alternate=next((r for r in records if r['url']==link['url']),None)
+                    if (not alternate or alternate.get('raw_sha256') != link['alternate_sha256']
+                            or not alternate.get('extracted',{}).get('pages')):
+                        raise ValueError('alternate PDF changed or could not be verified')
         failures=[{'url':r['url'],'error':r.get('error') or r.get('extraction_error')} for r in records if not r.get('extracted')]
         summary={'selected_urls':len(queue),'attachment_urls':len(todo),'captured':sum(bool(r.get('ok')) for r in records),'bodies':sum(bool(r.get('extracted')) for r in records),'failed':failures,'completed_at':max(r['completed_at'] for r in records)}
         retained=[json.loads(p.read_text()) for p in (self.sources/'records').glob('*.json')]
+        archived=sum(r.get('source_representation')=='archived_http_body' for r in records)
+        if archived:
+            summary.update(archived_bodies=archived,live_captures=summary['captured']-archived)
         summary.update(retained_capture_records=len(retained),retained_metadata_only_records=sum(
             urllib.parse.urlsplit(r.get('canonical_url') or r['url']).path.startswith('/research/team/') for r in retained),
             record_inventory_scope='selected source URLs and their PDF attachments; prior candidate captures remain in the record inventory, including excluded team navigation')
@@ -343,6 +378,18 @@ class Snapshot(old.Refresh):
         return None
 
     def additional_artifact_ranges(self,unit,text):
+        if unit['canonical'].endswith('/ContemporaryMLforPhysicists.pdf'):
+            # Keep the entire lecture text. Restrict claims to prose on goals,
+            # generalization, datasets and open questions outside the contents.
+            def heading(section):
+                return text.rindex('\n'+section+' ')
+            return [(text.index('## Page 2\n'), heading('1.2'), 'Contents and curve-fitting examples'),
+                    (heading('1.3'), heading('1.6'), 'Optimization equations and architecture examples'),
+                    (text.index('Here are some extremely common datasets:'), heading('1.9'), 'Dataset list, PDF superscripts and MNIST example'),
+                    (heading('1.10'), len(text), 'Probability notation and technical chapters outside the reviewed introductory scope')]
+        if unit['canonical'].endswith('/6a3b14a98a781a6b69b9a3c5b65da26a44ecddc6.pdf'):
+            return [(0,text.index('Dear Governor Newsom:'),'Letter address and routing header'),
+                    (text.rindex('Sincerely,'),len(text),'Signature block')]
         if unit['canonical'].endswith('/a9ceec76a54d28d27affffcdab6faf7c142cd587.pdf'):
             end=text.find('## Page 2\n')
             if end>0:return [(0,end,'Public Benefit Report table of contents; objective summaries are navigation, not achieved facts')]
@@ -517,7 +564,9 @@ class Snapshot(old.Refresh):
         put(self.release/'audits/preparation-audit.json',{'analysis_units':len(units),'passages':len(passages),'publication_partitions':dict(collections.Counter(d.get('publication_partition') for d in decisions if d.get('analysis_unit_id'))),'source_dispositions':dict(collections.Counter(d['disposition'] for d in decisions))})
 
     def review(self):
-        if self.date == '2026-12-20':
+        if self.date == '2026-12-21':
+            import curate_amind_december_21 as curation
+        elif self.date == '2026-12-20':
             import curate_amind_december_20 as curation
         elif self.date == '2026-12-19':
             import curate_amind_december_19 as curation
@@ -589,7 +638,7 @@ class Snapshot(old.Refresh):
                 # shared PDF whose parent_url names a different source.
                 for link in (record or {}).get('extracted',{}).get('body_links',[]):
                     url=link['url'];host=urllib.parse.urlsplit(url).hostname or ''
-                    if '.pdf' in url.lower() and (host.endswith('anthropic.com') or host=='cdn.sanity.io'):
+                    if '.pdf' in url.lower() and (host.endswith('anthropic.com') or host=='cdn.sanity.io' or (link.get('alternate_sha256') and host=='assets.claude.com')):
                         if not resolved(records.get(normalize(url))):unresolved[source_id].append(url)
         for item in rows(self.release/'audits/discovery-decisions.jsonl'):
             if item['disposition']=='not_fetched_candidate_limit':
@@ -620,10 +669,10 @@ class Snapshot(old.Refresh):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('stage',choices=['discover','collect','build','review','commit_checkpoints','all'])
-    p.add_argument('--date',default='2026-12-20');p.add_argument('--since',default='2026-12-19')
-    p.add_argument('--baseline',default='release/amind-v1-increment-2026-12-19')
-    p.add_argument('--release',default='release/amind-v1-increment-2026-12-20')
-    p.add_argument('--seeds',default='config/amind-refresh-2026-12-20-sources.json')
+    p.add_argument('--date',default='2026-12-21');p.add_argument('--since',default='2026-12-20')
+    p.add_argument('--baseline',default='release/amind-v1-increment-2026-12-20')
+    p.add_argument('--release',default='release/amind-v1-increment-2026-12-21')
+    p.add_argument('--seeds',default='config/amind-refresh-2026-12-21-sources.json')
     p.add_argument('--workers',type=int,default=10);p.add_argument('--max-candidates',type=int,default=220)
     p.add_argument('--max-bytes',type=int,default=96*1024*1024);p.add_argument('--retry-failed',action='store_true')
     p.add_argument('--deps',action='append',default=[])

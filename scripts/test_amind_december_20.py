@@ -65,13 +65,19 @@ class December20Package(unittest.TestCase):
                                 self.manifest['source_observation_cutoff'])['eligible']
 
     def test_merged_population_and_history(self):
-        self.assertEqual((self.manifest['skill_version'], self.manifest['source_observation_cutoff']),
-                         ('1.7.0', '2026-12-20'))
-        self.assertEqual(self.manifest['previous_release_id'], BASE.name)
-        self.assertEqual(self.db.execute('SELECT COUNT(*) FROM sources').fetchone()[0], 1948)
-        self.assertEqual(self.db.execute('SELECT COUNT(*) FROM claims').fetchone()[0], 181397)
-        self.assertEqual(len(rows(DATA/'passages.jsonl.gz')), 25023)
-        self.assertEqual(len(self.rules), 254)
+        self.assertGreaterEqual(self.manifest['source_observation_cutoff'],'2026-12-20')
+        frozen = read(BATCH/'manifest.json')
+        self.assertEqual(frozen['base_release_id'], BASE.name)
+        for file, table, key, count in [('analysis-units','sources','analysis_unit_id',1948),
+                                         ('atomic-claims','claims','claim_id',181397)]:
+            with gzip.open(BATCH/'data'/(file+'.jsonl.gz'),'rt') as stream:
+                ids = {json.loads(line)[key] for line in stream}
+            self.assertEqual(len(ids),count)
+            self.assertLessEqual(ids, {r[0] for r in self.db.execute(f'SELECT {key} FROM {table}')})
+        self.assertEqual(len(rows(BATCH/'data/passages.jsonl.gz')), 25023)
+        rules = rows(BATCH/'data/current-status.jsonl')
+        self.assertEqual(len(rules), 254)
+        self.assertEqual(self.rules[:254], rules)
         self.assertEqual(self.rules[:243], rows(BASE/'data/current-status.jsonl'))
         self.assertEqual(len(rows(DATA/'evidence-kernel.jsonl')), 54)
 
@@ -163,7 +169,8 @@ class December20Package(unittest.TestCase):
     def test_companion_locators_and_context_only_references(self):
         coverage = read(BATCH/'audits/field-coverage.json')
         self.assertEqual((coverage['sources'],coverage['indexed_sources'],coverage['passage_bound']),(29,27,64))
-        fde = ROOT/'skills/amind-fde/references/evidence.json'
+        # Replay the exact 0.2.0 input even when the installed field package moves on.
+        fde = ROOT/'reviews/2026-12-21-update/validation/fde-2026-12-20.json'
         self.assertEqual(coverage['evidence_sha256'],hashlib.sha256(fde.read_bytes()).hexdigest())
         locators = {x['id']:compact(x['locator']) for src in read(fde)['sources'] for x in src['claims']}
         self.assertEqual(len(locators),66)
@@ -201,7 +208,7 @@ class December20Package(unittest.TestCase):
 
     def test_targeted_supplements_keep_prior_dates_elsewhere(self):
         existing = {t['theme_id']: t for t in rows(BASE/'data/theme-catalog.jsonl')}
-        for theme in rows(DATA/'theme-catalog.jsonl'):
+        for theme in rows(BATCH/'data/theme-catalog.jsonl'):
             key = theme['theme_id']
             self.assertEqual(theme['count_scope'],BATCH.name)
             if key in plan.SUPPLEMENT_UPDATES:

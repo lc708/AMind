@@ -91,9 +91,13 @@ def main():
             print(f"\n[{s['id']} · {s['kind']} · {s['date'] or '日期未标'}] {s['title']}")
             if not a.list:
                 print(s['author'], s['url'])
+                if s.get('archive_url'):
+                    print('  历史存档', s['archived_at'], s['archive_url'])
                 for c in s['claims']:
                     speaker = f" [{c['speaker']}]" if c.get('speaker') else ''
                     print(f"  {c['id']} 〔{c['locator']}〕{speaker} {c['summary']}")
+                    if c.get('amind_claim_id'):
+                        print('  主库', c['amind_claim_id'])
                 print('  边界  ' + s['limit'])
     return 0 if rows else 1
 

@@ -1,0 +1,286 @@
+{
+  "baseline": "amind-v1-increment-2026-12-20",
+  "original_entry_points": 8,
+  "unique_failed_urls": 16,
+  "direct_attempts": "source-fetches.jsonl",
+  "outcomes": {
+    "anthropic-historical-policy-seeds": {
+      "failed_urls": {
+        "https://www.anthropic.com/data-input-controls-and-audit": 404,
+        "https://www.anthropic.com/identifiers-of-ai-generated-material": 404,
+        "https://www.anthropic.com/model-reporting-and-information-sharing": 404,
+        "https://www.anthropic.com/preventing-and-monitoring-model-misuse": 404,
+        "https://www.anthropic.com/prioritising-research-on-risks-posed-by-ai": 404,
+        "https://www.anthropic.com/red-teaming-and-model-evaluations": 404,
+        "https://www.anthropic.com/reporting-structure-for-vulnerabilities": 404,
+        "https://www.anthropic.com/responsible-capability-scaling": 404,
+        "https://www.anthropic.com/security-controls-including-securing-model-weights": 404,
+        "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response": 404
+      },
+      "direct_requests": 12,
+      "prior_success_preserved": "",
+      "outcome": "recovered_historical_editions",
+      "archived_directory": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response",
+      "responses": {
+        "https://www.anthropic.com/model-reporting-and-information-sharing": {
+          "canonical": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/model-reporting-and-information-sharing",
+          "archive": "https://web.archive.org/web/20231129212350id_/https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/model-reporting-and-information-sharing",
+          "analysis_unit_id": "nuwa1804-unit-b617d62736def1643488"
+        },
+        "https://www.anthropic.com/prioritising-research-on-risks-posed-by-ai": {
+          "canonical": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/prioritising-research-on-risks-posed-by-ai",
+          "archive": "https://web.archive.org/web/20231129213911id_/https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/prioritising-research-on-risks-posed-by-ai",
+          "analysis_unit_id": "nuwa1804-unit-e621fd61644d72fc0407"
+        },
+        "https://www.anthropic.com/identifiers-of-ai-generated-material": {
+          "canonical": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/identifiers-of-ai-generated-material",
+          "archive": "https://web.archive.org/web/20231129222044id_/https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/identifiers-of-ai-generated-material",
+          "analysis_unit_id": "nuwa1804-unit-991c1717180676d61be1"
+        },
+        "https://www.anthropic.com/red-teaming-and-model-evaluations": {
+          "canonical": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/red-teaming-and-model-evaluations",
+          "archive": "https://web.archive.org/web/20231129220704id_/https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/red-teaming-and-model-evaluations",
+          "analysis_unit_id": "nuwa1804-unit-46cc05c94ee8bf2fcef4"
+        },
+        "https://www.anthropic.com/preventing-and-monitoring-model-misuse": {
+          "canonical": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/preventing-and-monitoring-model-misuse",
+          "archive": "https://web.archive.org/web/20231129214127id_/https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/preventing-and-monitoring-model-misuse",
+          "analysis_unit_id": "nuwa1804-unit-21bdf891f892e5b18aee"
+        },
+        "https://www.anthropic.com/security-controls-including-securing-model-weights": {
+          "canonical": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/security-controls-including-securing-model-weights",
+          "archive": "https://web.archive.org/web/20231129221148id_/https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/security-controls-including-securing-model-weights",
+          "analysis_unit_id": "nuwa1804-unit-1e2747de25b74b4c1524"
+        },
+        "https://www.anthropic.com/data-input-controls-and-audit": {
+          "canonical": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/data-input-controls-and-audit",
+          "archive": "https://web.archive.org/web/20231129213701id_/https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/data-input-controls-and-audit",
+          "analysis_unit_id": "nuwa1804-unit-d02798685263cc6a61cb"
+        },
+        "https://www.anthropic.com/responsible-capability-scaling": {
+          "canonical": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/responsible-capability-scaling",
+          "archive": "https://web.archive.org/web/20231129221734id_/https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/responsible-capability-scaling",
+          "analysis_unit_id": "nuwa1804-unit-4a547718604901504285"
+        },
+        "https://www.anthropic.com/reporting-structure-for-vulnerabilities": {
+          "canonical": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/reporting-structure-for-vulnerabilities",
+          "archive": "https://web.archive.org/web/20231129230206id_/https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/reporting-structure-for-vulnerabilities",
+          "analysis_unit_id": "nuwa1804-unit-6ecf807d31a9688cc75a"
+        }
+      },
+      "confirmed_alternate_attachments": {
+        "https://www-files.anthropic.com/production/images/Model-Card-Claude-2.pdf": {
+          "verified_carrier": "https://www-cdn.anthropic.com/bd2a28d2535bfb0494cc8e2a3bf135d2e7523226/Model-Card-Claude-2.pdf",
+          "retained_unit": "nuwa1804-unit-34128639b44f182a5713"
+        },
+        "https://www-files.anthropic.com/production/files/responsible-scaling-policy-1.0.pdf": {
+          "verified_carrier": "https://assets.claude.com/1adf000c8f675958c2ee23805d91aaade1cd4613.pdf",
+          "retained_unit": "nuwa1804-unit-fc13b29dabe148357f9f"
+        }
+      }
+    },
+    "anthropic-notebook-current": {
+      "failed_urls": {
+        "https://notebook.anthropic.com/": "fetch failed"
+      },
+      "direct_requests": 1,
+      "prior_success_preserved": "2026-10-30T08:21:30.959098+00:00",
+      "outcome": "partial_public_profile_only",
+      "public_profile": "https://substack.com/@anthropicnotebook",
+      "author_id": 401156501,
+      "prior_sitemap": [
+        "https://notebook.anthropic.com/about",
+        "https://notebook.anthropic.com/archive"
+      ],
+      "profile_has_posts": false,
+      "limit": "A public account with no visible posts cannot certify the current publication archive or feed."
+    },
+    "anthropic-notebook-home": {
+      "failed_urls": {
+        "https://notebook.anthropic.com/": "fetch failed"
+      },
+      "direct_requests": 1,
+      "prior_success_preserved": "2026-10-30T08:21:30.959098+00:00",
+      "outcome": "partial_public_profile_only",
+      "public_profile": "https://substack.com/@anthropicnotebook",
+      "author_id": 401156501,
+      "prior_sitemap": [
+        "https://notebook.anthropic.com/about",
+        "https://notebook.anthropic.com/archive"
+      ],
+      "profile_has_posts": false,
+      "limit": "A public account with no visible posts cannot certify the current publication archive or feed."
+    },
+    "anthropic-notebook-sitemap": {
+      "failed_urls": {
+        "https://notebook.anthropic.com/sitemap.xml": "fetch failed"
+      },
+      "direct_requests": 1,
+      "prior_success_preserved": "2026-10-30T08:21:30.959098+00:00",
+      "outcome": "partial_public_profile_only",
+      "public_profile": "https://substack.com/@anthropicnotebook",
+      "author_id": 401156501,
+      "prior_sitemap": [
+        "https://notebook.anthropic.com/about",
+        "https://notebook.anthropic.com/archive"
+      ],
+      "profile_has_posts": false,
+      "limit": "A public account with no visible posts cannot certify the current publication archive or feed."
+    },
+    "dario-archive": {
+      "failed_urls": {
+        "https://darioamodei.com/archive": 404
+      },
+      "direct_requests": 1,
+      "prior_success_preserved": "",
+      "reviewed_works": {
+        "https://darioamodei.com/essay/machines-of-loving-grace": "nuwa1804-unit-cd5e9a77f2e1f49c3900",
+        "https://darioamodei.com/essay/the-adolescence-of-technology": "nuwa1804-unit-70c4443dd5507e799f15",
+        "https://darioamodei.com/post/on-deepseek-and-export-controls": "nuwa1804-unit-9a9509f3cd53e88e9a1f",
+        "https://darioamodei.com/post/policy-on-the-ai-exponential": "nuwa1804-unit-6f45241acb8d5aa0146a",
+        "https://darioamodei.com/post/the-urgency-of-interpretability": "nuwa1804-unit-49290ac624a45b6600d6",
+        "https://darioamodei.com/post/we-must-pace-the-frontier": "nuwa1804-unit-b15e6f36c002799f1624",
+        "https://darioamodei.com/post/we-must-pace-the-frontier-part-2": "nuwa1804-unit-891f37c81784e1bd3347"
+      },
+      "outcome": "reconciled_home_and_sitemap",
+      "checked": [
+        "https://darioamodei.com/",
+        "https://darioamodei.com/sitemap.xml"
+      ],
+      "additional_signed_letter": "nuwa1804-unit-af73eb3e0dda275a5a83"
+    },
+    "dario-verified-written-seeds": {
+      "failed_urls": {
+        "https://www.judiciary.senate.gov/imo/media/doc/2023-07-26_-_testimony_-_amodei.pdf": "fetch failed"
+      },
+      "direct_requests": 6,
+      "prior_success_preserved": "",
+      "outcome": "matched_existing_government_text",
+      "analysis_unit_id": "nuwa1804-unit-8311c9ca91bcd0dc7561",
+      "matched_lines": 193,
+      "official_text": "https://www.govinfo.gov/content/pkg/CHRG-118shrg53503/pdf/CHRG-118shrg53503.pdf#page=44",
+      "reviewed_works": {
+        "https://www.anthropic.com/news/paris-ai-summit": "nuwa1804-unit-92292aa24535f5a0dad3",
+        "https://www.anthropic.com/news/statement-dario-amodei-american-ai-leadership": "nuwa1804-unit-98a871a8eb6412cb1dae",
+        "https://www.anthropic.com/news/statement-department-of-war": "nuwa1804-unit-fddf3cb75ae84d29291f",
+        "https://www.anthropic.com/news/uk-ai-safety-summit": "nuwa1804-unit-49e7a8ca325d55234bdf",
+        "https://www.anthropic.com/news/where-stand-department-war": "nuwa1804-unit-05427e816a82ee6a8603"
+      }
+    },
+    "jared-kaplan-official-seeds": {
+      "failed_urls": {
+        "https://physics-astronomy.jhu.edu/directory/jared-kaplan/": 403,
+        "https://krieger.jhu.edu/physics/wp-content/uploads/sites/11/2013/05/JaredKaplanCVFall2018.pdf": 403
+      },
+      "direct_requests": 2,
+      "prior_success_preserved": "",
+      "outcome": "public_reader_metadata_only",
+      "source": "public-record-checks.json",
+      "numbered_bibliography": 46,
+      "profile": "https://physics-astronomy.jhu.edu/directory/jared-kaplan/",
+      "cv": "https://krieger.jhu.edu/physics/wp-content/uploads/sites/11/2013/05/JaredKaplanCVFall2018.pdf",
+      "limit": "Independent public reader. Local HTTP requests returned 403. Do not claim original binary capture."
+    },
+    "jared-kaplan-publications": {
+      "failed_urls": {
+        "https://physics-astronomy.jhu.edu/directory/jared-kaplan/": 403
+      },
+      "direct_requests": 1,
+      "prior_success_preserved": "",
+      "outcome": "reconciled_selected_ai_works",
+      "directory_rows": {
+        "https://scholar.google.com/citations?hl=en&user=KNr3vb4AAAAJ&cstart=0&pagesize=100": 100,
+        "https://scholar.google.com/citations?hl=en&user=KNr3vb4AAAAJ&cstart=100&pagesize=100": 59
+      },
+      "papers": {
+        "https://arxiv.org/abs/2107.03374": {
+          "analysis_unit_id": "nuwa1804-unit-d11ed7064ddad1f44c62",
+          "manuscript": "https://arxiv.org/pdf/2107.03374",
+          "pdf_sha256": "ebae72ea0e8a5eb2ecbccdb985aec6cc1254a7c4d29e6d4de7866db1e66c4855",
+          "version": 2,
+          "edition_date": "2021-07-14"
+        },
+        "https://arxiv.org/abs/2102.01293": {
+          "analysis_unit_id": "nuwa1804-unit-669eb6b4cfa27427b832",
+          "manuscript": "https://arxiv.org/pdf/2102.01293",
+          "pdf_sha256": "f85736d0852adc063f7a5a22c2a4cc12f27cbf5f2625e132bd474ecdc300c081",
+          "version": 1,
+          "edition_date": "2021-02-02"
+        },
+        "https://aclanthology.org/2021.emnlp-main.478/": {
+          "analysis_unit_id": "nuwa1804-unit-e3714ed7898716216349",
+          "manuscript": "https://aclanthology.org/2021.emnlp-main.478.pdf",
+          "pdf_sha256": "fb8288588761f42bf137b9e82ab7c7781fd01e998684f222d1c9875e7d7a7f89",
+          "version": null,
+          "edition_date": ""
+        },
+        "https://arxiv.org/abs/2503.04761": {
+          "analysis_unit_id": "nuwa1804-unit-02d39b61d48e9435be83",
+          "manuscript": "https://arxiv.org/pdf/2503.04761",
+          "pdf_sha256": "8482c11bf8d025f14bb07f4960bbb8cf92ecae7887015ec95588dae7773c2b1e",
+          "version": 1,
+          "edition_date": "2025-02-11"
+        },
+        "https://arxiv.org/abs/2601.04603": {
+          "analysis_unit_id": "nuwa1804-unit-b5a6983b98ef8bf7f4d3",
+          "manuscript": "https://arxiv.org/pdf/2601.04603",
+          "pdf_sha256": "ba8ec6570a41c42554ac89b9869020a2356cead5bdcf2618fc9c6208a89afdb5",
+          "version": 1,
+          "edition_date": "2026-01-08"
+        },
+        "https://arxiv.org/abs/1812.06162": {
+          "analysis_unit_id": "nuwa1804-unit-d206b4faac55a652ceea",
+          "manuscript": "https://arxiv.org/pdf/1812.06162",
+          "pdf_sha256": "599208f2c34252d458ca9785b0929b922234da29e04d72ae95e8b606172e9b68",
+          "version": 1,
+          "edition_date": "2018-12-14"
+        },
+        "https://arxiv.org/abs/2010.14701": {
+          "analysis_unit_id": "nuwa1804-unit-e6114c10f57d4f561e2a",
+          "manuscript": "https://arxiv.org/pdf/2010.14701",
+          "pdf_sha256": "01d07443e3f26a7e9a952c5dde195a36d6c5880ad37ff9d9a963ff45049257fb",
+          "version": 2,
+          "edition_date": "2020-11-06"
+        },
+        "https://arxiv.org/abs/2004.10802": {
+          "analysis_unit_id": "nuwa1804-unit-ce857e03d90aba290a0a",
+          "manuscript": "https://arxiv.org/pdf/2004.10802",
+          "pdf_sha256": "886fdfcbea53b6749baed1c4ce61290c1574fb2468f056289cd4d0b7f9be15de",
+          "version": 1,
+          "edition_date": "2020-04-22"
+        },
+        "https://jmlr.org/papers/v23/20-1111.html": {
+          "analysis_unit_id": "nuwa1804-unit-3ec17c063e3902a4a91d",
+          "manuscript": "https://jmlr.org/papers/volume23/20-1111/20-1111.pdf",
+          "pdf_sha256": "88e703fbfa88e4816b8fc735c3406610996e76ee6416f178949d4c088cc21fdc",
+          "version": null,
+          "edition_date": ""
+        },
+        "https://arxiv.org/abs/2206.04615": {
+          "analysis_unit_id": "nuwa1804-unit-d054c07608eefbe61bc7",
+          "manuscript": "https://arxiv.org/pdf/2206.04615",
+          "pdf_sha256": "1a7f7766060a3d152e18d9a2c2844466e877004c97f2c89220bb89bf35b0fa35",
+          "version": 3,
+          "edition_date": "2023-06-12"
+        },
+        "https://arxiv.org/abs/2001.08361": {
+          "analysis_unit_id": "nuwa1804-unit-647ddcfb78bf253c71c7",
+          "manuscript": "https://arxiv.org/pdf/2001.08361",
+          "pdf_sha256": "a41bd7877fd1a6bcbba096b2619618bd2f90e02488f2365644903eb2f7c6a494",
+          "version": 1,
+          "edition_date": "2020-01-23"
+        },
+        "https://arxiv.org/abs/2102.06701": {
+          "analysis_unit_id": "nuwa1804-unit-d57be812ebd2619f826d",
+          "manuscript": "https://arxiv.org/pdf/2102.06701",
+          "pdf_sha256": "4ec8fb5466f22e983f970ed6d6d7ab269d1bbb33c3b267ab3ffddb70d146d150",
+          "version": 2,
+          "edition_date": "2024-04-29"
+        }
+      },
+      "lecture_notes_mirror": "https://smaeland.github.io/reference-manager/pdfs/ContemporaryMLforPhysicists.pdf",
+      "lecture_notes_id": "nuwa1804-unit-6099208f108991128398",
+      "limit": "Bibliography includes duplicates, namesakes and physics research. Author abstracts are indexed with PDF checks. Related editions are not independent evidence."
+    }
+  }
+}
