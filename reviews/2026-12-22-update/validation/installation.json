@@ -1,0 +1,140 @@
+{
+  "verdict": "PASS",
+  "checked_at": "2026-12-22T02:22:57.516728+08:00",
+  "previous_versions": {
+    "amind": "1.8.0",
+    "amind-fde": "0.3.0",
+    "amind-engineering": "0.7.0",
+    "eval-improve": "0.8.0"
+  },
+  "installed_versions": {
+    "amind": "1.9.0",
+    "amind-fde": "0.4.0",
+    "amind-engineering": "0.8.0",
+    "eval-improve": "0.9.0"
+  },
+  "backup_verified": true,
+  "backup_files_by_sha256": {
+    "amind": 28,
+    "amind-fde": 16,
+    "amind-engineering": 56,
+    "eval-improve": 38
+  },
+  "changes": {
+    "amind": "replace",
+    "amind-fde": "replace",
+    "amind-engineering": "replace",
+    "eval-improve": "replace"
+  },
+  "source_matches_installed_by_sha256": {
+    "amind": 29,
+    "amind-fde": 17,
+    "amind-engineering": 60,
+    "eval-improve": 41
+  },
+  "standalone_verification": "PASS",
+  "outside_checkout_examples": {
+    "knowledge_eligibility": {
+      "nuwa1-claim-5c562e0a8015ebc256365c72": {
+        "2026-12-20": false,
+        "2026-12-22": true
+      },
+      "nuwa1-claim-e9571c43754ee491d93bb62d": {
+        "2026-12-15": true,
+        "2026-12-18": false
+      },
+      "nuwa1-claim-ea08f1fd0345a5063f7cb433": {
+        "2026-12-17": false,
+        "2026-12-18": true
+      },
+      "nuwa1-claim-bf7856970ebdf68d3fa3dee1": {
+        "2023-11-30": true,
+        "2026-12-22": false
+      },
+      "nuwa1-claim-79a2977907af53ce14b89e62": {
+        "2021-07-07": false,
+        "2021-07-14": true
+      },
+      "nuwa1-claim-619238e0dc13422cbbeb528d": {
+        "2026-12-17": false,
+        "2026-12-18": true
+      }
+    },
+    "current_searches": [
+      {
+        "query": "crisp fuzzy",
+        "source": "https://aligned.substack.com/p/crisp-and-fuzzy-tasks",
+        "claim": "nuwa1-claim-b1d8101bd55d2c2b6c94b2f1"
+      },
+      {
+        "query": "A missing row",
+        "source": "https://huggingface.co/datasets/Anthropic/EconomicIndex/blob/main/v1.0/README.md",
+        "claim": "nuwa1-claim-5c562e0a8015ebc256365c72"
+      },
+      {
+        "query": "lowest quality",
+        "source": "https://platform.claude.com/cookbook/latency-optimization-latency-optimization",
+        "claim": "nuwa1-claim-5537527f0843aef065c4f2d5"
+      },
+      {
+        "query": "newest version as served",
+        "source": "https://platform.claude.com/docs/en/release-notes/overview#december-18-2026",
+        "claim": "nuwa1-claim-1c2668570d3e58db85d549cd"
+      },
+      {
+        "query": "earlier_results",
+        "source": "https://code.claude.com/docs/en/changelog#2-1-353",
+        "claim": "nuwa1-claim-ea08f1fd0345a5063f7cb433"
+      },
+      {
+        "query": "correlated errors",
+        "source": "https://alignment.anthropic.com/training/evaluations",
+        "claim": "nuwa1-claim-219883407770c9239ccd0c6e"
+      }
+    ],
+    "plugin": {
+      "status": "member_verified",
+      "latest_is_served": false,
+      "scope": "One observed member and one target version."
+    },
+    "cli_turn": {
+      "status": "current_result_verified",
+      "earlier_count": 1,
+      "scope": "Local turn binding and supplied schema verdict only."
+    },
+    "paired_latency": {
+      "status": "candidate_for_validation",
+      "baseline": {
+        "n": 2,
+        "accuracy": 1.0,
+        "errors": 0,
+        "p95_end_to_end_ms": 820,
+        "total_cost": 0.05
+      },
+      "candidate": {
+        "n": 2,
+        "accuracy": 1.0,
+        "errors": 0,
+        "p95_end_to_end_ms": 690,
+        "total_cost": 0.04
+      },
+      "accuracy_floor": 0.95,
+      "blockers": [],
+      "lost_passes": [],
+      "gained_passes": [],
+      "scope": "Observed paired trials only. Nearest-rank p95 includes full failure waits. No significance test."
+    },
+    "field_passages": [
+      "nuwa1-claim-5fcc687f83c2c2097d7f8ca2",
+      "nuwa1-claim-aa4f5a393d116c142caad744",
+      "nuwa1-claim-40de602fa2e64168bd6f7e25"
+    ],
+    "engineering": "evidence_consistent",
+    "evaluation": "complete",
+    "k": [
+      1,
+      2,
+      3
+    ]
+  }
+}

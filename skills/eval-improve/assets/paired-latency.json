@@ -1,0 +1,11 @@
+{
+  "accuracy_floor": 0.95,
+  "baseline": [
+    {"trial_id":"invoice/1","outcome":"pass","end_to_end_ms":820,"cost":0.03},
+    {"trial_id":"refund/1","outcome":"pass","end_to_end_ms":560,"cost":0.02}
+  ],
+  "candidate": [
+    {"trial_id":"refund/1","outcome":"pass","end_to_end_ms":510,"cost":0.02},
+    {"trial_id":"invoice/1","outcome":"pass","end_to_end_ms":690,"cost":0.02}
+  ]
+}

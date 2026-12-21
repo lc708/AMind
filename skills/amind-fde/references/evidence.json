@@ -1,6 +1,6 @@
 {
-  "version": "0.3.0",
-  "observed": "2026-12-21",
+  "version": "0.4.0",
+  "observed": "2026-12-22",
   "sources": [
     {
       "id": "index",
@@ -21,7 +21,7 @@
         {
           "id": "index-01",
           "locator": "Notes from the Field",
-          "summary": "12 月 9 日核对时有四篇。12 月 21 日复查共五篇，包括 12 月 14 日新增的企业智能体基础设施文章。"
+          "summary": "12 月 9 日核对时有四篇。12 月 22 日复查共五篇，包括 12 月 14 日新增的企业智能体基础设施文章。"
         }
       ]
     },
@@ -1100,6 +1100,178 @@
       ],
       "archive_url": "https://web.archive.org/web/20231129214127id_/https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/preventing-and-monitoring-model-misuse",
       "archived_at": "2023-11-29T21:41:27+00:00"
+    },
+    {
+      "id": "academyapi",
+      "title": "Read Claude Academy enrollments with the Admin API",
+      "url": "https://platform.claude.com/docs/en/manage-claude/academy-enrollments",
+      "date": null,
+      "kind": "documentation",
+      "author": "Anthropic",
+      "topics": [
+        "Claude",
+        "Academy",
+        "培训",
+        "课程",
+        "完课",
+        "结业",
+        "管理接口",
+        "组织",
+        "权限"
+      ],
+      "limit": "面向符合条件的 Enterprise 组织。完成培训与独立交付能力、试点成效分别验收。",
+      "claims": [
+        {
+          "id": "academyapi-01",
+          "locator": "read:academy",
+          "summary": "读取组织培训记录需要带有 read:academy 范围的 Enterprise Admin API 权限。",
+          "amind_claim_id": "nuwa1-claim-5fcc687f83c2c2097d7f8ca2"
+        },
+        {
+          "id": "academyapi-02",
+          "locator": "HIPAA readiness enabled",
+          "summary": "开启 HIPAA readiness 的组织不适用此接口，先核实组织配置。",
+          "amind_claim_id": "nuwa1-claim-aa4f5a393d116c142caad744"
+        },
+        {
+          "id": "academyapi-03",
+          "locator": "status.type is completed",
+          "summary": "核查课程完成情况时检查完成状态，单有报名记录不够。",
+          "amind_claim_id": "nuwa1-claim-40de602fa2e64168bd6f7e25"
+        }
+      ]
+    },
+    {
+      "id": "indexschema",
+      "title": "Anthropic dataset — EconomicIndex / v1.0/README.md",
+      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/blob/main/v1.0/README.md",
+      "date": null,
+      "kind": "dataset",
+      "author": "Anthropic",
+      "topics": [
+        "经济指数",
+        "样本",
+        "口径",
+        "产品",
+        "地区",
+        "缺失值",
+        "零值",
+        "版本"
+      ],
+      "limit": "指数描述抽样使用分布，客户价值仍须用自身工作流的对照数据验证。",
+      "claims": [
+        {
+          "id": "indexschema-01",
+          "locator": "sampled usage",
+          "summary": "同一产品、地区和月份的抽样使用量构成份额或均值的计算基础。",
+          "amind_claim_id": "nuwa1-claim-8879327178dca16a5b2d60a1"
+        },
+        {
+          "id": "indexschema-02",
+          "locator": "A missing row",
+          "summary": "缺少一行表示该单元未发布。不要把缺失值填成零。",
+          "amind_claim_id": "nuwa1-claim-5c562e0a8015ebc256365c72"
+        },
+        {
+          "id": "indexschema-03",
+          "locator": "not directly comparable",
+          "summary": "早期报告与当前月度序列不可直接衔接。先对齐版本、抽样口径和时间。",
+          "amind_claim_id": "nuwa1-claim-bd90279aeb3c63cbc38efc29"
+        }
+      ]
+    },
+    {
+      "id": "graderchecks",
+      "title": "Anthropic’s alignment evaluations",
+      "url": "https://alignment.anthropic.com/training/evaluations/",
+      "date": "2026-12-21",
+      "kind": "research",
+      "author": "Anthropic",
+      "topics": [
+        "评分器",
+        "盲点",
+        "复核",
+        "相关误差",
+        "假阴性",
+        "抽样"
+      ],
+      "limit": "原报告讨论内部训练评测。迁移到客户验收时需另行验证评分器。",
+      "claims": [
+        {
+          "id": "graderchecks-01",
+          "locator": "correlated errors",
+          "summary": "相似的监控模型和评分器可能同时出错。抽取一批交给独立复核者。",
+          "amind_claim_id": "nuwa1-claim-219883407770c9239ccd0c6e"
+        },
+        {
+          "id": "graderchecks-02",
+          "locator": "consistently miss",
+          "summary": "自动评分可能持续漏掉同一类问题。通过样本也要复核。",
+          "amind_claim_id": "nuwa1-claim-22b8d498f839fd33577a27eb"
+        }
+      ]
+    },
+    {
+      "id": "speedstudy",
+      "title": "Latency Optimization on the Claude API",
+      "url": "https://platform.claude.com/cookbook/latency-optimization-latency-optimization",
+      "date": "2026-11-02",
+      "kind": "cookbook",
+      "author": "Ben Lehrburger、Owen Zhang",
+      "topics": [
+        "时延",
+        "延迟",
+        "质量底线",
+        "首字",
+        "等待时间",
+        "速度",
+        "百分位"
+      ],
+      "limit": "示例展示实验设计。性能数字与目标阈值由客户场景决定。",
+      "claims": [
+        {
+          "id": "speedstudy-01",
+          "locator": "lowest quality",
+          "summary": "先定可接受的最低质量，再在真实任务上挑选更快的设置。",
+          "amind_claim_id": "nuwa1-claim-5537527f0843aef065c4f2d5"
+        },
+        {
+          "id": "speedstudy-02",
+          "locator": "p90 TTFT",
+          "summary": "聊天任务可关注完整回复的等待时间，电话场景可关注首个输出的尾部延迟。",
+          "amind_claim_id": "nuwa1-claim-776ab47194aae41a7bb60ecf"
+        }
+      ]
+    },
+    {
+      "id": "judgment",
+      "title": "Crisp and fuzzy tasks",
+      "url": "https://aligned.substack.com/p/crisp-and-fuzzy-tasks",
+      "date": "2024-11-22",
+      "kind": "personal",
+      "author": "Jan Leike",
+      "topics": [
+        "模糊任务",
+        "判据",
+        "人工打分",
+        "确定性",
+        "任务筛选"
+      ],
+      "limit": "作者个人分析。客户应通过共同标注确认评分口径。",
+      "claims": [
+        {
+          "id": "judgment-01",
+          "locator": "crisp tasks",
+          "summary": "对可以稳定判断的任务，先建立可复验的判据。",
+          "amind_claim_id": "nuwa1-claim-7100643e30e710bde412fcc5"
+        },
+        {
+          "id": "judgment-02",
+          "locator": "difficult to evaluate reliably",
+          "summary": "对判据模糊的任务，先用真实样本确认复核人之间的分歧。",
+          "amind_claim_id": "nuwa1-claim-4794bfdba1ca3762255e38aa"
+        }
+      ]
     }
   ]
 }

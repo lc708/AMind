@@ -104,6 +104,10 @@ def verify(release=DEFAULT_RELEASE, base=DEFAULT_BASE, *, require_current=True):
         from amind_source_recovery import recovery_report
         expected=json.loads((release/'audits/source-recovery.json').read_text())
         require(recovery_report(release,base)==expected, 'source recovery audit drift')
+    if release.name == 'amind-v1-increment-2026-12-22':
+        from amind_channels import channel_report
+        expected=json.loads((release/'audits/channels.json').read_text())
+        require(channel_report(release)==expected, 'channel audit drift')
     new_units=rows(release/'delta/analysis-units.jsonl.gz')
     for unit in new_units:
         bound=[records[rid] for rid in unit['source_seed_record_ids'] if rid in records]

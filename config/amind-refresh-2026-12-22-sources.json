@@ -1,0 +1,43 @@
+[
+  {
+    "url": "https://alignment.anthropic.com/training/evaluations/",
+    "publication_date": "2026-12-21",
+    "date_source": "https://alignment.anthropic.com/training/evaluations/",
+    "selection_reason": "Technical publication linked in the December 21 alignment announcement and its training index.",
+    "sources": [
+      "alignment-home"
+    ]
+  },
+  {
+    "url": "https://alignment.anthropic.com/training/interventions/",
+    "publication_date": "2026-12-21",
+    "date_source": "https://alignment.anthropic.com/training/interventions/",
+    "selection_reason": "Technical publication linked in the December 21 alignment announcement and its training index.",
+    "sources": [
+      "alignment-home"
+    ]
+  },
+  {
+    "url": "https://alignment.anthropic.com/training/removing-inoculation-prompting/",
+    "publication_date": "2026-12-21",
+    "date_source": "https://alignment.anthropic.com/training/removing-inoculation-prompting/",
+    "selection_reason": "Technical publication linked in the December 21 alignment announcement and its training index.",
+    "sources": [
+      "alignment-home"
+    ],
+    "authors": [
+      "Scott Emmons",
+      "Richard Qi",
+      "Monte MacDiarmid",
+      "Evan Hubinger"
+    ]
+  },
+  {
+    "url": "https://platform.claude.com/docs/en/manage-claude/academy-enrollments",
+    "publication_unknown": true,
+    "selection_reason": "Verify the enterprise rollout, data fields and limitations of the December 21 Academy announcement against its endpoint guide.",
+    "sources": [
+      "claude-platform-material-changes"
+    ]
+  }
+]

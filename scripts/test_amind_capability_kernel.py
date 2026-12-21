@@ -9,6 +9,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,11 +125,18 @@ class KernelTests(unittest.TestCase):
         self.assertFalse((self.root/'calls.jsonl').exists())
 
     def test_original_deadline_survives_resume(self):
-        self.cases[0]['input']['action']='retry'; self.card['limits'].update(concurrency=1,max_total_seconds=.1)
-        result=self.run_variant(); time.sleep(.11)
-        before=len(common.read_jsonl(self.root/'calls.jsonl'))
-        result=self.run_variant(resume=True,retry_errors=True)
-        self.assertEqual(len(common.read_jsonl(self.root/'calls.jsonl')),before)
+        self.cases[0]['input']['action']='retry'
+        self.card['limits']['concurrency']=1
+        self.assertEqual(self.run_variant()['status'],'incomplete')
+        before=common.read_jsonl(self.root/'calls.jsonl')
+        self.assertEqual(len(before),2)
+        # Advance the wall clock only when resuming. Child process startup speed
+        # should not determine whether there is a failed attempt to resume.
+        deadline=self.manifest()['deadline_at']
+        with patch.object(runner.time, 'time', return_value=deadline+1):
+            result=self.run_variant(resume=True,retry_errors=True)
+        self.assertEqual(common.read_jsonl(self.root/'calls.jsonl'),before)
+        self.assertEqual(self.manifest()['deadline_at'],deadline)
         self.assertEqual(result['status'],'incomplete')
 
     def test_replaced_artifact_root_is_rejected(self):

@@ -4,10 +4,10 @@ AMind has one knowledge skill and three application skills for enterprise delive
 
 | Skill | Version | Purpose |
 |---|---|---|
-| [`amind`](skills/amind/SKILL.md) | 1.8.0 | Source-grounded judgment from public evidence observed through 2026-12-21, with dated eligibility and retained history |
-| [`amind-fde`](skills/amind-fde/SKILL.md) | 0.3.0 | Customer discovery, pilot readiness and economics, launch, handoff and FDE teams. Reviewed 2026-12-21 with 34 sources and 76 attributed summaries |
-| [`amind-engineering`](skills/amind-engineering/SKILL.md) | 0.7.0 | Prompt and harness audits, latency, migration, multi-agent workflows, 13 templates, thread recovery, vision coordinates, follow-up and MCP skill checks |
-| [`eval-improve`](skills/eval-improve/SKILL.md) | 0.8.0 | Application and grader evaluation, paired request and task timing, sampling budgets, within-case variation, billing, judge calibration and quality guardrails |
+| [`amind`](skills/amind/SKILL.md) | 1.9.0 | Source-grounded judgment from public evidence observed through 2026-12-22, with dated eligibility and retained history |
+| [`amind-fde`](skills/amind-fde/SKILL.md) | 0.4.0 | Customer discovery, pilot readiness and economics, launch, handoff and FDE teams. Reviewed 2026-12-22 with 39 sources and 88 attributed summaries |
+| [`amind-engineering`](skills/amind-engineering/SKILL.md) | 0.8.0 | Prompt and harness audits, latency, migration, multi-agent workflows, 13 templates, thread recovery, vision coordinates, MCP skill and rollout checks |
+| [`eval-improve`](skills/eval-improve/SKILL.md) | 0.9.0 | Application and grader evaluation, paired tail latency, request and task timing, sampling budgets, within-case variation, billing, judge calibration and quality guardrails |
 
 The evidence release and application skills have independent versions. Engineering instructions are not new evidence about Anthropic's public position. `eval-improve` keeps its existing invocation name and appears as **AMind Eval Improve** in skill UI metadata.
 
@@ -60,7 +60,7 @@ python3 -B scripts/check_amind_capability_map.py
 python3 -B scripts/verify_amind_application_skills.py --output .codex-tmp/application-checks.json
 ```
 
-The [December 21 update](release/amind-v1-increment-2026-12-21/reports/update.zh-CN.md) and [verification record](reviews/2026-12-21-update/validation/final.json) cover the knowledge release, all three application skills and installed examples. Tests use local fixtures and make no live model calls.
+The [December 22 update](release/amind-v1-increment-2026-12-22/reports/update.zh-CN.md) and [verification record](reviews/2026-12-22-update/validation/final.json) cover the knowledge release, all three application skills and installed examples. Tests use local fixtures and make no live model calls.
 
 The current engineering [source map](skills/amind-engineering/references/capability-map.md) covers 117 files and 1,305 Markdown headings at `c82f95bc9d46711013adb11f692bcd915f559ce0`. The checker validates metadata and local resources by default. Add `--upstream /path/to/skills/claude-api` to either verification script to check file contents and heading locations against the pinned checkout. The map retains links to the 81-file and 96-file historical inventories. File coverage alone cannot establish hosted feature compatibility.
 
@@ -72,7 +72,13 @@ Three repetitions on work-like projects found one gateway-contract difference an
 
 The original raw execution files are preserved in [checksum-bound review archives](reviews/2026-10-19-shipping/README.md). Run `python3 -B scripts/restore_amind_review_artifacts.py --apply` before opening raw-run links in a fresh checkout; restoration copies regular files only and executes no captured code.
 
-当前版本为知识 1.8.0 / FDE 0.3.0 / Engineering 0.7.0 / Eval Improve 0.8.0，离线检查数量和分项见上文。分阶段执行、多代理归属、费用身份、评分器、覆盖率和报告合同有本地回归；10 月 18 日对照记录了所测知识／时效与 helper 合同的改善，技能引导的模型工程与评估任务持平。24 次 CLI 任务执行覆盖 12 个配对任务，每个任务每版仅运行一次，不足以推出普遍优势。真实 API 兼容与生产质量、成本仍需另行验证；9 月未达到整体优于标准的结论保留。知识覆盖量与截止日期以独立 manifest 为准。工作场景三轮对照经评分语义修正后，工程仅网关出现一次拒绝合同差异，其余工程／评测任务持平；政策题的引用支持有所改善。42 次主执行、6 次确认、评分器修正与工具配置偏差见[工作场景评估报告](reviews/2026-10-19-workplace/report.zh-CN.md)。
+当前版本为知识 1.9.0 / FDE 0.4.0 / Engineering 0.8.0 / Eval Improve 0.9.0，离线检查数量和分项见上文。分阶段执行、多代理归属、费用身份、评分器、覆盖率和报告合同有本地回归；10 月 18 日对照记录了所测知识／时效与 helper 合同的改善，技能引导的模型工程与评估任务持平。24 次 CLI 任务执行覆盖 12 个配对任务，每个任务每版仅运行一次，不足以推出普遍优势。真实 API 兼容与生产质量、成本仍需另行验证；9 月未达到整体优于标准的结论保留。知识覆盖量与截止日期以独立 manifest 为准。工作场景三轮对照经评分语义修正后，工程仅网关出现一次拒绝合同差异，其余工程／评测任务持平；政策题的引用支持有所改善。42 次主执行、6 次确认、评分器修正与工具配置偏差见[工作场景评估报告](reviews/2026-10-19-workplace/report.zh-CN.md)。
+
+## December 22 catalog and release review
+
+[AMind 1.9.0](release/amind-v1-increment-2026-12-22/reports/source-inventory.zh-CN.md) adds Jan Leike’s signed essays, Anthropic dataset documentation and Claude Cookbook contributions as recurring sources. Platform and CLI notes are filtered by individual change. The [decision record](release/amind-v1-increment-2026-12-22/audits/channels.json) distinguishes 103 selected bullets, 77 indexed sections and 10 catalog-only items.
+
+Use the [FDE guide](skills/amind-fde/references/readiness.md) to separate completion and adoption from customer outcomes, [release evidence](skills/amind-engineering/references/release-evidence.md) to verify the delivered version and turn, and [paired latency](skills/eval-improve/references/paired-latency.md) to compare identical trials before recommending rollout.
 
 ## December 21 source recovery and application update
 

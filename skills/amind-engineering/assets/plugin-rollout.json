@@ -1,0 +1,7 @@
+{
+  "kind": "plugin",
+  "target": "r17",
+  "latest": "r18",
+  "served": "r17",
+  "member_observed": "r17"
+}

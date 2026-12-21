@@ -46,7 +46,7 @@ class Field(unittest.TestCase):
     def test_field_to_main(self):
         current = read(CHECKS/'fde-sources.json')
         claims = {c['claim_id']:c['evidence'][0] for c in rows(RELEASE/'delta/atomic-claims.jsonl.gz')}
-        new = {c['id']:c for s in read(evidence.DATA)['sources'] for c in s['claims'] if 'amind_claim_id' in c}
+        new = {c['id']:c for s in read(ROOT/'reviews/2026-12-22-update/validation/fde-2026-12-21.json')['sources'] for c in s['claims'] if 'amind_claim_id' in c}
         self.assertEqual(len(new),10)
         self.assertEqual(set(new),{r['field_id'] for r in current['main_index_links']})
         for link in current['main_index_links']:

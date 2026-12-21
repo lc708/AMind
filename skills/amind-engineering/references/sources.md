@@ -1,6 +1,8 @@
 # Provenance and current documentation
 
-Engineering 0.7.0 was checked on 2026-12-21 against [Anthropic's claude-api skill](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api) at `c82f95bc9d46711013adb11f692bcd915f559ce0` (2026-12-04). The upstream SKILL.md digest is `d5907e45353aa67e513b800cc7c68a7f869e254f3a3bbd94e295b459e4fd9118`. The Apache 2.0 license is retained. This is an independent adaptation.
+Engineering 0.8.0 was checked on 2026-12-22 against [Anthropic's claude-api skill](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api) at `c82f95bc9d46711013adb11f692bcd915f559ce0` (2026-12-04). The upstream SKILL.md digest is `d5907e45353aa67e513b800cc7c68a7f869e254f3a3bbd94e295b459e4fd9118`. The Apache 2.0 license is retained. This is an independent adaptation.
+
+[Release evidence](release-evidence.md) records the separate platform and CLI notes used for the local rollout and result checks. The upstream skill revision stayed fixed.
 
 The [117-file inventory](upstream-capabilities.json) includes the previously reviewed December files. [Integration review](integration-review.md) covers the new executable checks, provider changes and scope. SDK examples and upstream live probes remain external references. The December 7 comparison saw this same upstream tree.
 

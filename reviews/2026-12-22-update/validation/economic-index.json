@@ -1,0 +1,87 @@
+{
+  "release": "2026-10",
+  "version": "1.0",
+  "data_through": "2026-10-31",
+  "files": {
+    "1p_api.csv": {
+      "sha256": "2896100089f7f78dd4f2f4ffc98fac3c3e8b4ea988aa30b4c559af4a1aa18ba8",
+      "bytes": 154968713,
+      "rows": 1006430,
+      "monthly_rows": {
+        "2026-04": 234919,
+        "2026-05": 256786,
+        "2026-06": 99596,
+        "2026-07": 99102,
+        "2026-08": 102086,
+        "2026-09": 104462,
+        "2026-10": 109479
+      },
+      "latest_global_overall": {
+        "collaboration_bucket_augmentation_pct": 6.52,
+        "collaboration_bucket_automation_pct": 93.36
+      }
+    },
+    "claude_ai.csv": {
+      "sha256": "ed3f25026ca2d7664eb33d19bfb4e2385cb35cdb93e71da417ab48981eaa3e2f",
+      "bytes": 1923181124,
+      "rows": 15168807,
+      "monthly_rows": {
+        "2024-04": 346147,
+        "2024-05": 383572,
+        "2024-06": 400712,
+        "2024-07": 429262,
+        "2024-08": 432269,
+        "2024-09": 435634,
+        "2024-10": 454421,
+        "2024-11": 455049,
+        "2024-12": 458850,
+        "2025-01": 469737,
+        "2025-02": 437130,
+        "2025-03": 465631,
+        "2025-04": 471699,
+        "2025-05": 488013,
+        "2025-06": 479101,
+        "2025-07": 482074,
+        "2025-08": 487928,
+        "2025-09": 481871,
+        "2025-10": 505862,
+        "2025-11": 468291,
+        "2025-12": 492345,
+        "2026-01": 509665,
+        "2026-02": 491732,
+        "2026-03": 538639,
+        "2026-04": 545548,
+        "2026-05": 597762,
+        "2026-06": 591124,
+        "2026-07": 589319,
+        "2026-08": 602510,
+        "2026-09": 594649,
+        "2026-10": 582261
+      },
+      "latest_global_overall": {
+        "collaboration_bucket_augmentation_pct": 49.16,
+        "collaboration_bucket_automation_pct": 50.84
+      }
+    },
+    "claude_code.csv": {
+      "sha256": "68ef66877138395db8b62722a9311e13d830baa28bb45790d9f2e7ed6810f7c7",
+      "bytes": 93058757,
+      "rows": 620255,
+      "monthly_rows": {
+        "2026-04": 75426,
+        "2026-05": 87465,
+        "2026-06": 87522,
+        "2026-07": 86851,
+        "2026-08": 89900,
+        "2026-09": 90327,
+        "2026-10": 102764
+      },
+      "latest_global_overall": {
+        "collaboration_bucket_augmentation_pct": 18.83,
+        "collaboration_bucket_automation_pct": 81.17
+      }
+    }
+  },
+  "rows": 16795492,
+  "scope": "Published aggregate cells, not distinct people or conversations. Percentages use separate product samples. Missing cells are null."
+}

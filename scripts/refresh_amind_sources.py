@@ -119,7 +119,10 @@ def normalize(u):
  path=re.sub('/+','/',s.path).rstrip('/') or '/'
  tracking={'fbclid','gclid','mc_cid','mc_eid','_hsenc','hss_channel','ref'}
  query=urllib.parse.urlencode([(k,v) for k,v in urllib.parse.parse_qsl(s.query,keep_blank_values=True) if not k.lower().startswith('utm_') and k.lower() not in tracking],doseq=True)
- return urllib.parse.urlunsplit(('https',host,path,query, ''))
+ # Native release anchors identify distinct dated sections on a shared page.
+ section = ((host,path) in {('code.claude.com','/docs/en/changelog'),
+                            ('platform.claude.com','/docs/en/release-notes/overview')})
+ return urllib.parse.urlunsplit(('https',host,path,query,s.fragment if section else ''))
 def changelog_entries(raw):
  """Reassemble React text chunks before reading the publisher's dated items."""
  html_text=raw.decode('utf-8')
@@ -348,6 +351,16 @@ class Refresh:
     if depth>3:return
     b,r=self.request(u);observed.append({**r,'source_id':s['id']})
     if not r['ok']:return
+    if hasattr(self,'discover_channel'):
+     def dependent(url):
+      payload,record=self.request(url)
+      observed.append({**record,'source_id':s['id'],'check':'dependent index'})
+      if not record['ok']: raise ValueError('unavailable channel index '+url)
+      return payload
+     channel=self.discover_channel(s,b,dependent)
+     if channel is not None:
+      found.extend(channel)
+      return
     if method in {'sitemap','feed'}:
      try:
       root=ET.fromstring(b)
@@ -384,6 +397,8 @@ class Refresh:
    if not urllib.parse.urlsplit(u).hostname:continue
    if u not in unique:unique[u]={**r,'url':u,'discovery_change':'known_url' if u in self.known else 'new_url','sources':[],'observed_urls':[]}
    unique[u]['sources'].append(r['source_id'])
+   for key in ('channel','section_sha256'):
+    if key in r:unique[u][key]=r[key]
    if r.get('native_publication_date'):
     unique[u]['native_publication_date']=r['native_publication_date']
    if r['url'] not in unique[u]['observed_urls']:unique[u]['observed_urls'].append(r['url'])

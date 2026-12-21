@@ -51,13 +51,12 @@ class December21(unittest.TestCase):
         return lifecycle.assess(self.row(key),self.rules,day,self.manifest['source_observation_cutoff'])
 
     def test_installed_population_and_history(self):
-        self.assertEqual((self.manifest['skill_version'],self.manifest['source_observation_cutoff']),('1.8.0',plan.DATE))
-        self.assertEqual(self.manifest['previous_release_id'],BASE.name)
+        self.assertGreaterEqual(self.manifest['source_observation_cutoff'],plan.DATE)
         self.assertEqual((len(self.units),len(self.claims),len(rows(BATCH/'delta/passages.jsonl.gz'))),(26,388,121))
-        self.assertEqual(self.db.execute('select count(*) from sources').fetchone()[0],1974)
-        self.assertEqual(self.db.execute('select count(*) from claims').fetchone()[0],181785)
-        self.assertEqual(len(rows(DATA/'passages.jsonl.gz')),25144)
-        self.assertEqual(len(self.rules),278)
+        self.assertEqual(len(rows(BATCH/'data/analysis-units.jsonl.gz')),1974)
+        self.assertEqual(read(BATCH/'manifest.json')['counts']['atomic_claims'],181785)
+        self.assertEqual(len(rows(BATCH/'data/passages.jsonl.gz')),25144)
+        self.assertEqual(self.rules[:278],rows(BATCH/'data/current-status.jsonl'))
         self.assertEqual(self.rules[:254],rows(BASE/'data/current-status.jsonl'))
         self.assertEqual(len(rows(DATA/'evidence-kernel.jsonl')),54)
 
@@ -66,7 +65,7 @@ class December21(unittest.TestCase):
             return re.sub(r'[\W_]+', '', unicodedata.normalize('NFKC', value)).casefold()
 
         audit=read(BATCH/'audits/field-coverage.json')
-        evidence=ROOT/'skills/amind-fde/references/evidence.json'
+        evidence=ROOT/'reviews/2026-12-22-update/validation/fde-2026-12-21.json'
         self.assertEqual(sha(evidence.read_bytes()),audit['evidence_sha256'])
         field={s['id']:s for s in read(evidence)['sources']}
         passages={p['passage_id']:p for p in rows(BATCH/'data/passages.jsonl.gz')}
@@ -96,7 +95,7 @@ class December21(unittest.TestCase):
     def test_all_eight_replayed(self):
         self.assertEqual(recovery.recovery_report(BATCH,BASE),self.report)
         self.assertEqual((len(self.summary),self.report['unique_failed_urls']),(8,16))
-        self.assertEqual(set(self.summary),set(self.manifest['source_coverage']['failed_entry_points']))
+        self.assertEqual(set(self.summary),set(read(BATCH/'audits/discovery-summary.json')['failed_sources']))
         self.assertEqual(read(BATCH/'audits/checkpoint-verification.json')['advanced'],89)
         previous=read(BASE/'audits/source-checkpoints.json')
         current=read(BATCH/'audits/source-checkpoints.json')
@@ -213,7 +212,7 @@ class December21(unittest.TestCase):
 
     def test_local_theme_scope(self):
         prior={t['theme_id']:t for t in rows(BASE/'data/theme-catalog.jsonl')}
-        for t in rows(DATA/'theme-catalog.jsonl'):
+        for t in rows(BATCH/'data/theme-catalog.jsonl'):
             key=t['theme_id']
             if key in plan.SUPPLEMENT_UPDATES:
                 self.assertEqual(t['supplement_as_of'],plan.DATE)

@@ -3,7 +3,7 @@ name: eval-improve
 description: Build or audit evaluations for LLM applications, agents, and skills, then improve quality, cost, or latency through measured iterations. Use for evaluation datasets, grader calibration, prompt or skill optimization, and hillclimbing against a runnable evaluation. Ordinary unit tests and general code review do not require this skill.
 license: Apache-2.0; see LICENSE.txt and references/upstream.md
 metadata:
-  version: "0.8.0"
+  version: "0.9.0"
   series: "AMind"
 ---
 
@@ -56,6 +56,10 @@ Match the launch timeout to the authorized run budget and the host's documented 
 Reuse an existing evaluator. When one is missing, use the [provider-neutral runner](references/runner.md) with a small adapter calling the application's actual entry point in its language. It handles scoring, bounded parallelism, deadlines, retries, attempt accounting, compatible identities, resume and final-selection freezing. The [artifact contract](references/artifacts.md) documents comparisons and reports. For fresh, read-only Codex CLI tasks, use the optional [Codex collector](references/codex-runner.md). Other model/API adapters are project-specific; no API key is bundled.
 
 Use current official documentation for provider-specific SDK calls and prices. Do not change the model provider merely because the source workflow was written for Claude.
+
+## Compare latency changes
+
+For paired timing records, read [paired latency](references/paired-latency.md) and run `scripts/latency_frontier.py`. Predeclare a quality floor, pair case and repeat IDs, include failed waits and keep missing costs unknown. Review individual lost passes and validate on a larger holdout before recommending a change.
 
 ## Local helpers
 

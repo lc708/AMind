@@ -1,5 +1,9 @@
 # Provenance and adaptation
 
+## December 22 review · 0.9.0
+
+The [paired latency guide](paired-latency.md) connects the official Cookbook examples, the December alignment evaluation report and Jan Leike's personal essay to a local paired comparison. The 117-file upstream inventory was rechecked at the same December 4 revision. No live target or judge was run.
+
 ## December 21 review · 0.8.0
 
 The same seven upstream evaluation files and full 117-file inventory were checked against the December 4 tree. [Sample budgets](sample-budget.md) applies the joint [code generation paper](https://arxiv.org/abs/2107.03374v2) and [BIG-bench](https://arxiv.org/abs/2206.04615v3) to local evaluation records. This helper is an AMind implementation. No live target or judge was run.

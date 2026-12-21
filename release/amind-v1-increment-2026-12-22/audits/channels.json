@@ -1,0 +1,53 @@
+{
+  "jan-leike-essays": {
+    "url": "https://aligned.substack.com/sitemap.xml",
+    "mode": "recurring-primary",
+    "collected": 14,
+    "metadata_only": [],
+    "discovered": 14
+  },
+  "anthropic-datasets": {
+    "url": "https://huggingface.co/api/datasets?author=Anthropic",
+    "mode": "recurring-primary",
+    "collected": 21,
+    "metadata_only": [
+      "https://huggingface.co/datasets/Anthropic/BioMysteryBench-full",
+      "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview",
+      "https://huggingface.co/datasets/Anthropic/claude-protein-binder-design",
+      "https://huggingface.co/datasets/Anthropic/scorpion-toxin-binder-design",
+      "https://huggingface.co/datasets/Anthropic/shellfold-predictions"
+    ],
+    "discovered": 26
+  },
+  "claude-cookbook": {
+    "url": "https://platform.claude.com/cookbook/",
+    "mode": "recurring-primary",
+    "collected": 97,
+    "metadata_only": [
+      "https://platform.claude.com/cookbook/claude-agent-sdk-03-the-site-reliability-agent",
+      "https://platform.claude.com/cookbook/claude-agent-sdk-06-the-vulnerability-detection-agent",
+      "https://platform.claude.com/cookbook/managed-agents-cma-agent-security-review",
+      "https://platform.claude.com/cookbook/managed-agents-sre-incident-responder",
+      "https://platform.claude.com/cookbook/tool-use-threat-intel-enrichment-agent"
+    ],
+    "discovered": 102
+  },
+  "claude-platform-material-changes": {
+    "url": "https://platform.claude.com/docs/en/release-notes/overview",
+    "mode": "material-changes-only",
+    "collected": 66,
+    "metadata_only": [],
+    "sections": 187,
+    "bullets": 445,
+    "material_bullets": 89
+  },
+  "claude-code-material-changes": {
+    "url": "https://code.claude.com/docs/en/changelog",
+    "mode": "material-changes-only",
+    "collected": 11,
+    "metadata_only": [],
+    "sections": 465,
+    "bullets": 12612,
+    "material_bullets": 14
+  }
+}

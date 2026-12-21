@@ -1,12 +1,12 @@
 {
   "artifacts": [
     {
-      "bytes": 167092224,
+      "bytes": 174678016,
       "format": "sqlite3-fts5",
       "path": "amind-full-index.sqlite3",
-      "rows": 181785,
+      "rows": 190685,
       "schema_name": "amind-full-evidence-index",
-      "sha256": "4fa21cadfd41cd57aa38f70f830c42790bd5cafec168b8c6dd0a1154468e0103"
+      "sha256": "572d5369a05659b83c6c016c08221dd0d906685624aaf145d001b5ae4d74278d"
     },
     {
       "bytes": 95753,
@@ -17,12 +17,12 @@
       "sha256": "a80170900edaa7a41c8583090ad87a14ee06cc95140b725ea6b47a5b32a40a3a"
     },
     {
-      "bytes": 25042103,
+      "bytes": 26114305,
       "format": "jsonl-gzip",
       "path": "passages.jsonl.gz",
-      "rows": 25144,
+      "rows": 26962,
       "schema_name": "nuwa-v1-passage",
-      "sha256": "182de03c86920293eeb9c01d9bfabe4599885fed243adba2cfc3b8a5522e0eec"
+      "sha256": "e95a3752d686d548ba9dd801b2f28799226dcfb50e4a19d94de6d1b9aa0b6289"
     },
     {
       "bytes": 2470,
@@ -33,12 +33,12 @@
       "sha256": "84da397666f5b774d0ec18754db1c9b207fd8454b37fc7a14ef2e32a0ca669ba"
     },
     {
-      "bytes": 17715,
+      "bytes": 18423,
       "format": "jsonl",
       "path": "theme-catalog.jsonl",
       "rows": 9,
       "schema_name": "nuwa-v1-theme",
-      "sha256": "5ed433d6a70bca0e0ccd04f1bb64b057166dc5750b34dd2f1b3cc7edd07fae75"
+      "sha256": "f11c14cf62fac57aae60ce6035428ab525fabb6eefa095167de92beaee5cf8d9"
     },
     {
       "bytes": 4373,
@@ -46,27 +46,27 @@
       "path": "voice-profiles.jsonl",
       "rows": 5,
       "schema_name": "nuwa-v1-voice-profile",
-      "sha256": "777ee8f93263fbec6fb75dd15564b4a3f1d60da9c24151e1c0c81bc04f41972a"
+      "sha256": "2e02c62630536774c742268e9bb1d7f655148ffd5ab306e8d211cf2c2b49cd03"
     },
     {
-      "bytes": 210748,
+      "bytes": 269056,
       "format": "jsonl",
       "path": "current-status.jsonl",
-      "rows": 278,
+      "rows": 376,
       "schema_name": "amind-current-status-decision",
-      "sha256": "6666a5713754726e19a1cd9793ab2ee58b34431b3de3a84ac6b88fafddf12d30"
+      "sha256": "d92de3577634a4d7fbde843df98a0d7490b6d8431e4a13bbb7e66532917f303b"
     }
   ],
   "base_release_id": "amind-v1",
   "counts": {
-    "current_status_decisions": 278,
-    "full_index_analysis_units": 1974,
-    "full_index_atomic_claims": 181785,
-    "full_index_direct_claims": 83417,
+    "current_status_decisions": 376,
+    "full_index_analysis_units": 2190,
+    "full_index_atomic_claims": 190685,
+    "full_index_direct_claims": 91812,
     "full_index_equivalence_components": 189,
-    "full_index_passages": 25144,
-    "full_release_analysis_units": 1974,
-    "full_release_atomic_claims": 181785,
+    "full_index_passages": 26962,
+    "full_release_analysis_units": 2190,
+    "full_release_atomic_claims": 190685,
     "human_reviewed_evidence_rows": 54,
     "human_reviewed_evidence_rows_per_theme": 6,
     "preserved_tensions": 5,
@@ -93,25 +93,24 @@
     "human_review_claim_limited_to_kernel": true,
     "private_anthropic_information_claimed": false
   },
-  "incremental_batch_id": "2026-12-21",
+  "incremental_batch_id": "2026-12-22",
   "incremental_boundary": {
     "complete_web_coverage_claimed": false,
     "new_claims_review": "machine checked; selected passages additionally reviewed in context by AI",
     "new_human_reviewed_gold_rows": 0,
     "raw_baseline_unchanged": true,
     "recurring_update_configured": false,
-    "report": "release/amind-v1-increment-2026-12-21/reports/update.zh-CN.md"
+    "report": "release/amind-v1-increment-2026-12-22/reports/update.zh-CN.md"
   },
-  "previous_release_id": "amind-v1-increment-2026-12-20",
-  "release_id": "amind-v1-increment-2026-12-21",
+  "previous_release_id": "amind-v1-increment-2026-12-21",
+  "release_id": "amind-v1-increment-2026-12-22",
   "schema_name": "amind-skill-evidence-manifest",
   "schema_version": 1,
   "skill_id": "amind",
-  "skill_version": "1.8.0",
+  "skill_version": "1.9.0",
   "source_coverage": {
-    "archived_bodies": 9,
-    "body_captures": 52,
-    "configured_entry_points": 97,
+    "body_captures": 223,
+    "configured_entry_points": 102,
     "failed_entry_points": [
       "anthropic-historical-policy-seeds",
       "anthropic-notebook-current",
@@ -123,66 +122,64 @@
       "jared-kaplan-publications"
     ],
     "failed_selected_bodies": 0,
-    "live_captures": 43,
-    "recovery_report": "audits/source-recovery.json",
-    "retained_capture_records": 52,
+    "retained_capture_records": 223,
     "retained_metadata_only_records": 0,
-    "scope": "Direct discovery failures retain their prior checkpoints. Archived bodies and alternate sources are separately verified. Public article coverage remains bounded."
+    "scope": "configured public entry points, reviewed new/backfill seeds and selected attachments; not complete internet or spoken-interview coverage"
   },
-  "source_observation_completed_at": "2026-12-21T06:19:47.097Z",
-  "source_observation_cutoff": "2026-12-21",
+  "source_observation_completed_at": "2026-12-21T18:06:45.031026+00:00",
+  "source_observation_cutoff": "2026-12-22",
   "sources": [
     {
-      "path": "release/amind-v1-increment-2026-12-21/data/analysis-units.jsonl.gz",
-      "sha256": "e895b6cf10cb37224d31b621e3d670985f1ab3eba5231414ef1c124dae960db3"
+      "path": "release/amind-v1-increment-2026-12-22/data/analysis-units.jsonl.gz",
+      "sha256": "e1aa2ab15047e2849cb37edb6c312acc85d07fc3ef1415db33da03c5e543f2c8"
     },
     {
-      "path": "release/amind-v1-increment-2026-12-21/data/atomic-claims.jsonl.gz",
-      "sha256": "42efb028fa1efa045e6b82600e646097cf8c6d6cdf0bc57737be0d81b357b1ce"
+      "path": "release/amind-v1-increment-2026-12-22/data/atomic-claims.jsonl.gz",
+      "sha256": "c0afdfcd510d81fc37ece80f30374a34a06155b110ae1b535eb193af9602acc2"
     },
     {
-      "path": "release/amind-v1-increment-2026-12-21/data/claim-attribution-audit.jsonl.gz",
-      "sha256": "151a9819f46b1edaa152999fed41877d190318a9a59f46da7231ce2a633f46c6"
+      "path": "release/amind-v1-increment-2026-12-22/data/claim-attribution-audit.jsonl.gz",
+      "sha256": "87aef748635fd759d6a61606ae9c520d5cf55fc06c3b157d9d77c575cff33920"
     },
     {
-      "path": "release/amind-v1-increment-2026-12-21/data/claim-equivalence-components.jsonl",
+      "path": "release/amind-v1-increment-2026-12-22/data/claim-equivalence-components.jsonl",
       "sha256": "40150c8006989d7a1e3b6ef2d93c3b556dcd3aeba548db7fc1babb67a1112631"
     },
     {
-      "path": "release/amind-v1-increment-2026-12-21/data/current-status.jsonl",
-      "sha256": "6666a5713754726e19a1cd9793ab2ee58b34431b3de3a84ac6b88fafddf12d30"
+      "path": "release/amind-v1-increment-2026-12-22/data/current-status.jsonl",
+      "sha256": "d92de3577634a4d7fbde843df98a0d7490b6d8431e4a13bbb7e66532917f303b"
     },
     {
-      "path": "release/amind-v1-increment-2026-12-21/data/passages.jsonl.gz",
-      "sha256": "182de03c86920293eeb9c01d9bfabe4599885fed243adba2cfc3b8a5522e0eec"
+      "path": "release/amind-v1-increment-2026-12-22/data/passages.jsonl.gz",
+      "sha256": "e95a3752d686d548ba9dd801b2f28799226dcfb50e4a19d94de6d1b9aa0b6289"
     },
     {
-      "path": "release/amind-v1-increment-2026-12-21/data/representative-evidence-review.jsonl",
+      "path": "release/amind-v1-increment-2026-12-22/data/representative-evidence-review.jsonl",
       "sha256": "4aaaff0d9e4cb1538b5b4cfd9d16edbb54ab3402de9dd8c5cc086e66964d07b6"
     },
     {
-      "path": "release/amind-v1-increment-2026-12-21/data/synthesis-evidence.jsonl",
+      "path": "release/amind-v1-increment-2026-12-22/data/synthesis-evidence.jsonl",
       "sha256": "80af36b4b2edc2d1e11f17403eb4a6ae542cf70c91fa6b5c94494dd050ad3a5c"
     },
     {
-      "path": "release/amind-v1-increment-2026-12-21/data/synthesis-tensions.jsonl",
+      "path": "release/amind-v1-increment-2026-12-22/data/synthesis-tensions.jsonl",
       "sha256": "2dbd22ef4e6397815530a3e6a85cd65b069242367cd2014a8ee443183ea88c7b"
     },
     {
-      "path": "release/amind-v1-increment-2026-12-21/data/theme-catalog.jsonl",
-      "sha256": "5ed433d6a70bca0e0ccd04f1bb64b057166dc5750b34dd2f1b3cc7edd07fae75"
+      "path": "release/amind-v1-increment-2026-12-22/data/theme-catalog.jsonl",
+      "sha256": "f11c14cf62fac57aae60ce6035428ab525fabb6eefa095167de92beaee5cf8d9"
     },
     {
-      "path": "release/amind-v1-increment-2026-12-21/data/theme-membership.jsonl.gz",
-      "sha256": "a8813a2149ade06dc7ed22a530dee4cf87e3c2cbc480f5bf9321343a1bb1dff6"
+      "path": "release/amind-v1-increment-2026-12-22/data/theme-membership.jsonl.gz",
+      "sha256": "d26caf703dee55cff33d32d5515620bd7e7adccfdb8067807b753c5a71b38d8d"
     },
     {
-      "path": "release/amind-v1-increment-2026-12-21/data/version-audit.jsonl",
+      "path": "release/amind-v1-increment-2026-12-22/data/version-audit.jsonl",
       "sha256": "5d9ebbc3736f9984cdd75c9e3c06da901caefbe50fb561a4af6b680693dd11ea"
     },
     {
-      "path": "release/amind-v1-increment-2026-12-21/data/voice-profiles.jsonl",
-      "sha256": "777ee8f93263fbec6fb75dd15564b4a3f1d60da9c24151e1c0c81bc04f41972a"
+      "path": "release/amind-v1-increment-2026-12-22/data/voice-profiles.jsonl",
+      "sha256": "2e02c62630536774c742268e9bb1d7f655148ffd5ab306e8d211cf2c2b49cd03"
     }
   ]
 }

@@ -23,6 +23,7 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 
 import refresh_amind_sources as old
+import amind_channels as channels
 import package_amind_refresh as packaging
 import build_amind_skill_index as indexer
 
@@ -180,7 +181,18 @@ class Snapshot(old.Refresh):
         if 'claude-articles-feed' not in known:
             sources.append(dict(id='claude-articles-feed',url='https://claude.com/resources/articles/rss.xml',
                                 method='feed',publisher='Anthropic',lane='main'))
+        if self.date >= '2026-12-22':
+            sources.extend(r for r in channels.configured() if r['id'] not in known)
         return sources
+
+    def discover_channel(self, source, raw, fetch):
+        key=source['id']
+        if key not in channels.SOURCES:
+            return None
+        found, audit=channels.channel_entries(key,raw,self.date,fetch)
+        if audit:
+            putrows(self.release/'audits'/(key+'.jsonl'),audit)
+        return found
 
     def discover(self):
         super().discover()
@@ -222,7 +234,8 @@ class Snapshot(old.Refresh):
         selected={normalize(s['url']):dict(s,selection_reason=s.get('selection_reason','analysis-reviewed source')) for s in seeds}
         # Explicit reviewed URLs are always fetched. Only automatic additions
         # consume the discovery budget, even when the seed list alone is large.
-        seed_count=len(selected)
+        # Dedicated catalogs and filtered release sections are reviewed independently.
+        budget_used=0
         decisions=[]
         allowed={'anthropic.com','claude.com','claude.dev','alignment.anthropic.com','transformer-circuits.pub','jack-clark.net'}
         for r in rows(self.release/'audits/discovery.jsonl'):
@@ -230,7 +243,14 @@ class Snapshot(old.Refresh):
             translation=path.split('/')[1].lower() in {'ja','de','es','fr','ko','zh','zh-cn','zh-tw','pt','it','id','ru'}
             reason=''
             recent=old.parse_date(r.get('lastmod','')) >= self.a.since[:10] if r.get('lastmod') else False
-            if not translation and s.hostname in allowed:
+            if r.get('channel'):
+                kind=r['channel']
+                if channels.retained(kind,u):
+                    reason={'essay':'Author sitemap, signed personal essay',
+                            'recipe':'Claude Cookbook, method prose only',
+                            'dataset':'Anthropic dataset card or release documentation',
+                            'release':'Material dated change, selected bullets only'}[kind]
+            elif not translation and s.hostname in allowed:
                 if (s.hostname=='claude.com' and path.startswith('/changelog/') and u not in self.known
                         and r.get('native_publication_date','') >= self.a.since[:10]):
                     reason='native dated release note, including last-cutoff late arrivals'
@@ -248,14 +268,19 @@ class Snapshot(old.Refresh):
                 reason=''
             disposition='excluded_translation_alias' if translation else 'not_selected_no_new_publication_signal'
             if reason:
-                if len(selected)-seed_count<self.a.max_candidates:
+                if r.get('channel') or u in selected or budget_used < self.a.max_candidates:
+                    if not r.get('channel') and u not in selected:
+                        budget_used+=1
                     native=next((v for v in r.get('observed_urls',[]) if normalize(v)==u and v.startswith('https://')),u)
                     item={**r,'url':native,'selection_reason':reason}
-                    if r.get('native_publication_date'):
+                    if r.get('native_publication_date') and not r.get('channel'):
                         item.update(publication_date=r['native_publication_date'],date_source='https://claude.com/changelog')
                     selected.setdefault(u,item)
                 else: disposition='not_fetched_candidate_limit'
             if u in selected: disposition='selected_body_capture'
+            elif r.get('channel') and not reason:
+                disposition='catalog_metadata_only'
+                reason='Outside the general application, economic measurement and evaluation methods collection.'
             decisions.append({**r,'disposition':disposition,'reason':reason or 'Explicit scope or no qualifying new/recent article signal'})
         putrows(self.release/'audits/discovery-decisions.jsonl',decisions)
         putrows(self.release/'audits/collection-queue.jsonl',list(selected.values()))
@@ -279,11 +304,13 @@ class Snapshot(old.Refresh):
             if item.get('archive_sha256'):
                 raw,request=archived_request(archives,item)
             else:
-                raw,request=self.request(item['url'])
+                raw,request=self.request(item['url'].split('#',1)[0] if item.get('channel')=='release' else item['url'])
             record={**item,**request,'record_id':old.sid('am-refresh-',normalize(item['url']),16)}
             if request.get('ok'):
                 try:
-                    if item.get('academic_pdf'):
+                    if item.get('channel'):
+                        e=channels.article(raw,item)
+                    elif item.get('academic_pdf'):
                         pdf, proof = self.request(item['academic_pdf'])
                         if not proof.get('ok'):
                             raise ValueError('missing publication attachment')
@@ -378,6 +405,19 @@ class Snapshot(old.Refresh):
         return None
 
     def additional_artifact_ranges(self,unit,text):
+        if unit['canonical'].endswith('/3edfc1a7f947aa81841cf88305cb513f184c36ae.pdf'):
+            return [(0, text.index('## Page 5\n'), 'Cover, change history and contents'),
+                    (text.index('## Page 7\n'), len(text), 'Detailed scenarios outside the reviewed April overview')]
+        if unit['canonical'].endswith('/training/removing-inoculation-prompting'):
+            return [(text.index('## Experiment setup'), text.index('## Conclusion'),
+                     'Scenario fixtures and simulated conversations outside the deployment decision'),
+                    (text.index('## Acknowledgements'), len(text), 'Credits and references')]
+        if unit['canonical'].startswith('https://alignment.anthropic.com/training/'):
+            # Examples in the appendix are synthetic chats. Retain the entire source for review.
+            for boundary in ('\n## Acknowledgements', '\nBibTeX', '\n## Appendix'):
+                if boundary in text:
+                    return [(text.index(boundary), len(text), 'References or example training dialogues')]
+            return []
         if unit['canonical'].endswith('/ContemporaryMLforPhysicists.pdf'):
             # Keep the entire lecture text. Restrict claims to prose on goals,
             # generalization, datasets and open questions outside the contents.
@@ -508,7 +548,7 @@ class Snapshot(old.Refresh):
                     continue
             if pub and pub[:10]>self.date:
                 decisions.append({**d,'disposition':'future_publication','reason':'native publication follows collection cutoff'});continue
-            if len(text)<150:
+            if len(text)<150 and not r.get('channel'):
                 decisions.append({**d,'disposition':'metadata_only','reason':'no substantive body'});continue
             if digest in seen:
                 decisions.append({**d,'disposition':'duplicate_carrier','equivalent_analysis_unit_id':seen[digest]});continue
@@ -564,7 +604,9 @@ class Snapshot(old.Refresh):
         put(self.release/'audits/preparation-audit.json',{'analysis_units':len(units),'passages':len(passages),'publication_partitions':dict(collections.Counter(d.get('publication_partition') for d in decisions if d.get('analysis_unit_id'))),'source_dispositions':dict(collections.Counter(d['disposition'] for d in decisions))})
 
     def review(self):
-        if self.date == '2026-12-21':
+        if self.date == '2026-12-22':
+            import curate_amind_december_22 as curation
+        elif self.date == '2026-12-21':
             import curate_amind_december_21 as curation
         elif self.date == '2026-12-20':
             import curate_amind_december_20 as curation
@@ -669,10 +711,10 @@ class Snapshot(old.Refresh):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('stage',choices=['discover','collect','build','review','commit_checkpoints','all'])
-    p.add_argument('--date',default='2026-12-21');p.add_argument('--since',default='2026-12-20')
-    p.add_argument('--baseline',default='release/amind-v1-increment-2026-12-20')
-    p.add_argument('--release',default='release/amind-v1-increment-2026-12-21')
-    p.add_argument('--seeds',default='config/amind-refresh-2026-12-21-sources.json')
+    p.add_argument('--date',default='2026-12-22');p.add_argument('--since',default='2026-12-21')
+    p.add_argument('--baseline',default='release/amind-v1-increment-2026-12-21')
+    p.add_argument('--release',default='release/amind-v1-increment-2026-12-22')
+    p.add_argument('--seeds',default='config/amind-refresh-2026-12-22-sources.json')
     p.add_argument('--workers',type=int,default=10);p.add_argument('--max-candidates',type=int,default=220)
     p.add_argument('--max-bytes',type=int,default=96*1024*1024);p.add_argument('--retry-failed',action='store_true')
     p.add_argument('--deps',action='append',default=[])

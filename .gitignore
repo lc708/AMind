@@ -121,3 +121,10 @@ scripts/*
 !scripts/curate_amind_december_21.py
 !scripts/test_amind_december_21.py
 !scripts/test_amind_recovery_apps.py
+
+# December 22 recurring catalogs and selective release notes
+!config/amind-refresh-2026-12-22-sources.json
+!scripts/amind_channels.py
+!scripts/curate_amind_december_22.py
+!scripts/test_amind_december_22.py
+!scripts/test_amind_channel_apps.py

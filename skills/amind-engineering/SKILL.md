@@ -3,7 +3,7 @@ name: amind-engineering
 description: Build and improve LLM applications, agents, prompts, and skills through concrete engineering contracts, executable diagnostics and measured experiments. Use for prompt and harness audits, latency and cost optimization, model or API migration, SDK upgrades, conversation-state migration, agent implementation, and routing evaluation or hillclimbing work to AMind Eval Improve. Use this AMind application skill for engineering work, not for retrieving Anthropic's public positions or ordinary non-AI code changes.
 license: Apache-2.0; see LICENSE.txt and NOTICE.txt
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
   series: "AMind"
 ---
 
@@ -44,6 +44,10 @@ If `eval-improve` is missing, first check this checkout's `skills/eval-improve/S
 3. For provider/runtime details, check installed code and `--help` first. Use current official documentation via `openai-docs` when available, or the [source directory](references/sources.md). Match examples to the installed SDK and API surface. Do not invent field mappings or availability.
 4. Complete authorized local implementation and offline checks. A request to audit produces findings and a proposed patch; a request to fix or build authorizes the corresponding edits. Carry existing authorization forward without redundant confirmation.
 5. Establish run/spend limits before live model evaluation. CLI subscription usage and metered API spend are different accounting paths. Setup, local tests and report generation do not require model calls. A request to install a skill is not authorization to spend on benchmarks.
+
+## Verify delivery
+
+For a plugin rollout or a multi-turn CLI JSON result, follow [release evidence](references/release-evidence.md). Use `scripts/release_evidence.py` to check the target against the version actually observed by a member, or bind validated output to its expected turn. Recheck version-specific behavior on the deployed client.
 
 ## Make changes testable
 

@@ -24,8 +24,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'skills/amind/scripts'))
 import lifecycle
 
-DEFAULT_RELEASE = 'release/amind-v1-increment-2026-12-21'
-DEFAULT_BASE = 'release/amind-v1-increment-2026-12-20'
+DEFAULT_RELEASE = 'release/amind-v1-increment-2026-12-22'
+DEFAULT_BASE = 'release/amind-v1-increment-2026-12-21'
 TABLES = [('analysis-units', 'analysis_unit_id'), ('atomic-claims', 'claim_id'), ('passages', 'passage_id'),
           ('claim-attribution-audit', 'claim_id'), ('theme-membership', 'claim_id')]
 SUPPLEMENTS = {
@@ -98,7 +98,9 @@ def update_synthesis(data, base, release_id, date, units, claims, audits):
     new_ids = {c['claim_id'] for c in rows(data.parent / 'delta/atomic-claims.jsonl.gz')}
     direct_ids = {a['claim_id'] for a in audits if a['synthesis_disposition'] == 'eligible_for_source_level_synthesis'}
     supplements, voice_notes = SUPPLEMENTS, VOICE_NOTES
-    if date == '2026-12-21':
+    if date == '2026-12-22':
+        from curate_amind_december_22 import SUPPLEMENT_UPDATES
+    elif date == '2026-12-21':
         from curate_amind_december_21 import SUPPLEMENT_UPDATES
     elif date == '2026-12-20':
         # A targeted update keeps the dates and evidence of untouched supplements.
@@ -126,7 +128,7 @@ def update_synthesis(data, base, release_id, date, units, claims, audits):
             direct_synthesis_claim_count=len(direct), analysis_units_by_time_band=dict(sorted(bands.items())),
             direct_claims_by_voice_type=dict(sorted(Counter(claim_by_id[m['claim_id']]['voice']['voice_type'] for m in direct).items())),
             coverage_count_interpretation='all retained historical and current claims; current eligibility is applied during retrieval')
-        if date in ('2026-12-20','2026-12-21'):
+        if date in ('2026-12-20','2026-12-21','2026-12-22'):
             update = SUPPLEMENT_UPDATES.get(theme['theme_id'])
             if update:
                 note, suffixes = update
@@ -153,7 +155,7 @@ def update_synthesis(data, base, release_id, date, units, claims, audits):
         direct = [c for c in claims if c['claim_id'] in direct_ids and c['voice']['name'] == voice['name']]
         voice.update(direct_claim_count=len(direct), analysis_unit_count=len({c['evidence'][0]['analysis_unit_id'] for c in direct}),
                      count_scope=release_id)
-        if date not in ('2026-12-20','2026-12-21'):
+        if date not in ('2026-12-20','2026-12-21','2026-12-22'):
             voice.update(current_supplement_zh=voice_notes[voice['voice_id']], supplement_as_of=date,
                          supplement_review='AI synthesis; not human Gold',
                          supplement_claim_ids=[c['claim_id'] for c in direct if c['claim_id'] in new_ids][:4])
@@ -191,7 +193,7 @@ def seal(release, base, counts=None):
     return manifest['counts']
 
 
-def package(release=DEFAULT_RELEASE, base=DEFAULT_BASE, date='2026-12-21', skill_version='1.8.0', seal_only=False):
+def package(release=DEFAULT_RELEASE, base=DEFAULT_BASE, date='2026-12-22', skill_version='1.9.0', seal_only=False):
     release, base = paths(release, base)
     require_owned_release(release,base,date)
     if seal_only: return seal(release, base)
@@ -276,7 +278,7 @@ def package(release=DEFAULT_RELEASE, base=DEFAULT_BASE, date='2026-12-21', skill
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--release', default=DEFAULT_RELEASE); parser.add_argument('--base', default=DEFAULT_BASE)
-    parser.add_argument('--date', default='2026-12-21'); parser.add_argument('--skill-version', default='1.8.0')
+    parser.add_argument('--date', default='2026-12-22'); parser.add_argument('--skill-version', default='1.9.0')
     parser.add_argument('--seal-only', action='store_true'); args = parser.parse_args()
     print(json.dumps(package(args.release, args.base, args.date, args.skill_version, args.seal_only), indent=2))
 

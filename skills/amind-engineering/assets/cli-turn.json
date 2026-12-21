@@ -1,0 +1,9 @@
+{
+  "kind": "cli",
+  "version": "2.1.353",
+  "expected_turn": "turn-b",
+  "result_turn": "turn-b",
+  "earlier_results": ["turn-a"],
+  "structured_output": {"completed": true},
+  "schema_valid": true
+}

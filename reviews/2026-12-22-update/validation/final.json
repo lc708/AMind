@@ -1,0 +1,151 @@
+{
+  "verdict": "PASS",
+  "checked_at": "2026-12-22T02:22:57.780120+08:00",
+  "timezone": "Asia/Singapore",
+  "observed": "2026-12-22",
+  "observation_completed_at": "2026-12-21T18:06:45.031026+00:00",
+  "release": "amind-v1-increment-2026-12-22",
+  "baseline": "amind-v1-increment-2026-12-21",
+  "versions": {
+    "amind": "1.9.0",
+    "amind-fde": "0.4.0",
+    "amind-engineering": "0.8.0",
+    "eval-improve": "0.9.0"
+  },
+  "counts": {
+    "analysis_units": 2190,
+    "atomic_claims": 190685,
+    "equivalence_components": 189,
+    "new_claims": 8900,
+    "new_passages": 1818,
+    "new_units": 216,
+    "passages": 26962,
+    "reviewed_kernel_claims": 54
+  },
+  "lifecycle_decisions": 376,
+  "new_human_gold_rows": 0,
+  "tests": {
+    "total": 461,
+    "passed": 461,
+    "failures": 0,
+    "skipped": 0,
+    "knowledge": 184,
+    "applications": 277,
+    "by_suite": {
+      "test_amind_app_skills": 26,
+      "test_amind_behavior_regressions": 42,
+      "test_amind_billing_refresh": 29,
+      "test_amind_capability_kernel": 68,
+      "test_amind_channel_apps": 16,
+      "test_amind_december": 6,
+      "test_amind_december_19": 9,
+      "test_amind_december_20": 14,
+      "test_amind_december_21": 16,
+      "test_amind_december_22": 11,
+      "test_amind_december_apps": 20,
+      "test_amind_eval_reporting": 25,
+      "test_amind_fde": 11,
+      "test_amind_increment": 8,
+      "test_amind_october_curation": 28,
+      "test_amind_october_methods": 17,
+      "test_amind_october_package": 8,
+      "test_amind_recovery_apps": 19,
+      "test_amind_refresh": 20,
+      "test_amind_refresh_sources": 9,
+      "test_amind_series_installation": 4,
+      "test_amind_skill": 23,
+      "test_amind_snapshot_contracts": 22,
+      "test_amind_snapshot_package": 10
+    }
+  },
+  "verification": {
+    "current": "PASS",
+    "historical": "PASS",
+    "history_files_unchanged": 5958,
+    "installed": "PASS",
+    "files_matched": 147,
+    "source_files_verified": 117,
+    "release_files_including_manifest": 1186,
+    "index_sha256": "572d5369a05659b83c6c016c08221dd0d906685624aaf145d001b5ae4d74278d",
+    "local_links_checked": 241,
+    "knowledge_manifest_sha256": "1cd72ebcd06b524521656a863e31ef5454f0802c7dc71090e421cdfb37118e06",
+    "release_manifest_sha256": "13e738c67753bee296860c09f801cf451fef6e5af6abd944e7375e79f4813229"
+  },
+  "source_coverage": {
+    "body_captures": 223,
+    "configured_entry_points": 102,
+    "failed_entry_points": [
+      "anthropic-historical-policy-seeds",
+      "anthropic-notebook-current",
+      "anthropic-notebook-home",
+      "anthropic-notebook-sitemap",
+      "dario-archive",
+      "dario-verified-written-seeds",
+      "jared-kaplan-official-seeds",
+      "jared-kaplan-publications"
+    ],
+    "failed_selected_bodies": 0,
+    "retained_capture_records": 223,
+    "retained_metadata_only_records": 0,
+    "scope": "configured public entry points, reviewed new/backfill seeds and selected attachments; not complete internet or spoken-interview coverage"
+  },
+  "field": {
+    "sources": 39,
+    "indexed_sources": 37,
+    "locators": 88,
+    "passage_bound": 86
+  },
+  "channels": {
+    "jan-leike-essays": {
+      "url": "https://aligned.substack.com/sitemap.xml",
+      "mode": "recurring-primary",
+      "collected": 14,
+      "discovered": 14
+    },
+    "anthropic-datasets": {
+      "url": "https://huggingface.co/api/datasets?author=Anthropic",
+      "mode": "recurring-primary",
+      "collected": 21,
+      "discovered": 26
+    },
+    "claude-cookbook": {
+      "url": "https://platform.claude.com/cookbook/",
+      "mode": "recurring-primary",
+      "collected": 97,
+      "discovered": 102
+    },
+    "claude-platform-material-changes": {
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "mode": "material-changes-only",
+      "collected": 66,
+      "sections": 187,
+      "bullets": 445,
+      "material_bullets": 89
+    },
+    "claude-code-material-changes": {
+      "url": "https://code.claude.com/docs/en/changelog",
+      "mode": "material-changes-only",
+      "collected": 11,
+      "sections": 465,
+      "bullets": 12612,
+      "material_bullets": 14
+    }
+  },
+  "metadata_only": 10,
+  "economic_rows_verified": 16795492,
+  "new_quotes_checked": 8900,
+  "advanced": 94,
+  "scope": "Offline regression suites and local retrieval examples. Public captures are recorded in the release. No paid target or judge calls. Incomplete entry points retain prior checkpoints.",
+  "sha256": {
+    "application-checks.json": "3f64f08fb00b1847bb9654781f17530ff44094d53da99e8ee4bbbdc9d07529c9",
+    "december-21-snapshot.json": "a5f5d17ef6b746b7ba62ee4fbe92f405fa48ba46b7d1d2c299d5a588f45d523d",
+    "economic-index.json": "978ab0905fbf0689a5c696d723437ad5eddf4c96cd9d145da01b3d9f951d56d3",
+    "fde-2026-12-21.json": "d05eb4fe5e3fdbaaa155707acb760f17efc7b6df98dcd3f4bb407b38ada2f8b1",
+    "fde-sources.json": "f18d6ee6aac328055a57eda9dad7f3f9b56b82cc64d08f88187c90294cbea40a",
+    "installation.json": "e79b41f93b75987062be3d5c818896fe79b58722bd04f78d0e1d41f4530c4afe",
+    "knowledge-checks.json": "9ae85b7a86e61f44d24368fea7b5776dcf3da13c9dc9f516e1882440274c5481",
+    "knowledge-snapshot.json": "56c78677bc0051151adc899b1225fd8e12fc2987b8bda1c7786c504496e11dea",
+    "september-snapshot.json": "c17da5a3e339a65a0a3831ce9cd50ac698252e82ecd9d20125284f1956fa2398",
+    "v1-snapshot.json": "f9cb56dd880899ab8ac8c9988be431a22c42335db13749aa8fc1e9443b7e9c53"
+  }
+}
