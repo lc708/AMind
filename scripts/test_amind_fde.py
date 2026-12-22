@@ -27,7 +27,7 @@ SOURCES = {s['id']: s for s in DATA['sources']}
 
 class FieldEvidence(unittest.TestCase):
     def test_provenance_and_unique_ids(self):
-        snapshot = json.loads((ROOT / 'reviews/2026-12-22-update/validation/fde-sources.json').read_text())
+        snapshot = json.loads((ROOT / 'reviews/2026-12-22-methods/validation/fde-sources.json').read_text())
         self.assertEqual(DATA['observed'], snapshot['observed'])
         self.assertEqual(set(SOURCES), set(snapshot['captures']))
         self.assertEqual(snapshot['verified_locators'],

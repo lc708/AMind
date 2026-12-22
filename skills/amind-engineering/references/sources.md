@@ -1,6 +1,8 @@
 # Provenance and current documentation
 
-Engineering 0.8.0 was checked on 2026-12-22 against [Anthropic's claude-api skill](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api) at `c82f95bc9d46711013adb11f692bcd915f559ce0` (2026-12-04). The upstream SKILL.md digest is `d5907e45353aa67e513b800cc7c68a7f869e254f3a3bbd94e295b459e4fd9118`. The Apache 2.0 license is retained. This is an independent adaptation.
+The [incident review guide](incident-review.md) credits three Cookbook examples. The local record checker combines their investigation, approval and event review ideas in a synthetic fixture.
+
+Engineering 0.9.0 was checked on 2026-12-22 against [Anthropic's claude-api skill](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api) at `c82f95bc9d46711013adb11f692bcd915f559ce0` (2026-12-04). The upstream SKILL.md digest is `d5907e45353aa67e513b800cc7c68a7f869e254f3a3bbd94e295b459e4fd9118`. The Apache 2.0 license is retained. This is an independent adaptation.
 
 [Release evidence](release-evidence.md) records the separate platform and CLI notes used for the local rollout and result checks. The upstream skill revision stayed fixed.
 

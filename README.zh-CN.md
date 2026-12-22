@@ -25,9 +25,9 @@
 
 ## 60 秒开始
 
-AMind 包含三个可独立安装的应用技能。[amind-fde 0.4.0](skills/amind-fde/SKILL.md) 汇集 39 个来源的 88 条转述，可核验经济指数文件。[amind-engineering 0.8.0](skills/amind-engineering/SKILL.md) 核对插件实际交付版本与多回合输出归属。[eval-improve 0.9.0](skills/eval-improve/SKILL.md) 在配对样本上核对质量、等待时间、失败和成本。详见[系列安装与使用](AMIND-SERIES.md)。
+三个应用技能可单独安装。[amind-fde 0.5.0](skills/amind-fde/SKILL.md) 用 45 个来源的 101 条转述支持交付判断。[amind-engineering 0.9.0](skills/amind-engineering/SKILL.md) 核对事故记录里的审批、变更版本和事件引文。[eval-improve 0.10.0](skills/eval-improve/SKILL.md) 核对评测版本、预览样本重叠和预测台账。参见[安装与使用](AMIND-SERIES.md)。
 
-AMind **1.9.0** 的公开资料观察截至 **2026-12-22 02:06**（新加坡时间）。[本次更新](release/amind-v1-increment-2026-12-22/reports/update.zh-CN.md) 增加 216 个分析单元、8,900 条论断。Jan Leike 个人文章、Anthropic 数据集和 Claude Cookbook 纳入常规采集，两份发布日志仅选中 103 条重要变更。102 个采集入口中 94 个通过验证，8 个保留上次检查时间。详见[来源明细](release/amind-v1-increment-2026-12-22/reports/source-inventory.zh-CN.md)、[上次快照](release/amind-v1-increment-2026-12-21/manifest.json)和[当前清单](skills/amind/data/manifest.json)。
+AMind **1.9.1** 于新加坡时间 **2026-12-22 08:25** 完成[专项补录](release/amind-v1-increment-2026-12-22-methods/reports/update.zh-CN.md)，从 6 项公开材料选取方法说明，新增 22 条知识。另 4 项保留目录记录。本次沿用[同日首版](release/amind-v1-increment-2026-12-22/README.md)的发现记录和检查点，三个常规渠道持续采集，两份发布日志只收重要变更。参见[十项材料清单](release/amind-v1-increment-2026-12-22-methods/reports/source-inventory.zh-CN.md)和[当前清单](skills/amind/data/manifest.json)。
 
 先安装 [Git LFS](https://git-lfs.com/)，再获取完整知识索引：
 
@@ -178,7 +178,7 @@ python3 -B release/amind-v1/amind.py search "model welfare" --limit 5
 python3 -B release/amind-v1/amind.py show nuwa1-claim-f169332e5fa3d349672a254d
 ```
 
-以上命令审计的是原始 v1 历史快照。小型高可信评测优先读取 [`representative-evidence-review.jsonl`](release/amind-v1/data/representative-evidence-review.jsonl)。自定义当前检索应选择 [manifest](skills/amind/data/manifest.json) 指向的发布包：目前为 [`atomic-claims.jsonl.gz`](release/amind-v1-increment-2026-12-22/data/atomic-claims.jsonl.gz) 连接 [`analysis-units.jsonl.gz`](release/amind-v1-increment-2026-12-22/data/analysis-units.jsonl.gz)，并应用 manifest 绑定的时效资格与归属过滤，详见[检索规则](skills/amind/references/retrieval.md)；也可以直接使用已实现这些规则的 `query.py`。未经筛选的原始流包含历史与转述内容，不能直接用于回答当前机构立场。
+以上命令审计的是原始 v1 历史快照。小型高可信评测优先读取 [`representative-evidence-review.jsonl`](release/amind-v1/data/representative-evidence-review.jsonl)。自定义当前检索应选择 [manifest](skills/amind/data/manifest.json) 指向的发布包：目前为 [`atomic-claims.jsonl.gz`](release/amind-v1-increment-2026-12-22-methods/data/atomic-claims.jsonl.gz) 连接 [`analysis-units.jsonl.gz`](release/amind-v1-increment-2026-12-22-methods/data/analysis-units.jsonl.gz)，并应用 manifest 绑定的时效资格与归属过滤，详见[检索规则](skills/amind/references/retrieval.md)；也可以直接使用已实现这些规则的 `query.py`。未经筛选的原始流包含历史与转述内容，不能直接用于回答当前机构立场。
 
 ## 跨 Agent 使用
 
@@ -196,7 +196,7 @@ python3 -B scripts/verify_amind_increment.py --historical
 python3 -B scripts/verify_amind_application_skills.py --output .codex-tmp/application-checks.json
 ```
 
-完整 SQLite 索引合并原始 v1 与截至当前 manifest 的各日期增量；54 条 Gold 保留原样，被更正或取代的证据也保留原始身份与段落。每个数据文件都有 SHA-256 和行数清单。`verify_amind_increment.py` 选择当前包的验证器，`--historical` 独立检查 9 月快照。主库和三个配套技能的回归结果见[12 月 22 日验证记录](reviews/2026-12-22-update/validation/final.json)。10 月 19 日基线为 220 项。应用检查使用本地夹具、没有真实模型调用。历史[10 月 18 日新旧对照报告](reviews/2026-10-18-comparison/report.zh-CN.md)记录了所测知识／时效任务和 helper 合同的改善；技能引导的模型工程与评估任务持平。对照共 24 次 CLI 任务执行，覆盖 12 个配对任务，每个任务每版仅运行一次，不能据此声称普遍优于旧版。
+完整 SQLite 索引合并原始 v1 与截至当前 manifest 的各日期增量；54 条 Gold 保留原样，被更正或取代的证据也保留原始身份与段落。每个数据文件都有 SHA-256 和行数清单。`verify_amind_increment.py` 选择当前包的验证器，`--historical` 独立检查 9 月快照。主库和三个配套技能的回归结果见[12 月 22 日验证记录](reviews/2026-12-22-methods/validation/final.json)。10 月 19 日基线为 220 项。应用检查使用本地夹具、没有真实模型调用。历史[10 月 18 日新旧对照报告](reviews/2026-10-18-comparison/report.zh-CN.md)记录了所测知识／时效任务和 helper 合同的改善；技能引导的模型工程与评估任务持平。对照共 24 次 CLI 任务执行，覆盖 12 个配对任务，每个任务每版仅运行一次，不能据此声称普遍优于旧版。
 
 工作场景三轮对照经评分语义修正后，工程仅网关出现一次拒绝合同差异，其余工程／评测任务持平；政策题的引用支持有所改善。42 次主执行、6 次确认、评分器修正与工具配置偏差见[工作场景评估报告](reviews/2026-10-19-workplace/report.zh-CN.md)。
 

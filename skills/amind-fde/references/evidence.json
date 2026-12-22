@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "observed": "2026-12-22",
   "sources": [
     {
@@ -1270,6 +1270,194 @@
           "locator": "difficult to evaluate reliably",
           "summary": "对判据模糊的任务，先用真实样本确认复核人之间的分歧。",
           "amind_claim_id": "nuwa1-claim-4794bfdba1ca3762255e38aa"
+        }
+      ]
+    },
+    {
+      "id": "benchrevision",
+      "title": "BioMysteryBench (full set)",
+      "url": "https://huggingface.co/datasets/Anthropic/BioMysteryBench-full",
+      "date": null,
+      "kind": "dataset",
+      "author": "Anthropic",
+      "topics": [
+        "BioMysteryBench",
+        "v11",
+        "基准修订",
+        "评测集",
+        "答案审核",
+        "版本漂移"
+      ],
+      "limit": "只使用公开说明。原研究题量与 v11 分开报告，旧分数须在同一版上复测。",
+      "claims": [
+        {
+          "id": "benchrevision-01",
+          "locator": "90 mystery-bioinformatics problems",
+          "summary": "v11 完整集为 90 题。报告样本规模时写明版本。",
+          "amind_claim_id": "nuwa1-claim-b97f39219ca57b09f762f483"
+        },
+        {
+          "id": "benchrevision-02",
+          "locator": "after an answer-key audit",
+          "summary": "2026 年 7 月版本经答案审核删除 9 题，修订 24 题。题量变化与题目修订分别记录。",
+          "amind_claim_id": "nuwa1-claim-2c1c488b6d7c9995c16fc400"
+        }
+      ]
+    },
+    {
+      "id": "benchpreview",
+      "title": "BioMysteryBench (preview)",
+      "url": "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview",
+      "date": null,
+      "kind": "dataset",
+      "author": "Anthropic",
+      "topics": [
+        "BioMysteryBench",
+        "预览集",
+        "子集",
+        "去重",
+        "演示样本"
+      ],
+      "limit": "预览集只用于理解覆盖范围，不能作为另一批独立验收样本。",
+      "claims": [
+        {
+          "id": "benchpreview-01",
+          "locator": "5-problem preview",
+          "summary": "5 题预览来自同一基准，统计完整集规模时不能重复加总。",
+          "amind_claim_id": "nuwa1-claim-12f0d5d65ebc09298c6ad8ca"
+        },
+        {
+          "id": "benchpreview-02",
+          "locator": "preview refreshed",
+          "summary": "v11 预览题目也有替换。对照结果时保留对应版本。",
+          "amind_claim_id": "nuwa1-claim-34b3493f822c63cd41cb938d"
+        }
+      ]
+    },
+    {
+      "id": "prospective",
+      "title": "ShellFold predictions",
+      "url": "https://huggingface.co/datasets/Anthropic/shellfold-predictions",
+      "date": null,
+      "kind": "dataset",
+      "author": "Anthropic",
+      "topics": [
+        "ShellFold",
+        "前瞻验证",
+        "预测锁定",
+        "失败样本",
+        "时间戳"
+      ],
+      "limit": "仅记录验证方式。提前锁定不能证明预测正确，也不能证明客户收益。",
+      "claims": [
+        {
+          "id": "prospective-01",
+          "locator": "160 prospective ones",
+          "summary": "公开说明保留错误预测，并记录了 160 条在结果公开前已锁定的预测。",
+          "amind_claim_id": "nuwa1-claim-61b7bb33067a19708f736ba3"
+        }
+      ]
+    },
+    {
+      "id": "incident",
+      "title": "The site reliability agent",
+      "url": "https://platform.claude.com/cookbook/claude-agent-sdk-03-the-site-reliability-agent",
+      "date": "2026-02-16",
+      "kind": "cookbook",
+      "author": "Ben Lehrburger, Isabella He",
+      "topics": [
+        "故障处置",
+        "只读调查",
+        "复盘",
+        "恢复验证",
+        "授权"
+      ],
+      "limit": "模拟运维案例。实际生产权限以客户批准为准。",
+      "claims": [
+        {
+          "id": "incident-01",
+          "locator": "read-only tools",
+          "summary": "把只读诊断和执行变更分成两个阶段。",
+          "amind_claim_id": "nuwa1-claim-7e7abcf85c8b3fadfd9a1439"
+        },
+        {
+          "id": "incident-02",
+          "locator": "before authorizing remediation",
+          "summary": "需要时先让人复核诊断，再批准处置。",
+          "amind_claim_id": "nuwa1-claim-9b0f7623fd54dfb58f7d5a9a"
+        },
+        {
+          "id": "incident-03",
+          "locator": "re-checking health metrics",
+          "summary": "处置后重新检查健康指标，不能仅凭执行成功就宣布恢复。",
+          "amind_claim_id": "nuwa1-claim-1c371b8f888fc6f1a3962c5a"
+        }
+      ]
+    },
+    {
+      "id": "sessionreview",
+      "title": "Review your agents' sessions for security issues with Claude",
+      "url": "https://platform.claude.com/cookbook/managed-agents-cma-agent-security-review",
+      "date": "2026-10-16",
+      "kind": "cookbook",
+      "author": "Brad Abrams",
+      "topics": [
+        "会话审计",
+        "证据核对",
+        "事后复核",
+        "矛盾判定",
+        "人工复核"
+      ],
+      "limit": "审查范围由已记录的事件决定。事后复核无法代替事前授权。",
+      "claims": [
+        {
+          "id": "sessionreview-01",
+          "locator": "event it cites",
+          "summary": "逐条核对审计引文是否来自标注的事件。",
+          "amind_claim_id": "nuwa1-claim-d66c4f267519a790d296f024"
+        },
+        {
+          "id": "sessionreview-02",
+          "locator": "marked inconsistent",
+          "summary": "标签、等级与发现不一致时标记冲突并安排复审。",
+          "amind_claim_id": "nuwa1-claim-317276fec2732bd27d27bbeb"
+        },
+        {
+          "id": "sessionreview-03",
+          "locator": "blocks nothing",
+          "summary": "审计在会话结束后执行，无法阻止已经发生的动作。",
+          "amind_claim_id": "nuwa1-claim-a24c0835499c1c3d167f6e76"
+        }
+      ]
+    },
+    {
+      "id": "approvaltrace",
+      "title": "Build an SRE incident response agent with Claude Managed Agents",
+      "url": "https://platform.claude.com/cookbook/managed-agents-sre-incident-responder",
+      "date": "2026-04-10",
+      "kind": "cookbook",
+      "author": "Gagan Bhat",
+      "topics": [
+        "人工审批",
+        "操作手册",
+        "变更批准",
+        "合并审批",
+        "交接",
+        "轨迹"
+      ],
+      "limit": "教程使用模拟集成。技术演示无法代替真实审批和恢复记录。",
+      "claims": [
+        {
+          "id": "approvaltrace-01",
+          "locator": "runbook conventions",
+          "summary": "把团队的操作手册约定写入技能，让智能体知道从哪里查证。",
+          "amind_claim_id": "nuwa1-claim-d2f16794f384057ec203f376"
+        },
+        {
+          "id": "approvaltrace-02",
+          "locator": "approve before merging",
+          "summary": "把拟议变更交给人审批，合并权限与提案权限分开。",
+          "amind_claim_id": "nuwa1-claim-1742d20fff856f300901eed1"
         }
       ]
     }

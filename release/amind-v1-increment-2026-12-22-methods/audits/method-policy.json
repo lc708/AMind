@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "methods": [
+    {
+      "url": "https://huggingface.co/datasets/Anthropic/BioMysteryBench-full",
+      "channel": "dataset",
+      "topic": "benchmark_revision",
+      "title": "BioMysteryBench (full set)",
+      "authors": [],
+      "published_at": "",
+      "excerpts": [
+        "BioMysteryBench is provided for evaluation and benchmarking only.",
+        "90 mystery-bioinformatics problems.",
+        "v11 (2026-07): 9 problems removed and 24 problems edited after an answer-key audit — see CHANGELOG.md."
+      ],
+      "paragraph_sha256": [
+        "d279f1b0a1a77e40c6ade122ce0b3eb126384c0d9f705821a70d0074bb5b637d",
+        "4972ec7025c9408a76784bac910ee85a659af9ea80a54cdd3cad1a5ce565b860",
+        "d1c69aaac6c0a3f7adb1ca1f6438311f056f34532a14835bf794969d7575ed84"
+      ]
+    },
+    {
+      "url": "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview",
+      "channel": "dataset",
+      "topic": "benchmark_preview",
+      "title": "BioMysteryBench (preview)",
+      "authors": [],
+      "published_at": "",
+      "excerpts": [
+        "A 5-problem preview of BioMysteryBench, a bioinformatics research benchmark created by Anthropic.",
+        "v11 (2026-07): preview refreshed — hb022 and hb053 were removed from the benchmark; hb024 and hb035 replace them here."
+      ],
+      "paragraph_sha256": [
+        "71f67c602d3331009eff4162a975ae58f60da0fdec2fffff7bff051115963dce",
+        "daf38893bc2a62639e8ffb94f72211dc4dcedd164702a248434e14c2000619f8"
+      ]
+    },
+    {
+      "url": "https://huggingface.co/datasets/Anthropic/shellfold-predictions",
+      "channel": "dataset",
+      "topic": "prospective_evaluation",
+      "title": "ShellFold predictions",
+      "authors": [],
+      "published_at": "",
+      "excerpts": [
+        "It includes wrong predictions, and 160 prospective ones that were locked (fixed by a checksum) before their structures were in the PDB."
+      ],
+      "paragraph_sha256": [
+        "626a558778359e81a091646e2e6768c4ef15bd200ad6c83cfb6103a94fdd5e58"
+      ]
+    },
+    {
+      "url": "https://platform.claude.com/cookbook/claude-agent-sdk-03-the-site-reliability-agent",
+      "channel": "recipe",
+      "topic": "investigation_and_remediation",
+      "title": "The site reliability agent",
+      "authors": [
+        "Ben Lehrburger",
+        "Isabella He"
+      ],
+      "published_at": "2026-02-16",
+      "excerpts": [
+        "How to structure human-in-the-loop workflows that separate investigation from remediation, so you control when agents act autonomously",
+        "This is a separate step because in production, you might want a human to review the diagnosis before authorizing remediation.",
+        "Investigation: Diagnosed the root cause using read-only tools",
+        "Change review — Validate config changes against a checklist before applying them",
+        "Verify the fix by re-checking health metrics",
+        "Post-mortem templates — Standardize post-mortem structure to match your organization's format"
+      ],
+      "paragraph_sha256": [
+        "0f6c541abaa5e48965b2b3391318c528ecdcf990fb9a59b175231de7b1b50d80",
+        "c14a41196c64916afb75c6b3f4d94cdf819a499ab9beedf9038bb9179a719511",
+        "7aa5629a04db837a14511409f47663b534af2cc41cedb1a1cedf1331b8b89904",
+        "15eafb24f6e41efcf0cbe23a10b267d3971715842283de32834345a0f6a15507",
+        "54efde77eaf4f4304095bc08f59f893fbfbefaedd25a5f7874ae3d62123b6abe",
+        "720e0d99571106438d634eebba35f6a99bb941906869b917019e103d5f200fa7"
+      ]
+    },
+    {
+      "url": "https://platform.claude.com/cookbook/managed-agents-cma-agent-security-review",
+      "channel": "recipe",
+      "topic": "session_review",
+      "title": "Review your agents' sessions for security issues with Claude",
+      "authors": [
+        "Brad Abrams"
+      ],
+      "published_at": "2026-10-16",
+      "excerpts": [
+        "You get a ranked list of the sessions worth a person's attention, with quoted evidence for each.",
+        "Every evidence quote is looked up in the event it cites.",
+        "A verdict whose labels, band and findings disagree is marked inconsistent and its session reviewed once more.",
+        "Every Act and Look session goes to a person.",
+        "The review runs after a session ends and blocks nothing."
+      ],
+      "paragraph_sha256": [
+        "b13cfa63612c910321546492f962dc7a8d8e247d9e321a231f86d5dbc54e318d",
+        "006ad679fd3d2c366e89d7de5afbfa16f7281ea59c3719e5a394f79ecf49a0e7",
+        "006ad679fd3d2c366e89d7de5afbfa16f7281ea59c3719e5a394f79ecf49a0e7",
+        "75a969815b11bb8589c3c357430a7f86c0c9ccc34faeff009f49ed405e218c45",
+        "abd9ad1b70fbeff508ad6e6503a447dd9a87200596a364c5c3e5f7e46350fe0a"
+      ]
+    },
+    {
+      "url": "https://platform.claude.com/cookbook/managed-agents-sre-incident-responder",
+      "channel": "recipe",
+      "topic": "approval_and_trace",
+      "title": "Build an SRE incident response agent with Claude Managed Agents",
+      "authors": [
+        "Gagan Bhat"
+      ],
+      "published_at": "2026-04-10",
+      "excerpts": [
+        "A Skill teaches the agent your team's runbook conventions, so it knows where to look.",
+        "Custom tools let it open a pull request and ask a human to approve before merging — your code handles those calls, so you decide what \"open a PR\" actually does.",
+        "The Anthropic Console records every step automatically, providing you complete observability.",
+        "Gate a destructive action behind human approval",
+        "Read the full session trace in the Console"
+      ],
+      "paragraph_sha256": [
+        "dc19da7ce0163d72320f2a85826b57a65f1f6f4ade5b841ffcdc07644fc8df9e",
+        "a4c0c607d7817b1ebcb1da7fdeebe78b9c3318088fcd68173922a603b6cafba5",
+        "4a719a654daa51a9662361a880ca78de85532b64ecb8b90bcb933dab529a8538",
+        "4ca944ef142b14da050430e9dc10fbff025d06a428e5287113f0b814bdfb6a1f",
+        "8560c2a517b43cefc27faed2665db508cc4885bef549822e410bb4955c653fc9"
+      ]
+    }
+  ],
+  "catalog_only": [
+    "https://huggingface.co/datasets/Anthropic/claude-protein-binder-design",
+    "https://huggingface.co/datasets/Anthropic/scorpion-toxin-binder-design",
+    "https://platform.claude.com/cookbook/claude-agent-sdk-06-the-vulnerability-detection-agent",
+    "https://platform.claude.com/cookbook/tool-use-threat-intel-enrichment-agent"
+  ]
+}

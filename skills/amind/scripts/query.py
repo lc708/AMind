@@ -133,7 +133,7 @@ def load_manifest(data_root: Path) -> dict[str, Any]:
     require(manifest.get("schema_name") == MANIFEST_SCHEMA, "invalid AMind skill manifest schema")
     require(manifest.get("schema_version") == 1, "unsupported AMind skill manifest version")
     require(manifest.get("skill_id") == "amind", "invalid AMind skill identity")
-    require(bool(re.fullmatch(r"amind-v1(?:-increment-\d{4}-\d{2}-\d{2})?", str(manifest.get("release_id", "")))), "invalid AMind release identity")
+    require(lifecycle.valid_release_id(manifest.get("release_id")), "invalid AMind release identity")
     counts = manifest.get("counts")
     require(isinstance(counts, dict), "missing AMind skill counts")
     for field in (

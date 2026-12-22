@@ -24,6 +24,7 @@ import xml.etree.ElementTree as ET
 
 import refresh_amind_sources as old
 import amind_channels as channels
+import amind_methods as methods
 import package_amind_refresh as packaging
 import build_amind_skill_index as indexer
 
@@ -189,12 +190,14 @@ class Snapshot(old.Refresh):
         key=source['id']
         if key not in channels.SOURCES:
             return None
-        found, audit=channels.channel_entries(key,raw,self.date,fetch)
+        found, audit=channels.channel_entries(key,raw,self.date,fetch,review_metadata=self.release.name!=methods.BASE)
         if audit:
             putrows(self.release/'audits'/(key+'.jsonl'),audit)
         return found
 
     def discover(self):
+        if self.release.name==methods.RELEASE:
+            return methods.discover(self)
         super().discover()
         # Keep static seed checks separate from link enumeration. A configured
         # URL is not evidence that discovery actually reached that source.
@@ -229,23 +232,41 @@ class Snapshot(old.Refresh):
         put(self.release/'audits/source-checkpoints.json',ledger)
 
     def select(self):
-        seeds=json.loads((ROOT/self.a.seeds).read_text())
+        supplement=self.release.name==methods.RELEASE
+        legacy=self.release.name==methods.BASE
+        seeds=[] if supplement or not self.a.seeds else json.loads((ROOT/self.a.seeds).read_text())
+        candidates='method-candidates.jsonl' if supplement else 'discovery.jsonl'
         prior_urls={normalize(s['url']) for s in rows(self.base/'audits/discovery.jsonl')}
-        selected={normalize(s['url']):dict(s,selection_reason=s.get('selection_reason','analysis-reviewed source')) for s in seeds}
+        selected={}
+        for seed in seeds:
+            url=normalize(seed['url'])
+            if url in methods.policy()[1] or url in methods.policy()[0]:
+                # These sources always follow their catalog decision, including explicit seed lists.
+                continue
+            selected[url]=dict(seed,selection_reason=seed.get('selection_reason','analysis-reviewed source'))
         # Explicit reviewed URLs are always fetched. Only automatic additions
         # consume the discovery budget, even when the seed list alone is large.
         # Dedicated catalogs and filtered release sections are reviewed independently.
         budget_used=0
         decisions=[]
         allowed={'anthropic.com','claude.com','claude.dev','alignment.anthropic.com','transformer-circuits.pub','jack-clark.net'}
-        for r in rows(self.release/'audits/discovery.jsonl'):
+        for r in rows(self.release/'audits'/candidates):
+            if supplement:
+                # The previous classification is retained separately in method-candidates.
+                r={k:v for k,v in r.items() if k not in ('disposition','reason')}
             u=normalize(r['url']);s=urllib.parse.urlsplit(u);path=s.path
             translation=path.split('/')[1].lower() in {'ja','de','es','fr','ko','zh','zh-cn','zh-tw','pt','it','id','ru'}
             reason=''
             recent=old.parse_date(r.get('lastmod','')) >= self.a.since[:10] if r.get('lastmod') else False
             if r.get('channel'):
                 kind=r['channel']
-                if channels.retained(kind,u):
+                mode=methods.route(kind,u,legacy=legacy,signals=r.get('review_signals',''))
+                if mode!='prose':
+                    selected.pop(u,None)
+                if mode=='methods_only':
+                    r={**r,'capture_mode':mode}
+                    reason='Approved public methodology excerpts only'
+                elif mode=='prose':
                     reason={'essay':'Author sitemap, signed personal essay',
                             'recipe':'Claude Cookbook, method prose only',
                             'dataset':'Anthropic dataset card or release documentation',
@@ -280,7 +301,11 @@ class Snapshot(old.Refresh):
             if u in selected: disposition='selected_body_capture'
             elif r.get('channel') and not reason:
                 disposition='catalog_metadata_only'
-                reason='Outside the general application, economic measurement and evaluation methods collection.'
+                if mode=='review_required':
+                    disposition='pending_method_review'
+                    reason='Check method prose for portability and traceable evidence before collecting specialized material.'
+                else:
+                    reason='Catalog only under the recorded source policy.'
             decisions.append({**r,'disposition':disposition,'reason':reason or 'Explicit scope or no qualifying new/recent article signal'})
         putrows(self.release/'audits/discovery-decisions.jsonl',decisions)
         putrows(self.release/'audits/collection-queue.jsonl',list(selected.values()))
@@ -301,7 +326,9 @@ class Snapshot(old.Refresh):
         archives = archive_bodies(self.release) if any(i.get('archive_sha256') for i in queue) else {}
 
         def one(item):
-            if item.get('archive_sha256'):
+            if item.get('capture_mode')=='methods_only':
+                raw,request=methods.capture(self,item['url'])
+            elif item.get('archive_sha256'):
                 raw,request=archived_request(archives,item)
             else:
                 raw,request=self.request(item['url'].split('#',1)[0] if item.get('channel')=='release' else item['url'])
@@ -393,6 +420,9 @@ class Snapshot(old.Refresh):
         summary.update(retained_capture_records=len(retained),retained_metadata_only_records=sum(
             urllib.parse.urlsplit(r.get('canonical_url') or r['url']).path.startswith('/research/team/') for r in retained),
             record_inventory_scope='selected source URLs and their PDF attachments; prior candidate captures remain in the record inventory, including excluded team navigation')
+        if self.release.name==methods.RELEASE:
+            summary.update(retained_metadata_only_records=len(methods.policy()[1]),
+                           record_inventory_scope='Six approved public method selections. Four other decisions retain catalog metadata without body requests.')
         put(self.release/'audits/collection-summary.json',summary)
         print(json.dumps(summary),flush=True)
 
@@ -603,8 +633,15 @@ class Snapshot(old.Refresh):
         self.extract(units,passages,decisions,versions,texts)
         put(self.release/'audits/preparation-audit.json',{'analysis_units':len(units),'passages':len(passages),'publication_partitions':dict(collections.Counter(d.get('publication_partition') for d in decisions if d.get('analysis_unit_id'))),'source_dispositions':dict(collections.Counter(d['disposition'] for d in decisions))})
 
+    def reviewed_excerpt(self,unit,quote):
+        if unit.get('extraction',{}).get('native_extractor')!=methods.FORMAT:
+            return False
+        return quote in methods.policy()[0][unit['canonical']]['excerpts']
+
     def review(self):
-        if self.date == '2026-12-22':
+        if self.release.name==methods.RELEASE:
+            import curate_amind_methods as curation
+        elif self.date == '2026-12-22':
             import curate_amind_december_22 as curation
         elif self.date == '2026-12-21':
             import curate_amind_december_21 as curation
@@ -649,6 +686,9 @@ class Snapshot(old.Refresh):
         import verify_amind_snapshot
         verified=verify_amind_snapshot.verify(self.release,self.base,require_current=True)
         ledger=json.loads((self.release/'audits/source-checkpoints.json').read_text())
+        if self.release.name==methods.RELEASE:
+            # A focused recheck can never advance a whole catalog checkpoint.
+            return ledger
         queue=rows(self.release/'audits/collection-queue.jsonl')
         discovery={normalize(r['url']):r for r in rows(self.release/'audits/discovery.jsonl')}
         records={normalize(r['url']):r for p in (self.sources/'records').glob('*.json') for r in [json.loads(p.read_text())]}
@@ -683,7 +723,7 @@ class Snapshot(old.Refresh):
                     if '.pdf' in url.lower() and (host.endswith('anthropic.com') or host=='cdn.sanity.io' or (link.get('alternate_sha256') and host=='assets.claude.com')):
                         if not resolved(records.get(normalize(url))):unresolved[source_id].append(url)
         for item in rows(self.release/'audits/discovery-decisions.jsonl'):
-            if item['disposition']=='not_fetched_candidate_limit':
+            if item['disposition'] in ('not_fetched_candidate_limit','pending_method_review'):
                 for source_id in item.get('sources',[]):unresolved[source_id].append(item['url'])
         # A ledger timestamp may be set for a static list even when no URL
         # was contacted. Use actual fetch receipts to distinguish a failed
@@ -711,10 +751,10 @@ class Snapshot(old.Refresh):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('stage',choices=['discover','collect','build','review','commit_checkpoints','all'])
-    p.add_argument('--date',default='2026-12-22');p.add_argument('--since',default='2026-12-21')
-    p.add_argument('--baseline',default='release/amind-v1-increment-2026-12-21')
-    p.add_argument('--release',default='release/amind-v1-increment-2026-12-22')
-    p.add_argument('--seeds',default='config/amind-refresh-2026-12-22-sources.json')
+    p.add_argument('--date',default='2026-12-22');p.add_argument('--since',default='2026-12-22')
+    p.add_argument('--baseline',default='release/'+methods.BASE)
+    p.add_argument('--release',default='release/'+methods.RELEASE)
+    p.add_argument('--seeds',default=None)
     p.add_argument('--workers',type=int,default=10);p.add_argument('--max-candidates',type=int,default=220)
     p.add_argument('--max-bytes',type=int,default=96*1024*1024);p.add_argument('--retry-failed',action='store_true')
     p.add_argument('--deps',action='append',default=[])

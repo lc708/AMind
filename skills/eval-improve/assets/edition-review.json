@@ -1,0 +1,12 @@
+{
+  "baseline": {"benchmark":"delivery-demo","edition":"v2","split":"test","answer_key":"key-v2","grader":"exact-v1","budget":"one attempt","case_ids":["a","b"]},
+  "candidate": {"benchmark":"delivery-demo","edition":"v2","split":"test","answer_key":"key-v2","grader":"exact-v1","budget":"one attempt","case_ids":["b","a"]},
+  "preview_ids":["example"],
+  "prospective": {
+    "registered_ids":["forecast-1","forecast-2"],
+    "results":[
+      {"id":"forecast-1","receipt":"demo-a","locked_at":"2026-11-02T09:00:00Z","revealed_at":"2026-11-03T09:00:00Z","outcome":"correct"},
+      {"id":"forecast-2","receipt":"demo-b","locked_at":"2026-11-02T09:00:00Z","revealed_at":"2026-11-03T09:00:00Z","outcome":"incorrect"}
+    ]
+  }
+}

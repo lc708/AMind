@@ -12,6 +12,12 @@ from zoneinfo import ZoneInfo
 KINDS = {'corrected', 'superseded', 'historical_only', 'effective_window', 'publication_window'}
 
 
+def valid_release_id(value):
+    """Allow dated editions and the separately sealed same-day methods supplement."""
+    return value == 'amind-v1-increment-2026-12-22-methods' or bool(
+        re.fullmatch(r'amind-v1(?:-increment-\d{4}-\d{2}-\d{2})?', str(value)))
+
+
 def publication_bounds(value):
     """Preserve month precision without manufacturing a publication day."""
     precise = day(value)

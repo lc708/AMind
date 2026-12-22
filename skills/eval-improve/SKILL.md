@@ -3,13 +3,15 @@ name: eval-improve
 description: Build or audit evaluations for LLM applications, agents, and skills, then improve quality, cost, or latency through measured iterations. Use for evaluation datasets, grader calibration, prompt or skill optimization, and hillclimbing against a runnable evaluation. Ordinary unit tests and general code review do not require this skill.
 license: Apache-2.0; see LICENSE.txt and references/upstream.md
 metadata:
-  version: "0.9.0"
+  version: "0.10.0"
   series: "AMind"
 ---
 
 # AMind Eval Improve
 
 Turn a real task into a trustworthy measurement, then use that measurement to improve an explicitly scoped target. Preserve the user's model provider, application entry point, project conventions, and existing authorization. Reply in the user's language.
+
+Before comparing a revised benchmark or reporting prospective performance, follow [edition review](references/edition-review.md). Run `python3 scripts/edition_review.py assets/edition-review.json` with the comparison record. Resolve mismatched editions, exposed preview cases and incomplete ledgers before interpreting scores.
 
 This is the AMind series' evaluation and improvement skill, adapted from evaluation workflows in Anthropic's `claude-api` skill. It works through Codex or the tools supplied by the current agent environment; it does not require Claude Code or the Claude API. The model running this skill, the application being evaluated, and the grading model are separate choices. The companion `amind-engineering` skill handles prompt audits, cost optimization, migrations and agent development.
 

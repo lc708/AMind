@@ -1,5 +1,9 @@
 # Provenance and adaptation
 
+## December 22 supplement · 0.10.0
+
+[Edition review](edition-review.md) links three public dataset descriptions and the original study. The check for matched editions, exposed cases and prediction timing is local to AMind. The upstream source inventory is unchanged.
+
 ## December 22 review · 0.9.0
 
 The [paired latency guide](paired-latency.md) connects the official Cookbook examples, the December alignment evaluation report and Jan Leike's personal essay to a local paired comparison. The 117-file upstream inventory was rechecked at the same December 4 revision. No live target or judge was run.

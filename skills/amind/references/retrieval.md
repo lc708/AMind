@@ -1,5 +1,7 @@
 # Retrieval policy
 
+For the [December 22 method supplement](increment-2026-12-22-methods.md), check the edition and overlap before counting a benchmark. Use the publication window for the release month. A quoted event supports a retrospective finding only within its evidence scope.
+
 For the [December 22 snapshot](increment-2026-12-22.md), use the specific version or date anchor for release notes. Restrict personal essays to their signed author and Cookbook findings to their example settings. Economic Index rows describe sampled activity within the specified product, geography and month. The latest observed month can precede publication.
 
 The [December 21 update](increment-2026-12-21.md) retains the [December 20 snapshot](increment-2026-12-20.md) and earlier evidence. Treat archived UK responses as historical. Check a paper’s byline and revision date before using its results. For MCP, use the December 18 announcement to date general availability and keep the prospective January change separate.

@@ -45,14 +45,16 @@ class December22(unittest.TestCase):
         return lifecycle.assess(query.enriched_row(found[0],{}),self.rules,when,plan.DATE)['eligible']
 
     def test_population_and_unchanged_history(self):
-        m=self.manifest
-        self.assertEqual((m['source_observation_cutoff'],m['skill_version'],m['previous_release_id']),
-                         (plan.DATE,'1.9.0',BASE.name))
-        self.assertEqual(self.db.execute('select count(*) from sources').fetchone()[0],2190)
-        self.assertEqual(self.db.execute('select count(*) from claims').fetchone()[0],190685)
-        self.assertEqual(len(rows(DATA/'passages.jsonl.gz')),26962)
+        m=read(BATCH/'manifest.json')
+        self.assertEqual((m['source_observation_cutoff'],m['release_id'],m['base_release_id']),
+                         (plan.DATE,BATCH.name,BASE.name))
+        self.assertEqual(read(CHECKS/'final.json')['versions']['amind'],'1.9.0')
+        counts=m['counts']
+        self.assertEqual((counts['analysis_units'],counts['atomic_claims'],counts['passages']),(2190,190685,26962))
+        self.assertEqual(counts,read(CHECKS/'final.json')['counts'])
         self.assertEqual((len(self.units),len(self.claims),len(rows(BATCH/'delta/passages.jsonl.gz'))),(216,8900,1818))
-        self.assertEqual(len(self.rules),376)
+        self.assertEqual(len(rows(BATCH/'data/current-status.jsonl')),376)
+        self.assertEqual(self.rules[:376],rows(BATCH/'data/current-status.jsonl'))
         self.assertEqual(self.rules[:278],rows(BASE/'data/current-status.jsonl'))
         self.assertEqual(len(rows(DATA/'evidence-kernel.jsonl')),54)
 
@@ -118,7 +120,7 @@ class December22(unittest.TestCase):
 
     def test_theme_scope_and_support(self):
         prior={t['theme_id']:t for t in rows(BASE/'data/theme-catalog.jsonl')}
-        for t in rows(DATA/'theme-catalog.jsonl'):
+        for t in rows(BATCH/'data/theme-catalog.jsonl'):
             key=t['theme_id']
             then=set(prior[key]['supplement_claim_ids'])
             now=set(t['supplement_claim_ids'])

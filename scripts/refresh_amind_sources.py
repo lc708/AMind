@@ -397,7 +397,7 @@ class Refresh:
    if not urllib.parse.urlsplit(u).hostname:continue
    if u not in unique:unique[u]={**r,'url':u,'discovery_change':'known_url' if u in self.known else 'new_url','sources':[],'observed_urls':[]}
    unique[u]['sources'].append(r['source_id'])
-   for key in ('channel','section_sha256'):
+   for key in ('channel','section_sha256','review_signals'):
     if key in r:unique[u][key]=r[key]
    if r.get('native_publication_date'):
     unique[u]['native_publication_date']=r['native_publication_date']
@@ -574,6 +574,9 @@ class Refresh:
  def extract(self,units,passages,decisions,versions,texts):
   byunit={u['analysis_unit_id']:u for u in units};bytext=collections.defaultdict(list)
   for p in passages:bytext[p['analysis_unit_id']].append(p['text'])
+  # A reviewed, source-exact count or checklist item can be shorter than prose heuristics.
+  def substantive(unit,quote):
+   return atoms.candidate_is_substantive(quote,policy) or (hasattr(self,'reviewed_excerpt') and self.reviewed_excerpt(unit,quote))
   seeds=[];coverage=[];exclusions=[];used=collections.defaultdict(set);props=set();policy=atoms.POLICY
   for u in units:
    text=texts[u['analysis_unit_id']];ranges=[];opened=None
@@ -612,9 +615,9 @@ class Refresh:
       for a,b in atoms.split_long_span(text,start,end,320,280):
        if overlap(p['source_char_start']+a,p['source_char_start']+b):continue
        q=text[a:b]
-       if not atoms.candidate_is_substantive(q,policy):continue
+       if not substantive(u,q):continue
        q=atoms.unique_quote(bytext[u['analysis_unit_id']],text,a,b,320)
-       if not q or len(q)>320 or q in used[u['analysis_unit_id']] or not atoms.candidate_is_substantive(q,policy):continue
+       if not q or len(q)>320 or q in used[u['analysis_unit_id']] or not substantive(u,q):continue
        loc=text.find(q)
        if overlap(p['source_char_start']+loc,p['source_char_start']+loc+len(q)):continue
        used[u['analysis_unit_id']].add(q);fragment=a>start or b<end

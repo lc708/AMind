@@ -155,7 +155,7 @@ class ExternalData(unittest.TestCase):
 
     def test_fde_links_across_editions(self):
         check=read(CHECKS/'fde-sources.json')
-        field=read(fde.DATA)
+        field=read(ROOT/'reviews/2026-12-22-methods/validation/fde-0.4.0.json')
         linked={c['id']:(s,c) for s in field['sources'] for c in s['claims'] if c.get('amind_claim_id')}
         self.assertEqual(len(linked),22)
         self.assertEqual((len(check['captures']),len(check['verified_locators'])),(39,88))

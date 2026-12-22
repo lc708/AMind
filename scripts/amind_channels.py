@@ -148,7 +148,7 @@ def dataset_links(raw):
                    if re.fullmatch(r'Anthropic/[A-Za-z0-9_.-]+', name := record['id'])})
 
 
-def channel_entries(key, raw, cutoff, fetch):
+def channel_entries(key, raw, cutoff, fetch, *, review_metadata=False):
     """Keep native catalog boundaries. fetch() retains receipts for dependent indexes."""
     url = SOURCES[key]
     if url in LOGS:
@@ -180,7 +180,17 @@ def channel_entries(key, raw, cutoff, fetch):
                 verify_economic_manifest(fetch(manifest), fetch(folder.replace('/tree/','/raw/')+'/README.md'))
         kind = 'dataset'
     require(addresses, 'empty channel '+key)
-    return [dict(url=x, lastmod='', channel=kind) for x in sorted(set(addresses))], []
+    entries=[dict(url=x, lastmod='', channel=kind) for x in sorted(set(addresses))]
+    if review_metadata and kind=='recipe':
+        titles={normalize(urljoin(url,n.attrs['href'])):n.attrs.get('aria-label') or text(n)
+                for n in nodes(raw) if n.tag=='a' and n.attrs.get('href')}
+        for item in entries:
+            item['review_signals']=titles.get(item['url'],'')[:256]
+    if review_metadata and kind=='dataset':
+        tags={HF+r['id'].split('/')[-1]:' '.join(r.get('tags') or []) for r in json.loads(raw)}
+        for item in entries:
+            item['review_signals']=tags.get(item['url'],'')
+    return entries, []
 
 
 def verify_economic_manifest(raw, readme):
@@ -196,19 +206,9 @@ def verify_economic_manifest(raw, readme):
     return m
 
 
-# Preserve catalog metadata without extracting operational examples or experimental records.
-EXCLUDE = ('vulnerability-detection-agent','agent-security-review','threat-intel-enrichment-agent',
-           'site-reliability-agent','sre-incident-responder')
-DATA_EXCLUDE = {'shellfold-predictions','scorpion-toxin-binder-design','BioMysteryBench-full',
-                'BioMysteryBench-preview','claude-protein-binder-design'}
-
-
-def retained(kind, address):
-    if kind == 'recipe':
-        return not address.endswith(EXCLUDE)
-    if kind == 'dataset':
-        return address.rsplit('/',1)[-1] not in DATA_EXCLUDE
-    return kind in ('essay','release')
+def retained(kind, address, *, legacy=False):
+    from amind_methods import route
+    return route(kind,address,legacy=legacy) in ('methods_only','prose')
 
 
 def prose(container, *, tables=False):
@@ -247,7 +247,12 @@ def prose(container, *, tables=False):
 def article(raw, item):
     url, kind = item['url'], item['channel']
     canonical=normalize(url)
-    require(retained(kind,canonical), 'non-editorial item')
+    from amind_methods import extract, route
+    mode=route(kind,canonical,legacy=item.get('legacy_policy',False),signals=item.get('review_signals',''))
+    if mode=='methods_only':
+        require(item.get('capture_mode')==mode, 'method-only source requires bounded selection')
+        return extract(raw,canonical)
+    require(mode=='prose', 'non-editorial item')
     authors = []
     day = ''
     if kind == 'release':
@@ -321,7 +326,9 @@ def channel_report(release):
     for expected in configured():
         key, root = expected['id'], expected['url']
         require(configured_by_id[key] == expected, 'changed catalog source '+key)
-        entries, audit = channel_entries(key, fetch(root), day, fetch)
+        from amind_methods import BASE, route
+        legacy = release.name==BASE
+        entries, audit = channel_entries(key, fetch(root), day, fetch, review_metadata=not legacy)
         info = dict(url=root, mode=expected['surface'], collected=0, metadata_only=[])
         if audit:
             require(audit == rows(audits/(key+'.jsonl')), 'changed bullet selection '+key)
@@ -333,8 +340,10 @@ def channel_report(release):
             url = item['url']
             decision = decisions.pop(url)
             require(key in decision['sources'] and decision['channel']==item['channel'], 'unbound channel URL')
-            if not retained(item['channel'],url):
-                require(decision['disposition']=='catalog_metadata_only', 'out-of-scope item')
+            mode=route(item['channel'],url,legacy=legacy,signals=item.get('review_signals',''))
+            if mode in ('catalog_only','review_required'):
+                disposition='catalog_metadata_only' if mode=='catalog_only' else 'pending_method_review'
+                require(decision['disposition']==disposition, 'out-of-scope item')
                 info['metadata_only'].append(url)
                 continue
             row = records.pop(url)
@@ -342,7 +351,7 @@ def channel_report(release):
                     all(row[k]==v for k,v in item.items()), 'changed channel record '+url)
             payload = fetch(url.split('#',1)[0])
             require(sha(payload)==row['raw_sha256'], 'channel body mismatch')
-            fields = article(payload,item)
+            fields = article(payload,dict(item,legacy_policy=legacy,capture_mode=mode))
             digest = sha(fields.pop('text').encode())
             fields.update(body_sha256=digest, text_path='sources/texts/'+digest+'.md')
             require(fields==row['extracted'] and sha((release/fields['text_path']).read_bytes())==digest,

@@ -3,13 +3,15 @@ name: amind-engineering
 description: Build and improve LLM applications, agents, prompts, and skills through concrete engineering contracts, executable diagnostics and measured experiments. Use for prompt and harness audits, latency and cost optimization, model or API migration, SDK upgrades, conversation-state migration, agent implementation, and routing evaluation or hillclimbing work to AMind Eval Improve. Use this AMind application skill for engineering work, not for retrieving Anthropic's public positions or ordinary non-AI code changes.
 license: Apache-2.0; see LICENSE.txt and NOTICE.txt
 metadata:
-  version: "0.8.0"
+  version: "0.9.0"
   series: "AMind"
 ---
 
 # AMind Engineering
 
 Translate a concrete AI application task into a working change with evidence. The target is the AI application and its behavior, regardless of whether it uses a Codex harness or where it was built. Run through Codex's available tools and honor the user's repository, language, model choice, authorization, and conventions. Reply in the user's language.
+
+For a completed incident, read [incident review](references/incident-review.md) and run `python3 scripts/incident_review.py assets/incident-review.json` with a redacted record. Check the exact proposed revision, approval, change, recheck and cited events. Refer gaps to a person. This script has no authority to change production.
 
 This is AMind's application layer. The separate `amind` skill supplies source-grounded reasoning when requested; its evidence corpus is not an API manual. This skill requires neither Claude Code nor a Claude account, model, SDK, or API key. Historical attribution is in [sources](references/sources.md).
 

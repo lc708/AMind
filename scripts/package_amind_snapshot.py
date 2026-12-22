@@ -24,8 +24,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'skills/amind/scripts'))
 import lifecycle
 
-DEFAULT_RELEASE = 'release/amind-v1-increment-2026-12-22'
-DEFAULT_BASE = 'release/amind-v1-increment-2026-12-21'
+METHOD_RELEASE = 'amind-v1-increment-2026-12-22-methods'
+DEFAULT_RELEASE = 'release/'+METHOD_RELEASE
+DEFAULT_BASE = 'release/amind-v1-increment-2026-12-22'
 TABLES = [('analysis-units', 'analysis_unit_id'), ('atomic-claims', 'claim_id'), ('passages', 'passage_id'),
           ('claim-attribution-audit', 'claim_id'), ('theme-membership', 'claim_id')]
 SUPPLEMENTS = {
@@ -98,7 +99,9 @@ def update_synthesis(data, base, release_id, date, units, claims, audits):
     new_ids = {c['claim_id'] for c in rows(data.parent / 'delta/atomic-claims.jsonl.gz')}
     direct_ids = {a['claim_id'] for a in audits if a['synthesis_disposition'] == 'eligible_for_source_level_synthesis'}
     supplements, voice_notes = SUPPLEMENTS, VOICE_NOTES
-    if date == '2026-12-22':
+    if release_id == METHOD_RELEASE:
+        from curate_amind_methods import SUPPLEMENT_UPDATES
+    elif date == '2026-12-22':
         from curate_amind_december_22 import SUPPLEMENT_UPDATES
     elif date == '2026-12-21':
         from curate_amind_december_21 import SUPPLEMENT_UPDATES
@@ -163,7 +166,9 @@ def update_synthesis(data, base, release_id, date, units, claims, audits):
 
 
 def require_owned_release(release, base, date):
-    if release.parent != (ROOT/'release').resolve() or release.name != 'amind-v1-increment-'+date:
+    dated='amind-v1-increment-'+date
+    supplement=release.name==METHOD_RELEASE and base.name==dated and date=='2026-12-22'
+    if release.parent != (ROOT/'release').resolve() or (release.name!=dated and not supplement):
         raise ValueError('only the direct, dated release owned by this refresh can be written')
     if any(p.is_symlink() for p in release.rglob('*')):
         raise ValueError('owned release cannot contain symlinked markers, directories or output artifacts')
@@ -193,7 +198,7 @@ def seal(release, base, counts=None):
     return manifest['counts']
 
 
-def package(release=DEFAULT_RELEASE, base=DEFAULT_BASE, date='2026-12-22', skill_version='1.9.0', seal_only=False):
+def package(release=DEFAULT_RELEASE, base=DEFAULT_BASE, date='2026-12-22', skill_version='1.9.1', seal_only=False):
     release, base = paths(release, base)
     require_owned_release(release,base,date)
     if seal_only: return seal(release, base)
@@ -251,6 +256,10 @@ def package(release=DEFAULT_RELEASE, base=DEFAULT_BASE, date='2026-12-22', skill
         'retained_capture_records': collection.get('retained_capture_records',collection['captured']),
         'retained_metadata_only_records': collection.get('retained_metadata_only_records',0),
         'scope': 'configured public entry points, reviewed new/backfill seeds and selected attachments; not complete internet or spoken-interview coverage'}
+    if release.name==METHOD_RELEASE:
+        manifest['source_coverage'].update(retained_metadata_only_records=4,
+            inherited_catalog=base.name,reviewed_catalog_entries=10,
+            scope='Six public method selections and four catalog-only records. The 102-source coverage and checkpoints are inherited from the earlier December 22 snapshot.')
     if collection.get('archived_bodies'):
         manifest['source_coverage'].update(archived_bodies=collection['archived_bodies'],
             live_captures=collection['live_captures'], recovery_report='audits/source-recovery.json')
@@ -278,7 +287,7 @@ def package(release=DEFAULT_RELEASE, base=DEFAULT_BASE, date='2026-12-22', skill
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--release', default=DEFAULT_RELEASE); parser.add_argument('--base', default=DEFAULT_BASE)
-    parser.add_argument('--date', default='2026-12-22'); parser.add_argument('--skill-version', default='1.9.0')
+    parser.add_argument('--date', default='2026-12-22'); parser.add_argument('--skill-version', default='1.9.1')
     parser.add_argument('--seal-only', action='store_true'); args = parser.parse_args()
     print(json.dumps(package(args.release, args.base, args.date, args.skill_version, args.seal_only), indent=2))
 

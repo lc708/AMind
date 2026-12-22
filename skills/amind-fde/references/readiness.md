@@ -1,5 +1,10 @@
 # 第一周要向谁要什么
 
+先约定两种验收证据。以下为项目建议，出处见[证据路线](sources.md)。
+
+- **结果能否比较。** 要求评测负责人列出完整集版本、题目编号、答案版本和预览曝光记录。同一题只算一次。若评估预测能力，核对事前锁定凭据，保留错误和缺失结果。见 `benchrevision`、`benchpreview`、`prospective`。
+- **异常发生后能否交接。** 让值班人员按手册复述只读调查、拟议变更、人工批准、实际变更和复测结果。逐条对照原始事件。审批版本不符、引文无出处或恢复状态有矛盾时暂停验收，指定复核人。见 `incident`、`approvaltrace`、`sessionreview`。
+
 [Alexander Bricken 的现场笔记](https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build)（2026-12-14，`infra-01` 至 `infra-08`）用发票处理说明接入依赖。以下分工、阶段和脚本是 AMind 的项目建议。先拿一件真实任务画出读取、判断、写入和接管路径，再决定哪些依赖值得投入。
 
 | 依赖 | 请谁核实 | 交付证据和反例 |

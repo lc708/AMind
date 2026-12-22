@@ -6,7 +6,6 @@ from __future__ import annotations
 import hashlib
 import gzip
 import json
-import re
 import lifecycle
 import sqlite3
 import sys
@@ -101,7 +100,7 @@ def main() -> int:
     require(manifest.get("schema_name") == "amind-skill-evidence-manifest", "invalid manifest schema")
     require(manifest.get("schema_version") == 1, "unsupported manifest schema version")
     require(manifest.get("skill_id") == "amind", "invalid skill identity")
-    require(bool(re.fullmatch(r"amind-v1(?:-increment-\d{4}-\d{2}-\d{2})?", str(manifest.get("release_id", "")))), "invalid release identity")
+    require(lifecycle.valid_release_id(manifest.get("release_id")), "invalid release identity")
     counts = manifest.get("counts")
     require(isinstance(counts, dict), "missing counts")
     for field in MANIFEST_COUNT_FIELDS:

@@ -1,0 +1,19 @@
+{
+  "verdict": "recovered",
+  "events": [
+    {"id":"d1","stage":"investigation","read_only":true,"runbook":"queue-v2","text":"Read-only inspection found elevated queue delay."},
+    {"id":"p1","stage":"proposal","revision":"r3","text":"Proposed revision r3 for review."},
+    {"id":"a1","stage":"approval","revision":"r3","actor_type":"human","actor":"on-call lead","approved":true,"text":"On-call lead approved r3."},
+    {"id":"c1","stage":"change","revision":"r3","text":"Recorded rollout of r3."},
+    {"id":"v1","stage":"recheck","revision":"r3","healthy":true,"text":"Queue delay stayed within target for 30 minutes."},
+    {"id":"r1","stage":"postmortem","text":"Postmortem recorded. Owner assigned for follow-up."}
+  ],
+  "citations": [
+    {"event_id":"d1","quote":"elevated queue delay"},
+    {"event_id":"p1","quote":"Proposed revision r3"},
+    {"event_id":"a1","quote":"approved r3"},
+    {"event_id":"c1","quote":"rollout of r3"},
+    {"event_id":"v1","quote":"within target for 30 minutes"},
+    {"event_id":"r1","quote":"Owner assigned"}
+  ]
+}

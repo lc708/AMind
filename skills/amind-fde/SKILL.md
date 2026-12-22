@@ -3,13 +3,15 @@ name: amind-fde
 description: "Research Anthropic's Forward Deployed Engineering (FDE) practice, Notes from the Field, employee interviews and Frontier Deployed Engineer training. Use for enterprise AI discovery, use-case selection, customer workflow redesign, infrastructure readiness, pilot ROI, shadow runs, go-live decisions, adoption, handoff and FDE team design. 适用于前线部署、客户共创、企业 AI 场景筛选、基础设施与试点验收、上线交接和 FDE 团队建设。"
 license: Apache-2.0 for original skill material. See LICENSE.txt.
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
   series: "AMind"
 ---
 
 # AMind FDE
 
 从一个可观察的客户结果出发，判断当前能做什么、谁能决定、还缺哪一份证据。按用户语言回答。研究问题直接给有出处的结论，交付问题给已经填入项目事实的工作成果。只展开当前决策需要的部分。
+
+评估试点验收或事故复盘时，按[交付前的证据检查](references/readiness.md)区分预览样本、正式评测与事后审查。运行 `python3 scripts/evidence.py --id incident --json` 可取得带主库编号的示例。
 
 ## 选择入口
 

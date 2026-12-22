@@ -1,0 +1,74 @@
+{
+  "methods": [
+    {
+      "url": "https://huggingface.co/datasets/Anthropic/BioMysteryBench-full",
+      "topic": "benchmark_revision",
+      "unit": "nuwa1804-unit-846aa70ca3744f8b08e6",
+      "claims": [
+        "nuwa1-claim-2c1c488b6d7c9995c16fc400",
+        "nuwa1-claim-b97f39219ca57b09f762f483",
+        "nuwa1-claim-eb0ff23ec56c5cdc45d20767"
+      ]
+    },
+    {
+      "url": "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview",
+      "topic": "benchmark_preview",
+      "unit": "nuwa1804-unit-b126516f895d8da156b8",
+      "claims": [
+        "nuwa1-claim-12f0d5d65ebc09298c6ad8ca",
+        "nuwa1-claim-34b3493f822c63cd41cb938d"
+      ]
+    },
+    {
+      "url": "https://huggingface.co/datasets/Anthropic/shellfold-predictions",
+      "topic": "prospective_evaluation",
+      "unit": "nuwa1804-unit-57bf1e683ed7d9c467a6",
+      "claims": [
+        "nuwa1-claim-61b7bb33067a19708f736ba3"
+      ]
+    },
+    {
+      "url": "https://platform.claude.com/cookbook/claude-agent-sdk-03-the-site-reliability-agent",
+      "topic": "investigation_and_remediation",
+      "unit": "nuwa1804-unit-ccaeab3d63d2f9e0f31e",
+      "claims": [
+        "nuwa1-claim-1c371b8f888fc6f1a3962c5a",
+        "nuwa1-claim-1d5604bce5175ea71545ef29",
+        "nuwa1-claim-2a696c539c28e5af76d022dd",
+        "nuwa1-claim-661e69ebbd3230b4395b70fe",
+        "nuwa1-claim-7e7abcf85c8b3fadfd9a1439",
+        "nuwa1-claim-9b0f7623fd54dfb58f7d5a9a"
+      ]
+    },
+    {
+      "url": "https://platform.claude.com/cookbook/managed-agents-cma-agent-security-review",
+      "topic": "session_review",
+      "unit": "nuwa1804-unit-9509fdb6a6624eedf4c8",
+      "claims": [
+        "nuwa1-claim-317276fec2732bd27d27bbeb",
+        "nuwa1-claim-526fc795195b43610393c286",
+        "nuwa1-claim-a24c0835499c1c3d167f6e76",
+        "nuwa1-claim-d66c4f267519a790d296f024",
+        "nuwa1-claim-df4afeadf2088ae0c85b1d33"
+      ]
+    },
+    {
+      "url": "https://platform.claude.com/cookbook/managed-agents-sre-incident-responder",
+      "topic": "approval_and_trace",
+      "unit": "nuwa1804-unit-6a346abfc70ecfaa95ee",
+      "claims": [
+        "nuwa1-claim-1742d20fff856f300901eed1",
+        "nuwa1-claim-2e7eac825f7240ae94366061",
+        "nuwa1-claim-49597d8c221ec1b3e34581bb",
+        "nuwa1-claim-9c4f47d24cde9fb66e44ad3c",
+        "nuwa1-claim-d2f16794f384057ec203f376"
+      ]
+    }
+  ],
+  "catalog_only": [
+    "https://huggingface.co/datasets/Anthropic/claude-protein-binder-design",
+    "https://huggingface.co/datasets/Anthropic/scorpion-toxin-binder-design",
+    "https://platform.claude.com/cookbook/claude-agent-sdk-06-the-vulnerability-detection-agent",
+    "https://platform.claude.com/cookbook/tool-use-threat-intel-enrichment-agent"
+  ]
+}

@@ -1,0 +1,831 @@
+{
+  "standalone_package": "amind-fde 0.5.0",
+  "observed": "2026-12-22",
+  "evidence_sha256": "67e36444214135b45842e35ea6bdbd720eed2f7a56c40561ab2b9a97db230b0c",
+  "scope": "Locators matched after NFKC, case folding and removal of punctuation and spaces. Navigation and identity checked in captured HTML. A match does not establish a recommendation.",
+  "sources": 45,
+  "indexed_sources": 43,
+  "locators": 101,
+  "passage_bound": 99,
+  "outcomes": [
+    {
+      "id": "index",
+      "url": "https://claude.com/resources/collections/notes-from-the-field",
+      "role": "collection navigation",
+      "new_units": [],
+      "retained_units": [],
+      "locator_passages": {
+        "index-01": []
+      },
+      "raw_sha256": "96f758dad378bc9d639780423dff8dd0dd8b63300c57ab579c2b77ebefd15f77"
+    },
+    {
+      "id": "agents",
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-db121a6bfc4cda10d9a7"
+      ],
+      "locator_passages": {
+        "agents-01": [
+          "nuwa1-passage-aa75c6cc79d6683a68e98a30"
+        ],
+        "agents-02": [
+          "nuwa1-passage-b4e4bddbc46637244aabdb53"
+        ],
+        "agents-03": [
+          "nuwa1-passage-445e7472b151b79e297c991b"
+        ],
+        "agents-04": [
+          "nuwa1-passage-0175b87cd8d79c1404a2b15e"
+        ],
+        "agents-05": [
+          "nuwa1-passage-ec7b6646c6d23765c8b635d5"
+        ],
+        "agents-06": [
+          "nuwa1-passage-8db25444fdf2b45673028780"
+        ],
+        "agents-07": [
+          "nuwa1-passage-c99a1f5f8cb2870273efb7df"
+        ],
+        "agents-08": [
+          "nuwa1-passage-68cfeae7ebca2a57d53e065a"
+        ],
+        "agents-09": [
+          "nuwa1-passage-6ec20b1fae33539ea37c8a46"
+        ],
+        "agents-10": [
+          "nuwa1-passage-c84a4041255bda73b75c8aad"
+        ],
+        "agents-11": [
+          "nuwa1-passage-af59d763a31566adca9b0942"
+        ],
+        "agents-12": [
+          "nuwa1-passage-f57ec861cda99e3bcc9dcdda"
+        ],
+        "agents-13": [
+          "nuwa1-passage-609f0ae8340aaf94141cf01e"
+        ]
+      }
+    },
+    {
+      "id": "modern",
+      "url": "https://claude.com/resources/articles/how-to-prepare-for-ai-driven-code-modernization-projects",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-bee6eb5b9599ee41cb92"
+      ],
+      "locator_passages": {
+        "modern-01": [
+          "nuwa1-passage-96cde9769696d569cf95eb28"
+        ],
+        "modern-02": [
+          "nuwa1-passage-7dd1d9614dbcf29833a7f167",
+          "nuwa1-passage-dd22ff4eeaa7c59724668646"
+        ]
+      }
+    },
+    {
+      "id": "fold",
+      "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-d9fc60a7c92ec89c4c0f"
+      ],
+      "locator_passages": {
+        "fold-01": [
+          "nuwa1-passage-319c64210ff4ec2e81032403"
+        ],
+        "fold-02": [
+          "nuwa1-passage-319c64210ff4ec2e81032403",
+          "nuwa1-passage-5bd0462d8ee49aa4d3f1e7fa"
+        ]
+      }
+    },
+    {
+      "id": "always",
+      "url": "https://claude.com/resources/articles/building-always-on-agents",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-b1721349ad55dc4c9479",
+        "nuwa1804-unit-fa2085d09c786d4b7512"
+      ],
+      "locator_passages": {
+        "always-01": [
+          "nuwa1-passage-a71fe5145db20505d07da28b",
+          "nuwa1-passage-625775a4e20ef81c8b6abf02"
+        ],
+        "always-02": [
+          "nuwa1-passage-9f6ea7f6170889fa78d627d7",
+          "nuwa1-passage-3f000dbc750b6efff9b92be3",
+          "nuwa1-passage-e8e84e7e6f17ea6967e6b898"
+        ]
+      }
+    },
+    {
+      "id": "academy",
+      "url": "https://www.anthropic.com/news/claude-frontier-academy",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-31250346ce1872bd905f",
+        "nuwa1804-unit-cf4811eb648a81ba07fe"
+      ],
+      "locator_passages": {
+        "academy-01": [
+          "nuwa1-passage-e27aaeb5d64df24f321e41a9",
+          "nuwa1-passage-ebb185603e3ba6ab8cfff086",
+          "nuwa1-passage-7887f468eedbdc7a2f3f66a1",
+          "nuwa1-passage-bc1d113a8d07fe88d379f07d"
+        ],
+        "academy-02": [
+          "nuwa1-passage-61144126618946a7bf0542d0",
+          "nuwa1-passage-5f5d0bbac85f63b28c5edf33"
+        ],
+        "academy-03": [
+          "nuwa1-passage-ebb185603e3ba6ab8cfff086",
+          "nuwa1-passage-7887f468eedbdc7a2f3f66a1"
+        ],
+        "academy-04": [
+          "nuwa1-passage-bc1d113a8d07fe88d379f07d"
+        ],
+        "academy-05": [
+          "nuwa1-passage-61144126618946a7bf0542d0",
+          "nuwa1-passage-896b83eaf71a26ab82e5077f",
+          "nuwa1-passage-5f5d0bbac85f63b28c5edf33",
+          "nuwa1-passage-b51b5343aea89f64e44d03d5"
+        ]
+      }
+    },
+    {
+      "id": "job",
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5497409008",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-aac7b6ad585f4af25854"
+      ],
+      "locator_passages": {
+        "job-01": [
+          "nuwa1-passage-66327441bfdb224749451966"
+        ]
+      }
+    },
+    {
+      "id": "staff",
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5449229008",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-f19737a6d0464c1b7ce4"
+      ],
+      "locator_passages": {
+        "staff-01": [
+          "nuwa1-passage-278a53e2bf05d9079000fbc8"
+        ]
+      }
+    },
+    {
+      "id": "episode",
+      "url": "https://www.buzzsprout.com/90361/episodes/19741274-anthropic-member-of-technical-staff-on-leading-forward-deployed-engineers-turning-down-2x-pay-and-why-leaders-are-becoming-ics-again-amandeep-khurana-e310",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-4c972c618236e8914771"
+      ],
+      "locator_passages": {
+        "episode-01": [
+          "nuwa1-passage-6585b2b66713b43dbc4926c5"
+        ],
+        "episode-02": [
+          "nuwa1-passage-c2937c2fbdcf8d28f5e63c81"
+        ]
+      }
+    },
+    {
+      "id": "primer",
+      "url": "https://fdepod.substack.com/p/test",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-227540f0fcf19dc64426"
+      ],
+      "locator_passages": {
+        "primer-01": [
+          "nuwa1-passage-e865af89d940e02e4f1dfceb"
+        ]
+      }
+    },
+    {
+      "id": "talk",
+      "url": "https://www.ai.engineer/talks/KwhgfwOSToQ-forward-deployed-engineering-101",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-817234af323e3db50719"
+      ],
+      "locator_passages": {
+        "talk-01": [
+          "nuwa1-passage-a93f90f8317e717b5d024d4c"
+        ],
+        "talk-02": [
+          "nuwa1-passage-1f3668ee8c3d6345ab25b550"
+        ]
+      }
+    },
+    {
+      "id": "kevin",
+      "url": "https://zkevinbai.com/",
+      "role": "identity reference",
+      "new_units": [],
+      "retained_units": [],
+      "locator_passages": {
+        "kevin-01": []
+      },
+      "raw_sha256": "19a4fa32cc08f14ecdf85a133386d58c22fb9d0e8462113e82cc60460b764cc1"
+    },
+    {
+      "id": "dxc",
+      "url": "https://www.anthropic.com/news/dxc-anthropic-alliance",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-f9b28bc4bff7747c94d2"
+      ],
+      "locator_passages": {
+        "dxc-01": [
+          "nuwa1-passage-2093abb20d3fad446f4c028c"
+        ],
+        "dxc-02": [
+          "nuwa1-passage-7dedfc7f3cd991134eff4bcf"
+        ]
+      }
+    },
+    {
+      "id": "acc",
+      "url": "https://www.anthropic.com/news/anthropic-accenture-partnership",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-6b006718149a7cb92693"
+      ],
+      "locator_passages": {
+        "acc-01": [
+          "nuwa1-passage-3a2391032f148d318788a898"
+        ]
+      }
+    },
+    {
+      "id": "ust",
+      "url": "https://www.anthropic.com/news/ust-claude",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-e567efa11e5a5c946b60"
+      ],
+      "locator_passages": {
+        "ust-01": [
+          "nuwa1-passage-1b2f14eb8e601d9975fa6ac2"
+        ]
+      }
+    },
+    {
+      "id": "cert",
+      "url": "https://claude.com/resources/articles/four-role-based-claude-certifications",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-7c5b77301f5799602be4"
+      ],
+      "locator_passages": {
+        "cert-01": [
+          "nuwa1-passage-740e313e7bba60798ae0232d"
+        ]
+      }
+    },
+    {
+      "id": "hcl",
+      "url": "https://claude.com/resources/articles/hcltech-joins-claude-partner-network",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-fe2cc782439005b921de"
+      ],
+      "locator_passages": {
+        "hcl-01": [
+          "nuwa1-passage-d88683b57dc99dc708623759"
+        ]
+      }
+    },
+    {
+      "id": "services",
+      "url": "https://www.anthropic.com/news/enterprise-ai-services-company",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-012e9b91ffd83b612356"
+      ],
+      "locator_passages": {
+        "services-01": [
+          "nuwa1-passage-86355cdac1d8c875723e9ea1"
+        ]
+      }
+    },
+    {
+      "id": "curative",
+      "url": "https://claude.com/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-b4e4025b3fe26c9db7da"
+      ],
+      "locator_passages": {
+        "curative-01": [
+          "nuwa1-passage-141d21f0b9ae59b02cbb0344",
+          "nuwa1-passage-3601b99604fa8a3a908fa0be",
+          "nuwa1-passage-6fd58dfe24b9dd00e1e3644b",
+          "nuwa1-passage-fb5037b25a844a8a57c8d9dc"
+        ]
+      }
+    },
+    {
+      "id": "work",
+      "url": "https://www.anthropic.com/research/working-with-ai",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-d2250e40483ed12533d5"
+      ],
+      "locator_passages": {
+        "work-01": [
+          "nuwa1-passage-28eae43a757844f674299514",
+          "nuwa1-passage-f195939b4788343f8bc4f5ee"
+        ],
+        "work-02": [
+          "nuwa1-passage-fbf6c4e303f9cd4bb7e5af7c"
+        ]
+      }
+    },
+    {
+      "id": "build",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-567a23b5bdaf650c4f10"
+      ],
+      "locator_passages": {
+        "build-01": [
+          "nuwa1-passage-21af9c48d0ea0349923bfcee"
+        ]
+      }
+    },
+    {
+      "id": "evals",
+      "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-0d83d873ef436e415578"
+      ],
+      "locator_passages": {
+        "evals-01": [
+          "nuwa1-passage-c8cc8cb2d8af49d4094bb6be"
+        ]
+      }
+    },
+    {
+      "id": "infra",
+      "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-ffc2d64126a1e8460362"
+      ],
+      "locator_passages": {
+        "infra-01": [
+          "nuwa1-passage-008fe587b568f252a7a1ba86",
+          "nuwa1-passage-94d268b0996cfa11b7df31cf",
+          "nuwa1-passage-d49769387a2afb3a3c315f6c"
+        ],
+        "infra-02": [
+          "nuwa1-passage-94d268b0996cfa11b7df31cf",
+          "nuwa1-passage-d49769387a2afb3a3c315f6c",
+          "nuwa1-passage-d99081b81cffba21aace7fb7"
+        ],
+        "infra-03": [
+          "nuwa1-passage-8b8c2f51334c34dde01d24e9",
+          "nuwa1-passage-d49769387a2afb3a3c315f6c"
+        ],
+        "infra-04": [
+          "nuwa1-passage-322034ebc72bea1459f3b549",
+          "nuwa1-passage-d49769387a2afb3a3c315f6c"
+        ],
+        "infra-05": [
+          "nuwa1-passage-d49769387a2afb3a3c315f6c",
+          "nuwa1-passage-dd244d3601eaa87929482c67"
+        ],
+        "infra-06": [
+          "nuwa1-passage-7f13fa7150ee0afc91b99001",
+          "nuwa1-passage-d49769387a2afb3a3c315f6c"
+        ],
+        "infra-07": [
+          "nuwa1-passage-94d268b0996cfa11b7df31cf"
+        ],
+        "infra-08": [
+          "nuwa1-passage-c3dbb6d03654205a5ddbba61"
+        ]
+      }
+    },
+    {
+      "id": "six",
+      "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-50f0b0b8c8682f9671be"
+      ],
+      "locator_passages": {
+        "six-01": [
+          "nuwa1-passage-53f29894600040f29f6c3211"
+        ],
+        "six-02": [
+          "nuwa1-passage-a5cb9798b5b05cd8c6f02c06"
+        ],
+        "six-03": [
+          "nuwa1-passage-85a03126eabdd4fd29d8a00c"
+        ],
+        "six-04": [
+          "nuwa1-passage-eb504aefb65fb95f6026d70a"
+        ],
+        "six-05": [
+          "nuwa1-passage-82000bfa4771ebb2b6d8b8a8"
+        ]
+      }
+    },
+    {
+      "id": "cresta",
+      "url": "https://claude.com/resources/articles/how-cresta-turned-cx-expertise-into-an-agent-builder-on-the-claude-agent-sdk",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-e4e0caf3f5833cae68ed"
+      ],
+      "locator_passages": {
+        "cresta-01": [
+          "nuwa1-passage-3b7ef97c647e6a119d12f45f"
+        ],
+        "cresta-02": [
+          "nuwa1-passage-4cafe17f6774c5212796dd0f"
+        ]
+      }
+    },
+    {
+      "id": "network",
+      "url": "https://www.anthropic.com/news/claude-partner-network",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-12d4bc50dc0c0126061e"
+      ],
+      "locator_passages": {
+        "network-01": [
+          "nuwa1-passage-f805dbef2535bc9d2e63d53b"
+        ]
+      }
+    },
+    {
+      "id": "usrole",
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5302966008",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-de6a54865a730cbec7e1"
+      ],
+      "locator_passages": {
+        "usrole-01": [
+          "nuwa1-passage-191e30d71e7b1ddacd185404"
+        ]
+      }
+    },
+    {
+      "id": "manager",
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5099753008",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-c5448e157fca06208572"
+      ],
+      "locator_passages": {
+        "manager-01": [
+          "nuwa1-passage-757563a4438492e0e29c071b"
+        ],
+        "manager-02": [
+          "nuwa1-passage-757563a4438492e0e29c071b"
+        ]
+      }
+    },
+    {
+      "id": "scaling",
+      "url": "https://www.anthropic.com/institute/scaling-agents",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-0f88db4ccf817d54761b"
+      ],
+      "locator_passages": {
+        "scaling-01": [
+          "nuwa1-passage-fa66e345dbcd75d38c46e9f3"
+        ],
+        "scaling-02": [
+          "nuwa1-passage-65333ad80f50692d5abb435d"
+        ]
+      }
+    },
+    {
+      "id": "mcpskills",
+      "url": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-4a6916af1d4ee9aa18cd"
+      ],
+      "locator_passages": {
+        "mcpskills-01": [
+          "nuwa1-passage-7ea0d642999ebdb315413880"
+        ],
+        "mcpskills-02": [
+          "nuwa1-passage-7ea0d642999ebdb315413880"
+        ],
+        "mcpskills-03": [
+          "nuwa1-passage-7ea0d642999ebdb315413880"
+        ]
+      }
+    },
+    {
+      "id": "taskmix",
+      "url": "https://arxiv.org/abs/2503.04761",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-02d39b61d48e9435be83"
+      ],
+      "locator_passages": {
+        "taskmix-01": [
+          "nuwa1-passage-6096e43e3de3bb6f44f964c3"
+        ],
+        "taskmix-02": [
+          "nuwa1-passage-6096e43e3de3bb6f44f964c3"
+        ]
+      }
+    },
+    {
+      "id": "retention",
+      "url": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/data-input-controls-and-audit",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-d02798685263cc6a61cb"
+      ],
+      "locator_passages": {
+        "retention-01": [
+          "nuwa1-passage-9e04f07181d0712f7fd99917"
+        ]
+      }
+    },
+    {
+      "id": "modelcard",
+      "url": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/model-reporting-and-information-sharing",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-b617d62736def1643488"
+      ],
+      "locator_passages": {
+        "modelcard-01": [
+          "nuwa1-passage-5b43de32857f1a802d95b35c"
+        ],
+        "modelcard-02": [
+          "nuwa1-passage-5b43de32857f1a802d95b35c"
+        ]
+      }
+    },
+    {
+      "id": "edgecases",
+      "url": "https://www.anthropic.com/uk-government-internal-ai-safety-policy-response/preventing-and-monitoring-model-misuse",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-21bdf891f892e5b18aee"
+      ],
+      "locator_passages": {
+        "edgecases-01": [
+          "nuwa1-passage-01f9893532d92417a7a21d4d"
+        ],
+        "edgecases-02": [
+          "nuwa1-passage-01f9893532d92417a7a21d4d"
+        ]
+      }
+    },
+    {
+      "id": "academyapi",
+      "url": "https://platform.claude.com/docs/en/manage-claude/academy-enrollments",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-73170b0fd3209248c7b0"
+      ],
+      "locator_passages": {
+        "academyapi-01": [
+          "nuwa1-passage-d22f7042abc34b0693d4d2f9"
+        ],
+        "academyapi-02": [
+          "nuwa1-passage-4aa6a2acb91f4bee6581c776"
+        ],
+        "academyapi-03": [
+          "nuwa1-passage-319e43f7657ba9f970fff4b9"
+        ]
+      }
+    },
+    {
+      "id": "indexschema",
+      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex/blob/main/v1.0/README.md",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-9507142b99fe02d6a42b"
+      ],
+      "locator_passages": {
+        "indexschema-01": [
+          "nuwa1-passage-b0a1646199423d60723f6e03"
+        ],
+        "indexschema-02": [
+          "nuwa1-passage-9cf730e4fa5b9769a7f32682"
+        ],
+        "indexschema-03": [
+          "nuwa1-passage-b0a1646199423d60723f6e03"
+        ]
+      }
+    },
+    {
+      "id": "graderchecks",
+      "url": "https://alignment.anthropic.com/training/evaluations/",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-3983852f58bcd249175e"
+      ],
+      "locator_passages": {
+        "graderchecks-01": [
+          "nuwa1-passage-1e650dac70c5f184546b6ab1"
+        ],
+        "graderchecks-02": [
+          "nuwa1-passage-1e650dac70c5f184546b6ab1"
+        ]
+      }
+    },
+    {
+      "id": "speedstudy",
+      "url": "https://platform.claude.com/cookbook/latency-optimization-latency-optimization",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-07b1b4fbef5a6459875e"
+      ],
+      "locator_passages": {
+        "speedstudy-01": [
+          "nuwa1-passage-867ec933897ba54d5d8ab2e3"
+        ],
+        "speedstudy-02": [
+          "nuwa1-passage-8f8edd0280a5d719b6a480c4"
+        ]
+      }
+    },
+    {
+      "id": "judgment",
+      "url": "https://aligned.substack.com/p/crisp-and-fuzzy-tasks",
+      "role": "indexed evidence",
+      "new_units": [],
+      "retained_units": [
+        "nuwa1804-unit-5b17eb846fc97a320301"
+      ],
+      "locator_passages": {
+        "judgment-01": [
+          "nuwa1-passage-de917419676a69553a92b197"
+        ],
+        "judgment-02": [
+          "nuwa1-passage-de917419676a69553a92b197"
+        ]
+      }
+    },
+    {
+      "id": "benchrevision",
+      "url": "https://huggingface.co/datasets/Anthropic/BioMysteryBench-full",
+      "role": "reviewed public method",
+      "new_units": [
+        "nuwa1804-unit-846aa70ca3744f8b08e6"
+      ],
+      "retained_units": [],
+      "locator_passages": {
+        "benchrevision-01": [
+          "nuwa1-passage-8a824a0d733ec4422c9b5cb2"
+        ],
+        "benchrevision-02": [
+          "nuwa1-passage-8a824a0d733ec4422c9b5cb2"
+        ]
+      }
+    },
+    {
+      "id": "benchpreview",
+      "url": "https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview",
+      "role": "reviewed public method",
+      "new_units": [
+        "nuwa1804-unit-b126516f895d8da156b8"
+      ],
+      "retained_units": [],
+      "locator_passages": {
+        "benchpreview-01": [
+          "nuwa1-passage-e941c2950b5f6bf5ddbd379b"
+        ],
+        "benchpreview-02": [
+          "nuwa1-passage-e941c2950b5f6bf5ddbd379b"
+        ]
+      }
+    },
+    {
+      "id": "prospective",
+      "url": "https://huggingface.co/datasets/Anthropic/shellfold-predictions",
+      "role": "reviewed public method",
+      "new_units": [
+        "nuwa1804-unit-57bf1e683ed7d9c467a6"
+      ],
+      "retained_units": [],
+      "locator_passages": {
+        "prospective-01": [
+          "nuwa1-passage-8ac1cf841e2b4a65def9f908"
+        ]
+      }
+    },
+    {
+      "id": "incident",
+      "url": "https://platform.claude.com/cookbook/claude-agent-sdk-03-the-site-reliability-agent",
+      "role": "reviewed public method",
+      "new_units": [
+        "nuwa1804-unit-ccaeab3d63d2f9e0f31e"
+      ],
+      "retained_units": [],
+      "locator_passages": {
+        "incident-01": [
+          "nuwa1-passage-86fa048ed48bc07053c1d677"
+        ],
+        "incident-02": [
+          "nuwa1-passage-86fa048ed48bc07053c1d677"
+        ],
+        "incident-03": [
+          "nuwa1-passage-86fa048ed48bc07053c1d677"
+        ]
+      }
+    },
+    {
+      "id": "sessionreview",
+      "url": "https://platform.claude.com/cookbook/managed-agents-cma-agent-security-review",
+      "role": "reviewed public method",
+      "new_units": [
+        "nuwa1804-unit-9509fdb6a6624eedf4c8"
+      ],
+      "retained_units": [],
+      "locator_passages": {
+        "sessionreview-01": [
+          "nuwa1-passage-fa8b6d9d2f3de0b7a95a6556"
+        ],
+        "sessionreview-02": [
+          "nuwa1-passage-fa8b6d9d2f3de0b7a95a6556"
+        ],
+        "sessionreview-03": [
+          "nuwa1-passage-fa8b6d9d2f3de0b7a95a6556"
+        ]
+      }
+    },
+    {
+      "id": "approvaltrace",
+      "url": "https://platform.claude.com/cookbook/managed-agents-sre-incident-responder",
+      "role": "reviewed public method",
+      "new_units": [
+        "nuwa1804-unit-6a346abfc70ecfaa95ee"
+      ],
+      "retained_units": [],
+      "locator_passages": {
+        "approvaltrace-01": [
+          "nuwa1-passage-de366457ffb6075f5b955df6"
+        ],
+        "approvaltrace-02": [
+          "nuwa1-passage-de366457ffb6075f5b955df6"
+        ]
+      }
+    }
+  ]
+}

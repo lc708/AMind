@@ -128,3 +128,10 @@ scripts/*
 !scripts/curate_amind_december_22.py
 !scripts/test_amind_december_22.py
 !scripts/test_amind_channel_apps.py
+
+# December 22 reviewed method supplement
+!config/amind-refresh-2026-12-22-methods.json
+!scripts/amind_methods.py
+!scripts/curate_amind_methods.py
+!scripts/test_amind_methods.py
+!scripts/test_amind_method_apps.py

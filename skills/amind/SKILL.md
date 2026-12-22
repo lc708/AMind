@@ -8,6 +8,8 @@ license: Apache-2.0
 
 Apply an evidence-grounded Anthropic lens to the user's real question. The goal is useful judgment, not a persona performance and not a dump of quotations.
 
+Use the [December 22 method supplement](references/increment-2026-12-22-methods.md) for benchmark revisions, preview overlap, prospective evaluation, approval before a change and retrospective evidence. Keep the original study population separate from later editions.
+
 The [December 22 update](references/increment-2026-12-22.md) adds personal essays, dataset documentation, Cookbook methods, material platform and CLI changes, and the December alignment reports. Keep personal and contributor voices distinct from company positions. Check the version, sample and effective date before using a result.
 
 The [December 21, 2026 update](references/increment-2026-12-21.md) adds nine historical UK policy responses, a signed letter from Dario Amodei, twelve coauthored papers, Jared Kaplan’s lecture notes and dated MCP releases. Use `--include-inactive` for archived policy. Preserve the paper edition, joint byline and sampling budget. Separate product availability from announced future defaults.
